@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-color: #f48721;
+  --secondary-color: #041f1e;
+  --canvas-color: #fbf9f5;
+  --white-color: #ffffff;
+  --off-white-color: #f5f5f5;
+  --title-color: #222831;
+  --paragraph-color: #252a34;
+  --body-color: #666666;
+  --border-color: #cccccc;
+  --hints-color: #767a7a;
+  --light-color: #999999;
+  --alert-color: #ff1818;
+  --success-color: #34be82;
+  --warning-color: #f8b400;
+  --promo-teal: #00a7a0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-open-sans), "Open Sans", sans-serif;
+  color: var(--body-color);
+  background-color: var(--canvas-color);
+  overflow-x: hidden;
+}
+
+/* Exact GhorerBazar 1320px container */
+.gb-container {
+  width: 100%;
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* Exact GhorerBazar section-head underline accent (40x4px orange bar) */
+.gb-section-head {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+}
+
+.gb-section-head::after {
+  content: "";
+  position: absolute;
+  width: 44px;
+  height: 4px;
+  border-radius: 30px;
+  background: var(--primary-color);
+  bottom: 0;
+  left: 0;
+}
+
+.gb-section-bar {
+  border-bottom: 1px solid #dddddd;
+  margin-bottom: 20px;
+}
+
+/* Exact GhorerBazar Product Card Style-6 */
+.gb-card-6 {
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--white-color);
+  transition: box-shadow 0.3s ease, border-color 0.25s ease;
+}
+
+.gb-card-6:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  border-color: var(--primary-color);
+}
+
+/* Exact GhorerBazar Top-Selling Card (.tp-product-card) */
+.gb-tp-card {
+  border-radius: 8px;
+  background: var(--white-color);
+  border: 1px solid #e6e6e6;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+
+.gb-tp-card:hover {
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+}
+
+/* Cart bounce animation (exact GetCommerce .cart-bounce) */
+@keyframes gbCartBounce {
+  0%, 100% { transform: scale(1); }
+  35% { transform: scale(1.16); }
+  70% { transform: scale(0.95); }
+}
+
+.cart-bounce-active {
+  animation: gbCartBounce 0.5s ease;
+}
+
+/* Alternating discount flag classes matching inline_26.js */
+.gb-flag-discount {
+  background: #111827;
+  color: #ffffff;
+}
+.gb-flag-label {
+  background: var(--primary-color);
+  color: #ffffff;
+}
+
+/* Glassmorphic Flash Countdown overlay on product cards */
+.gb-card-countdown {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* Hide scrollbars nicely */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Rich HTML description & CMS content styling */
+.gb-rich-html h1,
+.gb-rich-html h2,
+.gb-rich-html h3 {
+  font-weight: 700;
+  color: var(--title-color);
+  margin: 14px 0 10px;
+}
+.gb-rich-html h2 { font-size: 1.3rem; }
+.gb-rich-html h3 { font-size: 1.1rem; }
+.gb-rich-html p {
+  margin-bottom: 12px;
+  line-height: 1.75;
+  color: var(--paragraph-color);
+}
+.gb-rich-html ul,
+.gb-rich-html ol {
+  padding-left: 22px;
+  margin-bottom: 14px;
+}
+.gb-rich-html ul { list-style: disc; }
+.gb-rich-html ol { list-style: decimal; }
+.gb-rich-html a {
+  color: var(--primary-color);
+  text-decoration: underline;
+}
+.gb-rich-html table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+}
+.gb-rich-html th,
+.gb-rich-html td {
+  border: 1px solid #e5e7eb;
+  padding: 8px 12px;
+  text-align: left;
+}
+
+/* Print mode for invoices & courier labels */
+@media print {
+  aside, header, nav, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
