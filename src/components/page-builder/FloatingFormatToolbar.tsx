@@ -3,8 +3,8 @@
 import React, { useEffect, useState } from "react";
 import { Bold, Eraser, Highlighter, Italic, Link2, Strikethrough, Underline } from "lucide-react";
 
-const TEXT_COLORS = ["#222831", "#041f1e", "#f48721", "#168755", "#dc2626", "#2563eb", "#ffffff"];
-const BG_HIGHLIGHTS = ["#fef08a", "#FFF2EA", "#dcfce7", "#dbeafe", "transparent"];
+const TEXT_COLORS = ["#1e1e1e", "#1e1e1e", "#ff9149", "#168755", "#dc2626", "#2563eb", "#ffffff"];
+const BG_HIGHLIGHTS = ["#fef08a", "#FFF4EB", "#dcfce7", "#dbeafe", "transparent"];
 
 /**
  * WordPress Gutenberg / Notion-style Floating Rich Formatting Toolbar.
@@ -125,7 +125,7 @@ export default function FloatingFormatToolbar({ active }: { active: boolean }) {
           }}
           className="px-2 py-1 rounded-lg hover:bg-white/15 font-extrabold inline-flex items-center gap-1"
         >
-          <span className="underline decoration-[#f48721] decoration-2">A</span>
+          <span className="underline decoration-[#ff9149] decoration-2">A</span>
         </button>
         {showColorMenu && (
           <div className="absolute top-full left-1/2 -translate-x-1/2 mt-1.5 p-2 rounded-xl bg-[#0f172a] border border-white/15 shadow-xl flex items-center gap-1.5">

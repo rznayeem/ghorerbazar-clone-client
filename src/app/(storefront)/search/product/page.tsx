@@ -6,12 +6,12 @@ import CatalogView from "@/components/storefront/CatalogView";
 
 function SearchResultsContent() {
   const sp = useSearchParams();
-  // Exact GhorerBazar ?keyword= query param (with ?q= fallback)
+  // ?keyword= query param (with ?q= fallback)
   const q = sp.get("keyword") || sp.get("q") || "";
   return (
     <CatalogView
       title={q ? `Search Results: "${q}"` : "Search Products"}
-      subtitle={q ? `Showing matching products across GhorerBazar for "${q}"` : "Type a keyword to search our catalog."}
+      subtitle={q ? `Showing matching products across Adi Swad for "${q}"` : "Type a keyword to search our catalog."}
       initialSearch={q}
     />
   );

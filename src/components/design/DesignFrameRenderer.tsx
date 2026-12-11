@@ -36,7 +36,7 @@ function ElementContent({
     fontSize: cq(fontSize, frameWidth),
     fontWeight: el.fontWeight || 400,
     fontFamily: el.fontFamily,
-    color: el.color || "#222831",
+    color: el.color || "#1e1e1e",
     textAlign: el.align || "left",
     lineHeight: el.lineHeight || 1.25,
     letterSpacing: el.letterSpacing ? `${el.letterSpacing}em` : undefined,
@@ -120,11 +120,11 @@ function ElementContent({
             )}
           </div>
           <div style={{ padding: "5cqw", display: "flex", flexDirection: "column", gap: "2cqw" }}>
-            <div style={{ fontSize: "6cqw", fontWeight: 700, color: "#222831", lineHeight: 1.2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+            <div style={{ fontSize: "6cqw", fontWeight: 700, color: "#1e1e1e", lineHeight: 1.2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
               {p?.name || "Product name"}
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: "3cqw" }}>
-              <span style={{ fontSize: "7.5cqw", fontWeight: 800, color: "#f48721" }}>{p ? formatTaka(p.price) : "৳0"}</span>
+              <span style={{ fontSize: "7.5cqw", fontWeight: 800, color: "#ff9149" }}>{p ? formatTaka(p.price) : "৳0"}</span>
               {p?.regularPrice && p.regularPrice > p.price ? (
                 <span style={{ fontSize: "5cqw", color: "#9ca3af", textDecoration: "line-through" }}>{formatTaka(p.regularPrice)}</span>
               ) : null}

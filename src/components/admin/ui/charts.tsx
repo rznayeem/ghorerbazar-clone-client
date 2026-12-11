@@ -155,7 +155,7 @@ export function AreaChart({
       )}
       {hover !== null && data[hover] && width > 0 && (
         <div
-          className="pointer-events-none absolute z-10 bg-[#0b1f1e] text-white text-[11px] rounded-lg shadow-xl px-3 py-2 min-w-[140px]"
+          className="pointer-events-none absolute z-10 bg-[#242220] text-white text-[11px] rounded-lg shadow-xl px-3 py-2 min-w-[140px]"
           style={{
             left: Math.min(Math.max(xAt(hover) - 70, 0), width - 150),
             top: (showLegend ? 22 : 0) + 4,
@@ -183,7 +183,7 @@ export function AreaChart({
 export function ColumnChart({
   data,
   valueKey,
-  color = "#f48721",
+  color = "#ff9149",
   height = 200,
   formatValue = (v: number) => String(v),
 }: {
@@ -245,7 +245,7 @@ export function ColumnChart({
       )}
       {hover !== null && data[hover] && (
         <div
-          className="pointer-events-none absolute top-0 z-10 bg-[#0b1f1e] text-white text-[11px] rounded-lg px-2.5 py-1.5 shadow-xl"
+          className="pointer-events-none absolute top-0 z-10 bg-[#242220] text-white text-[11px] rounded-lg px-2.5 py-1.5 shadow-xl"
           style={{ left: Math.min(Math.max(padL + hover * slot + slot / 2 - 50, 0), width - 110) }}
         >
           <div className="text-gray-300 font-semibold">{data[hover].label}</div>
@@ -261,7 +261,7 @@ export function ColumnChart({
  * ------------------------------------------------------------------------- */
 export function Sparkline({
   values,
-  color = "#f48721",
+  color = "#ff9149",
   height = 34,
 }: {
   values: number[];
@@ -351,7 +351,7 @@ export function DonutChart({
           <div className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide">
             {hover !== null ? segments[hover].label : centerLabel}
           </div>
-          <div className="text-base font-extrabold text-[#222831]">
+          <div className="text-base font-extrabold text-[#1e1e1e]">
             {hover !== null ? formatValue(segments[hover].value) : centerValue}
           </div>
         </div>
@@ -370,7 +370,7 @@ export function DonutChart({
                 <span className="w-2.5 h-2.5 rounded-sm shrink-0" style={{ backgroundColor: s.color }} />
                 <span className="truncate">{s.label}</span>
               </span>
-              <span className="font-bold text-[#222831] whitespace-nowrap">
+              <span className="font-bold text-[#1e1e1e] whitespace-nowrap">
                 {formatValue(s.value)} <span className="text-gray-400 font-semibold">· {pct}%</span>
               </span>
             </div>
@@ -386,7 +386,7 @@ export function DonutChart({
  * ------------------------------------------------------------------------- */
 export function BarList({
   items,
-  color = "#f48721",
+  color = "#ff9149",
   formatValue = (v: number) => String(v),
 }: {
   items: { label: string; value: number; sub?: string; href?: string }[];
@@ -403,12 +403,12 @@ export function BarList({
             style={{ width: `${(it.value / max) * 100}%`, backgroundColor: color, opacity: 0.12 }}
           />
           <div className="relative flex items-center justify-between gap-3 px-2.5 py-1.5 text-xs">
-            <span className="font-semibold text-[#222831] truncate">
+            <span className="font-semibold text-[#1e1e1e] truncate">
               <span className="text-gray-400 mr-1.5">{idx + 1}.</span>
               {it.label}
               {it.sub ? <span className="text-gray-400 font-normal ml-1.5">{it.sub}</span> : null}
             </span>
-            <span className="font-extrabold text-[#222831] whitespace-nowrap">{formatValue(it.value)}</span>
+            <span className="font-extrabold text-[#1e1e1e] whitespace-nowrap">{formatValue(it.value)}</span>
           </div>
         </div>
       ))}
@@ -422,7 +422,7 @@ export function BarList({
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 export function Heatmap({
   matrix,
-  color = "#f48721",
+  color = "#ff9149",
   formatValue = (v: number) => `${v} orders`,
 }: {
   matrix: number[][];

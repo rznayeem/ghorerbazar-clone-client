@@ -13,7 +13,7 @@ export default function CartDrawer() {
     useStore();
   const [upsells, setUpsells] = useState<Product[]>([]);
 
-  // Fetch Inside-Cart Related Upsell Products (mirrors GhorerBazar .sc-rel-product-slider)
+  // Fetch Inside-Cart Related Upsell Products
   useEffect(() => {
     if (!cartOpen) return;
     const exclude = cart.map((c) => c.productId).join(",");
@@ -42,9 +42,9 @@ export default function CartDrawer() {
 
       <aside className="relative w-full max-w-[430px] bg-white h-full shadow-2xl flex flex-col z-10">
         {/* Header */}
-        <div className="px-5 py-4 border-b flex items-center justify-between bg-[#041f1e] text-white">
+        <div className="px-5 py-4 border-b flex items-center justify-between bg-[#1e1e1e] text-white">
           <div className="flex items-center gap-2.5">
-            <ShoppingBag className="w-5 h-5 text-[#f48721]" />
+            <ShoppingBag className="w-5 h-5 text-[#ff9149]" />
             <h2 className="font-bold text-base">Shopping Cart ({cartCount})</h2>
           </div>
           <button
@@ -59,9 +59,9 @@ export default function CartDrawer() {
 
         {/* Free Delivery Progress Bar */}
         {threshold > 0 ? (
-          <div className="px-5 py-3 bg-[#fffafa] border-b border-[#ffede5]">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#222831]">
-              <Truck className="w-4 h-4 text-[#ff9800] shrink-0" />
+          <div className="px-5 py-3 bg-[#FDF6EE] border-b border-[#FFD9BD]">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#1e1e1e]">
+              <Truck className="w-4 h-4 text-[#ff9149] shrink-0" />
               {freeUnlocked ? (
                 <span className="text-[#168755] font-bold">
                   You unlocked FREE Nationwide Delivery!
@@ -80,7 +80,7 @@ export default function CartDrawer() {
                   width: `${progressPct}%`,
                   background: freeUnlocked
                     ? "#34be82"
-                    : "linear-gradient(90deg, #ff9800, #ffc107)",
+                    : "linear-gradient(90deg, #ff9149, #ff9800)",
                 }}
               />
             </div>
@@ -124,7 +124,7 @@ export default function CartDrawer() {
               {cart.map((item) => (
                 <div
                   key={item.key}
-                  className="flex gap-3 p-3 bg-[#FBF9F5] border border-gray-200/80 rounded-lg items-center"
+                  className="flex gap-3 p-3 bg-[#FDF6EE] border border-gray-200/80 rounded-lg items-center"
                 >
                   <Link
                     href={`/products/${item.slug}`}
@@ -137,7 +137,7 @@ export default function CartDrawer() {
                     <Link
                       href={`/products/${item.slug}`}
                       onClick={() => setCartOpen(false)}
-                      className="text-sm font-semibold text-[#222831] line-clamp-2 hover:text-[var(--primary-color)]"
+                      className="text-sm font-semibold text-[#1e1e1e] line-clamp-2 hover:text-[var(--primary-color)]"
                     >
                       {item.name}
                     </Link>
@@ -185,7 +185,7 @@ export default function CartDrawer() {
           {/* Inside-Cart Related Products Upsell Carousel (.sc-rel-product-slider) */}
           {upsells.length > 0 ? (
             <div className="pt-3 border-t border-gray-200">
-              <div className="text-xs font-extrabold uppercase tracking-wide text-[#041f1e] mb-2.5 flex items-center justify-between">
+              <div className="text-xs font-extrabold uppercase tracking-wide text-[#1e1e1e] mb-2.5 flex items-center justify-between">
                 <span>You May Also Like</span>
                 <span className="text-[10px] font-semibold text-gray-400">Quick Add</span>
               </div>
@@ -206,7 +206,7 @@ export default function CartDrawer() {
                         className="w-11 h-11 rounded object-cover border shrink-0"
                       />
                       <div className="min-w-0">
-                        <div className="text-[11px] font-semibold text-[#222831] line-clamp-2 leading-tight">
+                        <div className="text-[11px] font-semibold text-[#1e1e1e] line-clamp-2 leading-tight">
                           {p.name}
                         </div>
                         <div className="text-xs font-extrabold text-[var(--primary-color)] mt-0.5">
@@ -241,12 +241,12 @@ export default function CartDrawer() {
         {cart.length > 0 ? (
           <div className="p-5 border-t bg-white space-y-2.5 shadow-[0_-4px_15px_rgba(0,0,0,0.05)]">
             {totalSavings > 0 ? (
-              <div className="flex justify-between text-xs font-bold text-[#00a7a0]">
+              <div className="flex justify-between text-xs font-bold text-[#ff9149]">
                 <span>Instant Savings</span>
                 <span>-{formatTaka(totalSavings)}</span>
               </div>
             ) : null}
-            <div className="flex justify-between items-center text-base font-extrabold text-[#222831]">
+            <div className="flex justify-between items-center text-base font-extrabold text-[#1e1e1e]">
               <span>Subtotal</span>
               <span className="text-lg text-[var(--primary-color)]">{formatTaka(cartSubtotal)}</span>
             </div>

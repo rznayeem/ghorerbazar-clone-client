@@ -56,7 +56,7 @@ export default function ProductCard({
   else if (product.isNewArrival) flagLabel = "New Arrival";
   else if (product.isOffered) flagLabel = "Offered Items";
 
-  // Mirrors GhorerBazar inline_26.js alternating discount/flag badge (2500ms interval)
+  // Alternating discount/flag badge (2500ms interval)
   useEffect(() => {
     if (!flagLabel || discountPct <= 0) return;
     const t = setInterval(() => setShowDiscountBadge((v) => !v), 2500);
@@ -94,7 +94,7 @@ export default function ProductCard({
           ? `cursor-pointer ${
               isEditorSelected
                 ? "ring-2 ring-[#0d99ff] border-[#0d99ff]"
-                : "hover:ring-2 hover:ring-[#f48721]/80"
+                : "hover:ring-2 hover:ring-[#ff9149]/80"
             }`
           : ""
       }`}
@@ -104,27 +104,27 @@ export default function ProductCard({
           className={`absolute top-1.5 left-1/2 -translate-x-1/2 z-30 px-2 py-0.5 rounded-full text-[10px] font-extrabold inline-flex items-center gap-1 shadow transition ${
             isEditorSelected
               ? "bg-[#0d99ff] text-white opacity-100"
-              : "bg-[#041f1e]/90 text-white opacity-0 group-hover:opacity-100"
+              : "bg-[#1e1e1e]/90 text-white opacity-0 group-hover:opacity-100"
           }`}
         >
           <Pencil className="w-2.5 h-2.5" /> {isEditorSelected ? "Editing Product" : "Edit Product"}
         </span>
       )}
       {/* Media Stage */}
-      <div className="relative aspect-square bg-[#fafafa] overflow-hidden rounded-[2px]">
+      <div className="relative aspect-square bg-[#FDF6EE] overflow-hidden rounded-xl border border-[#f2e8dc]">
         <Link href={`/products/${product.slug}`} className="block w-full h-full">
           <SafeImage
             src={displayImage}
             alt={product.name}
             loading="lazy"
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.06]"
           />
         </Link>
 
-        {/* Top-Left Flag / Alternating Discount-Flag Badge (exact GetCommerce .flag-name / .discount-flag) */}
+        {/* Top-Left Flag / Alternating Discount-Flag Pill Badge */}
         {flagLabel ? (
           <span
-            className={`absolute top-1.5 left-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded-[4px] transition-colors shadow-xs ${
+            className={`absolute top-2 left-2 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full transition-colors shadow-xs tracking-wide ${
               discountPct > 0 && showDiscountBadge ? "gb-flag-discount" : "gb-flag-label"
             }`}
           >
@@ -132,13 +132,10 @@ export default function ProductCard({
           </span>
         ) : null}
 
-        {/* Top-Right Save % Label (exact #34be82 .save-label) */}
+        {/* Top-Right Save % Pill */}
         {discountPct > 0 ? (
-          <span
-            className="absolute top-1.5 right-1.5 text-[10px] font-bold text-white px-1.5 py-0.5 rounded-[4px] shadow-xs"
-            style={{ backgroundColor: "var(--success-color)" }}
-          >
-            Save {discountPct}%
+          <span className="absolute top-2 right-2 text-[10px] font-extrabold bg-white/95 text-[#b84e0a] border border-[#FFD9BD] px-2 py-0.5 rounded-full shadow-xs">
+            -{discountPct}%
           </span>
         ) : null}
 
@@ -147,25 +144,25 @@ export default function ProductCard({
           type="button"
           onClick={() => toggleWishlist(product.id)}
           aria-label="Toggle wishlist"
-          className={`absolute bottom-2 right-2 w-7 h-7 rounded-full flex items-center justify-center shadow transition-colors ${
+          className={`absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full flex items-center justify-center shadow-sm transition-all ${
             isWishlisted
-              ? "bg-[#ff3f33] text-white"
-              : "bg-white/90 text-gray-600 hover:bg-[var(--primary-color)] hover:text-white"
+              ? "bg-[#ff3f33] text-white scale-105"
+              : "bg-white/95 text-[#5a5550] hover:bg-[#1e1e1e] hover:text-[#ff9149]"
           }`}
         >
           <Heart className="w-3.5 h-3.5" fill={isWishlisted ? "currentColor" : "none"} />
         </button>
 
-        {/* Glassmorphic Flash Sale Countdown Overlay (exact card-style-6.css .offer-countdown) */}
+        {/* Glassmorphic Flash Sale Countdown Overlay */}
         {product.isFlashSale && product.flashSaleEndsAt ? (
-          <div className="gb-card-countdown absolute bottom-2 left-1/2 -translate-x-1/2 px-2 py-1 rounded-[5px] shadow-xs">
+          <div className="gb-card-countdown absolute bottom-2 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-full shadow-xs">
             <CountdownTimer endsAt={product.flashSaleEndsAt} compact />
           </div>
         ) : null}
 
         {displayStock <= 0 ? (
-          <div className="absolute inset-0 bg-black/45 flex items-center justify-center">
-            <span className="bg-white text-[#ff1818] font-bold text-xs px-3 py-1 rounded uppercase">
+          <div className="absolute inset-0 bg-[#1e1e1e]/55 backdrop-blur-[1px] flex items-center justify-center">
+            <span className="bg-white text-[#1e1e1e] font-extrabold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wide shadow">
               Out of Stock
             </span>
           </div>
@@ -173,28 +170,28 @@ export default function ProductCard({
       </div>
 
       {/* Product Details */}
-      <div className="pt-3 flex flex-col flex-1 justify-between gap-2">
+      <div className="pt-3.5 flex flex-col flex-1 justify-between gap-2.5">
         <div>
           <Link
             href={`/products/${product.slug}`}
-            className="block text-[14px] sm:text-[15px] font-medium text-[#020101] leading-[1.35] line-clamp-2 min-h-[38px] hover:text-[var(--secondary-color)] transition-colors"
+            className="block text-[14px] sm:text-[15px] font-bold text-[#1e1e1e] leading-[1.35] line-clamp-2 min-h-[40px] hover:text-[#b84e0a] transition-colors"
           >
             {product.name}
           </Link>
 
-          {/* Variant Color Swatches & Pack Pills (exact card-style-6 .variant-colors .color-dot) */}
+          {/* Variant Color Swatches & Pack Pills */}
           {variants.length > 1 ? (
-            <div className="mt-1.5 flex items-center gap-1.5 flex-wrap">
+            <div className="mt-2 flex items-center gap-1.5 flex-wrap">
               {variants.slice(0, 4).map((v, idx) => (
                 <button
                   key={v.id}
                   type="button"
                   title={[v.colorName, v.sizeName].filter(Boolean).join(" - ")}
                   onClick={() => setSelectedColorIdx(idx)}
-                  className={`text-[10px] px-1.5 py-0.5 rounded border font-semibold transition-all inline-flex items-center gap-1 ${
+                  className={`text-[10.5px] px-2 py-0.5 rounded-full border font-bold transition-all inline-flex items-center gap-1 ${
                     idx === selectedColorIdx
-                      ? "border-[var(--primary-color)] bg-[#FFF2EA] text-[var(--primary-color)]"
-                      : "border-gray-200 text-gray-600 hover:border-gray-400"
+                      ? "border-[#ff9149] bg-[#FFF4EB] text-[#b84e0a]"
+                      : "border-[#e8ddd2] text-[#5a5550] hover:border-[#ff9149]"
                   }`}
                 >
                   {v.colorHex ? (
@@ -210,46 +207,41 @@ export default function ProductCard({
           ) : null}
 
           <div className="mt-2 flex items-baseline gap-2 flex-wrap">
-            <span className="text-[16px] font-bold text-[var(--primary-color)]">
+            <span className="text-[17px] font-extrabold text-[#1e1e1e]">
               {formatTaka(displayPrice)}
             </span>
             {hasDiscount ? (
-              <span className="text-[13px] text-[#767a7a] line-through">
+              <span className="text-[12.5px] text-[#8c8279] line-through">
                 {formatTaka(displayRegular!)}
               </span>
             ) : null}
           </div>
         </div>
 
-        {/* Exact card-style-6 40px Outlined Add To Cart -> In-Place Orange-Capped Stepper */}
+        {/* Signature Adi Swad Obsidian-to-Apricot Rounded Pill CTA */}
         {displayStock <= 0 ? (
           <button
             type="button"
             disabled
-            className="w-full h-[36px] sm:h-[40px] text-xs font-semibold rounded-[4px] border border-[#ff1818] text-[#ff1818] cursor-not-allowed"
+            className="w-full h-[38px] sm:h-[42px] text-xs font-bold rounded-xl border border-[#e8ddd2] bg-[#f7efe6] text-[#8c8279] cursor-not-allowed"
           >
-            Stock Out
+            Currently Sold Out
           </button>
         ) : qtyInCart > 0 ? (
-          <div
-            className="w-full h-[36px] sm:h-[40px] flex items-center justify-between rounded-[4px] overflow-hidden border bg-white"
-            style={{ borderColor: "var(--primary-color)" }}
-          >
+          <div className="w-full h-[38px] sm:h-[42px] flex items-center justify-between rounded-xl overflow-hidden border-2 border-[#ff9149] bg-[#FFF4EB]">
             <button
               type="button"
               onClick={() => updateCartQty(cartKey, qtyInCart - 1)}
-              className="w-[36px] sm:w-[40px] h-full text-white flex items-center justify-center transition-colors hover:opacity-90"
-              style={{ backgroundColor: "var(--primary-color)" }}
+              className="w-[38px] sm:w-[42px] h-full bg-[#1e1e1e] hover:bg-[#ff9149] text-white hover:text-[#1e1e1e] flex items-center justify-center transition-colors"
               aria-label="Decrease quantity"
             >
               <Minus className="w-4 h-4" />
             </button>
-            <span className="text-[14px] font-bold text-[var(--title-color)] select-none">{qtyInCart}</span>
+            <span className="text-[14px] font-extrabold text-[#1e1e1e] select-none">{qtyInCart}</span>
             <button
               type="button"
               onClick={() => updateCartQty(cartKey, qtyInCart + 1)}
-              className="w-[36px] sm:w-[40px] h-full text-white flex items-center justify-center transition-colors hover:opacity-90"
-              style={{ backgroundColor: "var(--primary-color)" }}
+              className="w-[38px] sm:w-[42px] h-full bg-[#1e1e1e] hover:bg-[#ff9149] text-white hover:text-[#1e1e1e] flex items-center justify-center transition-colors"
               aria-label="Increase quantity"
             >
               <Plus className="w-4 h-4" />
@@ -259,19 +251,7 @@ export default function ProductCard({
           <button
             type="button"
             onClick={() => addToCart(productToCart, 1, variantKey, variantLabel)}
-            className="w-full h-[36px] sm:h-[40px] px-2 rounded-[4px] text-[12px] sm:text-[14px] font-semibold border transition-all flex items-center justify-center gap-1.5 bg-transparent hover:text-white"
-            style={{
-              borderColor: "var(--primary-color)",
-              color: "var(--primary-color)",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = "var(--primary-color)";
-              e.currentTarget.style.color = "#ffffff";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = "transparent";
-              e.currentTarget.style.color = "var(--primary-color)";
-            }}
+            className="w-full h-[38px] sm:h-[42px] px-3 rounded-xl text-[12.5px] sm:text-[13.5px] font-bold bg-[#1e1e1e] text-white hover:bg-[var(--primary-color)] hover:text-[#1e1e1e] transition-all flex items-center justify-center gap-1.5 shadow-xs"
           >
             <ShoppingCart className="w-3.5 h-3.5 hidden sm:inline" />
             <span>{ctaLabel}</span>

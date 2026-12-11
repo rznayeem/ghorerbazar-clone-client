@@ -85,14 +85,14 @@ interface LegacySearchLog {
 }
 
 const CHANNEL_COLORS: Record<string, string> = {
-  WEB: "#f48721",
+  WEB: "#ff9149",
   POS: "#168755",
   CAMPAIGN: "#6366f1",
   PHONE: "#0ea5e9",
 };
 
 const PAYMENT_COLORS: Record<string, string> = {
-  COD: "#f48721",
+  COD: "#ff9149",
   BKASH: "#e11d48",
   NAGAD: "#ea580c",
   SSLCOMMERZ: "#2563eb",
@@ -181,7 +181,7 @@ export default function AdminDashboardPage() {
       ) : !data ? (
         <Card>
           <div className="text-center py-8 text-xs text-gray-500">
-            Unable to load analytics overview. Ensure `ghorerbazar-server` is running and connected to PostgreSQL.
+            Unable to load analytics overview. Ensure the backend API server is running and connected to PostgreSQL.
           </div>
         </Card>
       ) : (
@@ -194,7 +194,7 @@ export default function AdminDashboardPage() {
               delta={data.kpis.revenue.delta}
               icon={TrendingUp}
               spark={revSpark}
-              sparkColor="#f48721"
+              sparkColor="#ff9149"
             />
             <StatCard
               label={`Gross Profit (${data.kpis.margin.value}% margin)`}
@@ -256,7 +256,7 @@ export default function AdminDashboardPage() {
               title="Revenue vs. Gross Profit Trajectory"
               description="Daily realized revenue and COGS-adjusted gross profit across selected period"
               actions={
-                <Link href="/admin/finance" className="text-xs font-bold text-[#f48721] hover:underline">
+                <Link href="/admin/finance" className="text-xs font-bold text-[#ff9149] hover:underline">
                   P&amp;L Statement →
                 </Link>
               }
@@ -264,7 +264,7 @@ export default function AdminDashboardPage() {
               <AreaChart
                 data={data.series}
                 series={[
-                  { key: "revenue", label: "Net Revenue", color: "#f48721" },
+                  { key: "revenue", label: "Net Revenue", color: "#ff9149" },
                   { key: "profit", label: "Gross Profit", color: "#168755" },
                 ]}
                 height={270}
@@ -277,7 +277,7 @@ export default function AdminDashboardPage() {
               title="Fulfillment Pipeline & Recovery"
               description="Order status distribution + abandoned cart recovery"
               actions={
-                <Link href="/admin/orders" className="text-xs font-bold text-[#f48721] hover:underline">
+                <Link href="/admin/orders" className="text-xs font-bold text-[#ff9149] hover:underline">
                   Kanban →
                 </Link>
               }
@@ -295,12 +295,12 @@ export default function AdminDashboardPage() {
                           <Badge tone={statusTone(st)} dot>
                             {st}
                           </Badge>
-                          <span className="font-extrabold text-[#222831]">
+                          <span className="font-extrabold text-[#1e1e1e]">
                             {cnt} <span className="text-gray-400 font-semibold">({pct}%)</span>
                           </span>
                         </div>
                         <div className="h-1.5 rounded-full bg-gray-100 overflow-hidden">
-                          <div className="h-full rounded-full bg-[#f48721]" style={{ width: `${pct}%` }} />
+                          <div className="h-full rounded-full bg-[#ff9149]" style={{ width: `${pct}%` }} />
                         </div>
                       </div>
                     );
@@ -309,7 +309,7 @@ export default function AdminDashboardPage() {
 
                 <div className="pt-3 mt-3 border-t border-gray-100 flex items-center justify-between text-xs">
                   <div>
-                    <div className="font-bold text-[#222831]">Cart Recovery Desk</div>
+                    <div className="font-bold text-[#1e1e1e]">Cart Recovery Desk</div>
                     <div className="text-[11px] text-gray-500">
                       {data.kpis.recovery.recovered}/{data.kpis.recovery.captured} leads converted
                     </div>
@@ -369,7 +369,7 @@ export default function AdminDashboardPage() {
               title="Top Performing SKUs"
               description="Ranked by net line-item revenue"
               actions={
-                <Link href="/admin/products" className="text-xs font-bold text-[#f48721] hover:underline">
+                <Link href="/admin/products" className="text-xs font-bold text-[#ff9149] hover:underline">
                   Catalog →
                 </Link>
               }
@@ -395,7 +395,7 @@ export default function AdminDashboardPage() {
               className="xl:col-span-6"
               title="Latest Omnichannel Orders"
               actions={
-                <Link href="/admin/orders" className="text-xs font-bold text-[#f48721] hover:underline">
+                <Link href="/admin/orders" className="text-xs font-bold text-[#ff9149] hover:underline">
                   Open All Orders →
                 </Link>
               }
@@ -415,12 +415,12 @@ export default function AdminDashboardPage() {
                   <tbody className="divide-y divide-gray-100">
                     {data.recentOrders.map((o) => (
                       <tr key={o.id} className="hover:bg-gray-50/70">
-                        <td className="py-2.5 px-4 font-mono font-extrabold text-[#041f1e]">{o.orderNo}</td>
-                        <td className="py-2.5 px-3 font-semibold text-[#222831]">{o.customerName}</td>
+                        <td className="py-2.5 px-4 font-mono font-extrabold text-[#1e1e1e]">{o.orderNo}</td>
+                        <td className="py-2.5 px-3 font-semibold text-[#1e1e1e]">{o.customerName}</td>
                         <td className="py-2.5 px-3">
                           <Badge tone={o.channel === "POS" ? "teal" : "orange"}>{o.channel}</Badge>
                         </td>
-                        <td className="py-2.5 px-3 text-right font-extrabold text-[#222831]">
+                        <td className="py-2.5 px-3 text-right font-extrabold text-[#1e1e1e]">
                           {formatTaka(o.totalAmount)}
                         </td>
                         <td className="py-2.5 px-4 text-right">
@@ -443,7 +443,7 @@ export default function AdminDashboardPage() {
                 </span>
               }
               actions={
-                <Link href="/admin/inventory" className="text-xs font-bold text-[#f48721] hover:underline">
+                <Link href="/admin/inventory" className="text-xs font-bold text-[#ff9149] hover:underline">
                   Restock →
                 </Link>
               }
@@ -459,7 +459,7 @@ export default function AdminDashboardPage() {
                       <div className="flex items-center gap-2 min-w-0">
                         <SafeImage src={p.thumbnail} alt="" className="w-8 h-8 rounded-lg object-cover border shrink-0" />
                         <div className="min-w-0">
-                          <div className="font-bold text-[#222831] truncate">{p.name}</div>
+                          <div className="font-bold text-[#1e1e1e] truncate">{p.name}</div>
                           <div className="text-[10px] text-gray-400 font-mono">{p.sku || `#${p.id}`}</div>
                         </div>
                       </div>
@@ -472,7 +472,7 @@ export default function AdminDashboardPage() {
               {searchLogs.length > 0 && (
                 <div className="mt-4 pt-3 border-t border-gray-100 space-y-1.5">
                   <div className="text-[10.5px] font-extrabold uppercase text-gray-400 flex items-center gap-1">
-                    <Search className="w-3 h-3 text-[#f48721]" /> Top Search Queries
+                    <Search className="w-3 h-3 text-[#ff9149]" /> Top Search Queries
                   </div>
                   {searchLogs.slice(0, 4).map((s) => (
                     <div key={s.id} className="flex items-center justify-between text-[11px]">
@@ -490,19 +490,19 @@ export default function AdminDashboardPage() {
               className="xl:col-span-3"
               title={
                 <span className="inline-flex items-center gap-1.5">
-                  <Activity className="w-4 h-4 text-[#f48721]" /> Live Audit Stream
+                  <Activity className="w-4 h-4 text-[#ff9149]" /> Live Audit Stream
                 </span>
               }
               actions={
-                <Link href="/admin/staff" className="text-xs font-bold text-[#f48721] hover:underline">
+                <Link href="/admin/staff" className="text-xs font-bold text-[#ff9149] hover:underline">
                   Full Log →
                 </Link>
               }
             >
               <div className="space-y-2.5 max-h-72 overflow-y-auto pr-1">
                 {data.activity.map((a) => (
-                  <div key={a.id} className="border-l-2 border-[#f48721]/60 pl-2.5 py-0.5 text-xs">
-                    <div className="font-semibold text-[#222831] leading-snug">{a.summary}</div>
+                  <div key={a.id} className="border-l-2 border-[#ff9149]/60 pl-2.5 py-0.5 text-xs">
+                    <div className="font-semibold text-[#1e1e1e] leading-snug">{a.summary}</div>
                     <div className="text-[10px] text-gray-400 mt-0.5">
                       {a.actorName} • {new Date(a.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                     </div>

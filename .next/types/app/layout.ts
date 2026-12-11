@@ -1,4 +1,4 @@
-// File: D:\Projects\New folder\ghorerbazar-client\src\app\layout.tsx
+// File: D:\All Projects\ecommerce\ghorerbazar-clone-client\src\app\layout.tsx
 import * as entry from '../../../src/app/layout.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 

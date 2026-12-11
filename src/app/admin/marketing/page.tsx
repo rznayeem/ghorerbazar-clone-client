@@ -210,7 +210,7 @@ export default function AdminMarketingPage() {
               sortValue: (b) => b.title,
               cell: (b) => (
                 <div>
-                  <div className="font-bold text-[#222831]">{b.title}</div>
+                  <div className="font-bold text-[#1e1e1e]">{b.title}</div>
                   <div className="text-[11px] font-mono text-gray-400">{b.linkUrl || "/"}</div>
                 </div>
               ),
@@ -268,7 +268,7 @@ export default function AdminMarketingPage() {
               sortValue: (c) => c.code,
               cell: (c) => (
                 <div>
-                  <div className="font-mono font-extrabold text-[#041f1e]">{c.code}</div>
+                  <div className="font-mono font-extrabold text-[#1e1e1e]">{c.code}</div>
                   <div className="text-[11px] text-gray-400">{c.description}</div>
                 </div>
               ),
@@ -303,7 +303,7 @@ export default function AdminMarketingPage() {
                   {c.usageLimit ? (
                     <div className="w-24 h-1.5 bg-gray-100 rounded-full overflow-hidden mt-1">
                       <div
-                        className="h-full bg-[#f48721]"
+                        className="h-full bg-[#ff9149]"
                         style={{ width: `${Math.min(100, Math.round((c.usedCount / c.usageLimit) * 100))}%` }}
                       />
                     </div>
@@ -361,7 +361,7 @@ export default function AdminMarketingPage() {
                 <img src={resolveImageUrl(p.image)} alt={p.name} className="w-20 h-16 object-cover rounded-xl border" />
               ),
             },
-            { key: "name", header: "Campaign", cell: (p) => <span className="font-bold text-[#222831]">{p.name}</span> },
+            { key: "name", header: "Campaign", cell: (p) => <span className="font-bold text-[#1e1e1e]">{p.name}</span> },
             {
               key: "style",
               header: "Trigger & Cooldown",
@@ -438,7 +438,7 @@ export default function AdminMarketingPage() {
           <Field label="Desktop Image *">
             <div className="flex gap-2">
               <input required value={bForm.desktopImage} onChange={(e) => setBForm((f) => ({ ...f, desktopImage: e.target.value }))} className={inputClass} />
-              <label className="px-3 py-2 rounded-lg bg-[#041f1e] text-white font-bold cursor-pointer inline-flex items-center shrink-0">
+              <label className="px-3 py-2 rounded-lg bg-[#1e1e1e] text-white font-bold cursor-pointer inline-flex items-center shrink-0">
                 <Upload className="w-3.5 h-3.5" />
                 <input
                   type="file"
@@ -583,7 +583,7 @@ export default function AdminMarketingPage() {
                 <img src={resolveImageUrl(pForm.image)} alt="" className="w-full h-24 object-cover" />
                 <div className="p-2 text-center">
                   <div className="font-extrabold text-[10px] truncate">{pForm.name || "Campaign Offer"}</div>
-                  <div className="text-[9px] text-[#f48721] font-bold">Shop Now →</div>
+                  <div className="text-[9px] text-[#ff9149] font-bold">Shop Now →</div>
                 </div>
               </div>
             </div>

@@ -46,7 +46,7 @@ function generateEventId(): string {
   return `ev-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
-// Mirrors GhorerBazar's observed window.TrackingManager (GA4 dataLayer + Meta Pixel fbq + Server-Side CAPI deduplication)
+// Adi Swad window.TrackingManager (GA4 dataLayer + Meta Pixel fbq + Server-Side CAPI deduplication)
 export function trackEcommerceEvent(payload: EcommerceTrackPayload, capiEnabled = true): string {
   const eventId = generateEventId();
   if (typeof window === "undefined") return eventId;

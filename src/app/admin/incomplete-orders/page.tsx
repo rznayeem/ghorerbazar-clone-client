@@ -111,7 +111,7 @@ export default function AdminIncompleteOrdersPage() {
     const clean = lead.phone.replace(/\D/g, "");
     const num = clean.startsWith("0") ? `88${clean}` : clean;
     const msg = encodeURIComponent(
-      `Assalamu Alaikum ${lead.customerName || ""}, your GhorerBazar cart (${formatTaka(
+      `Assalamu Alaikum ${lead.customerName || ""}, your Adi Swad cart (${formatTaka(
         lead.cartTotal
       )}) is reserved! Reply YES or use code WELCOME10 to confirm fast delivery.`
     );
@@ -170,8 +170,8 @@ export default function AdminIncompleteOrdersPage() {
             sortValue: (l) => l.customerName || l.phone,
             cell: (l) => (
               <div>
-                <div className="font-bold text-[#222831]">{l.customerName || "Guest Shopper"}</div>
-                <div className="font-mono text-[11px] text-[#f48721] font-bold">{l.phone}</div>
+                <div className="font-bold text-[#1e1e1e]">{l.customerName || "Guest Shopper"}</div>
+                <div className="font-mono text-[11px] text-[#ff9149] font-bold">{l.phone}</div>
               </div>
             ),
           },
@@ -189,7 +189,7 @@ export default function AdminIncompleteOrdersPage() {
             header: "Cart Value",
             align: "right",
             sortValue: (l) => l.cartTotal,
-            cell: (l) => <span className="font-extrabold text-[#222831]">{formatTaka(l.cartTotal)}</span>,
+            cell: (l) => <span className="font-extrabold text-[#1e1e1e]">{formatTaka(l.cartTotal)}</span>,
           },
           {
             key: "status",
@@ -214,9 +214,9 @@ export default function AdminIncompleteOrdersPage() {
               <div className="inline-flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
                 <a
                   href={`tel:${l.phone}`}
-                  className="px-2.5 py-1.5 rounded-lg border text-[11px] font-bold hover:border-[#f48721] inline-flex items-center gap-1"
+                  className="px-2.5 py-1.5 rounded-lg border text-[11px] font-bold hover:border-[#ff9149] inline-flex items-center gap-1"
                 >
-                  <Phone className="w-3 h-3 text-[#f48721]" /> Call
+                  <Phone className="w-3 h-3 text-[#ff9149]" /> Call
                 </a>
                 <a
                   href={waUrlFor(l)}
@@ -268,14 +268,14 @@ export default function AdminIncompleteOrdersPage() {
       >
         {selectedLead && (
           <div className="space-y-4 text-xs">
-            <div className="p-3.5 rounded-xl bg-[#FBF9F5] border space-y-1">
-              <div className="font-bold text-[#222831]">Shipping Draft</div>
+            <div className="p-3.5 rounded-xl bg-[#FDF6EE] border space-y-1">
+              <div className="font-bold text-[#1e1e1e]">Shipping Draft</div>
               <div>{selectedLead.shippingAddress || "Address not entered yet"}</div>
               <Badge tone="gray">{selectedLead.deliveryZone}</Badge>
             </div>
 
             <div className="space-y-2">
-              <div className="font-extrabold text-[#222831]">Abandoned Cart Items</div>
+              <div className="font-extrabold text-[#1e1e1e]">Abandoned Cart Items</div>
               {(selectedLead.cartItems || []).map((c, idx) => (
                 <div key={idx} className="p-2.5 rounded-xl border flex justify-between">
                   <span className="font-semibold">
@@ -286,10 +286,10 @@ export default function AdminIncompleteOrdersPage() {
               ))}
             </div>
 
-            <div className="p-3.5 rounded-xl border bg-emerald-50/50 space-y-2">
-              <div className="font-extrabold text-[#041f1e]">1-Click Recovery Script (Bangla / English)</div>
+            <div className="p-3.5 rounded-xl border bg-[#FFF4EB]/70 border-[#FFD9BD] space-y-2">
+              <div className="font-extrabold text-[#1e1e1e]">1-Click Recovery Script (Bangla / English)</div>
               <p className="text-gray-700">
-                &ldquo;আসসালামু আলাইকুম {selectedLead.customerName || "স্যার/ম্যাম"}, ঘরের বাজারে আপনার{" "}
+                &ldquo;আসসালামু আলাইকুম {selectedLead.customerName || "স্যার/ম্যাম"}, আদি স্বাদে আপনার{" "}
                 {formatTaka(selectedLead.cartTotal)} টাকার অর্ডারটি অসম্পূর্ণ রয়েছে। আমরা কি ক্যাশ অন ডেলিভারিতে অর্ডারটি কনফার্ম করে দেব?&rdquo;
               </p>
               <Button
@@ -298,7 +298,7 @@ export default function AdminIncompleteOrdersPage() {
                 icon={Copy}
                 onClick={() => {
                   navigator.clipboard?.writeText(
-                    `আসসালামু আলাইকুম ${selectedLead.customerName || ""}, ঘরের বাজারে আপনার ${formatTaka(
+                    `আসসালামু আলাইকুম ${selectedLead.customerName || ""}, আদি স্বাদে আপনার ${formatTaka(
                       selectedLead.cartTotal
                     )} টাকার অর্ডারটি কনফার্ম করতে সাহায্য করতে পারি?`
                   );

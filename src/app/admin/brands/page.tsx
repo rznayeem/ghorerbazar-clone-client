@@ -134,7 +134,7 @@ export default function AdminBrandsPage() {
     <div className="space-y-5">
       <PageHeader
         title="House & Partner Brands"
-        description="Manage GhorerBazar, Honeyraj, Glarvest, Shosti Food, and partner brand showcases."
+        description="Manage Adi Swad flagship & heritage sub-collections (Raw Honey, Heritage Pantry, Royal Dates, Organic) and partner showcases."
         icon={Award}
         actions={
           <>
@@ -158,17 +158,17 @@ export default function AdminBrandsPage() {
           {brands.map((b) => (
             <div
               key={b.id}
-              className="bg-white rounded-2xl border border-gray-200 p-5 flex flex-col justify-between gap-4 shadow-xs hover:border-[#f48721] transition"
+              className="bg-white rounded-2xl border border-gray-200 p-5 flex flex-col justify-between gap-4 shadow-xs hover:border-[#ff9149] transition"
             >
               <div className="flex items-center gap-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={resolveImageUrl(b.logo)}
                   alt={b.name}
-                  className="w-14 h-14 rounded-xl object-contain border p-1.5 bg-[#FBF9F5]"
+                  className="w-14 h-14 rounded-xl object-contain border p-1.5 bg-[#FDF6EE]"
                 />
                 <div className="min-w-0">
-                  <div className="font-extrabold text-sm text-[#222831] truncate">{b.name}</div>
+                  <div className="font-extrabold text-sm text-[#1e1e1e] truncate">{b.name}</div>
                   <div className="text-[11px] font-mono text-gray-400">/brand/{b.slug}</div>
                   <div className="mt-1">
                     <Badge tone="orange">{b._count?.products ?? 0} SKUs</Badge>
@@ -204,9 +204,9 @@ export default function AdminBrandsPage() {
               cell: (b) => (
                 <div className="flex items-center gap-3">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={resolveImageUrl(b.logo)} alt="" className="w-9 h-9 rounded-lg object-contain border bg-[#FBF9F5] p-1" />
+                  <img src={resolveImageUrl(b.logo)} alt="" className="w-9 h-9 rounded-lg object-contain border bg-[#FDF6EE] p-1" />
                   <div>
-                    <div className="font-bold text-[#222831]">{b.name}</div>
+                    <div className="font-bold text-[#1e1e1e]">{b.name}</div>
                     <div className="text-[10.5px] font-mono text-gray-400">/brand/{b.slug}</div>
                   </div>
                 </div>
@@ -289,7 +289,7 @@ export default function AdminBrandsPage() {
           <Field label="Brand Logo">
             <div className="flex gap-2">
               <input value={form.logo} onChange={(e) => setForm((f) => ({ ...f, logo: e.target.value }))} className={inputClass} />
-              <label className="px-3 py-2 rounded-lg bg-[#041f1e] text-white font-bold cursor-pointer inline-flex items-center gap-1 shrink-0">
+              <label className="px-3 py-2 rounded-lg bg-[#1e1e1e] text-white font-bold cursor-pointer inline-flex items-center gap-1 shrink-0">
                 <Upload className="w-3.5 h-3.5" /> Upload
                 <input
                   type="file"

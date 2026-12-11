@@ -112,7 +112,7 @@ export default function AdminProductsPage() {
   const [vForm, setVForm] = useState({
     sizeName: "",
     colorName: "",
-    colorHex: "#f48721",
+    colorHex: "#ff9149",
     price: "",
     regularPrice: "",
     costPrice: "",
@@ -124,7 +124,7 @@ export default function AdminProductsPage() {
   // CSV Modal
   const [csvOpen, setCsvOpen] = useState(false);
   const [csvText, setCsvText] = useState(
-    "name,slug,sku,categorySlug,price,regularPrice,costPrice,stock,unitLabel\nPure Sundarban Raw Honey 250g,pure-sundarban-250g,GB-HNY-250,honey-2,650,700,450,40,250g"
+    "name,slug,sku,categorySlug,price,regularPrice,costPrice,stock,unitLabel\nPure Sundarban Raw Honey 250g,pure-sundarban-250g,AS-HNY-250,honey-2,650,700,450,40,250g"
   );
 
   const loadAll = useCallback(async () => {
@@ -343,7 +343,7 @@ export default function AdminProductsPage() {
           sku: vForm.sku || null,
         }),
       });
-      setVForm({ sizeName: "", colorName: "", colorHex: "#f48721", price: "", regularPrice: "", costPrice: "", stock: "25", sku: "" });
+      setVForm({ sizeName: "", colorName: "", colorHex: "#ff9149", price: "", regularPrice: "", costPrice: "", stock: "25", sku: "" });
       showToast("Variant added!", "success");
       const refreshed = await apiRequest<{ success: boolean; products: Product[] }>("/api/admin/products");
       setProducts(refreshed.products || []);
@@ -389,7 +389,7 @@ export default function AdminProductsPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "ghorerbazar-products.csv";
+    a.download = "adiswad-products.csv";
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -448,7 +448,7 @@ export default function AdminProductsPage() {
         rowKey={(p) => p.id}
         loading={loading}
         storageKey="products_v5"
-        exportFileName="ghorerbazar-catalog"
+        exportFileName="adiswad-catalog"
         searchPlaceholder="Search product name, SKU, EAN-13 barcode… (/)"
         searchFn={(p, q) =>
           p.name.toLowerCase().includes(q) ||
@@ -506,7 +506,7 @@ export default function AdminProductsPage() {
               <select
                 value={bulkFlag}
                 onChange={(e) => setBulkFlag(e.target.value)}
-                className="bg-white text-[#222831] rounded-md px-2 py-1 text-xs font-bold"
+                className="bg-white text-[#1e1e1e] rounded-md px-2 py-1 text-xs font-bold"
               >
                 <option value="isFlashSale">Flag: Flash Sale</option>
                 <option value="isBestSelling">Flag: Best Selling</option>
@@ -524,7 +524,7 @@ export default function AdminProductsPage() {
               <select
                 value={bulkPct}
                 onChange={(e) => setBulkPct(e.target.value)}
-                className="bg-white text-[#222831] rounded-md px-2 py-1 text-xs font-bold"
+                className="bg-white text-[#1e1e1e] rounded-md px-2 py-1 text-xs font-bold"
               >
                 <option value="-15">Price -15%</option>
                 <option value="-10">Price -10%</option>
@@ -552,7 +552,7 @@ export default function AdminProductsPage() {
                     setBulkCatId(cid);
                     runBulk(ids, { action: "set_category", categoryId: cid }, clear);
                   }}
-                  className="bg-white text-[#222831] rounded-md px-2 py-1 text-xs font-bold"
+                  className="bg-white text-[#1e1e1e] rounded-md px-2 py-1 text-xs font-bold"
                 >
                   {topCategories.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -588,7 +588,7 @@ export default function AdminProductsPage() {
               <div className="flex items-center gap-3">
                 <SafeImage src={p.thumbnail} alt="" className="w-10 h-10 rounded-lg object-cover border shrink-0" />
                 <div className="min-w-0">
-                  <div className="font-bold text-[#222831] max-w-[250px] truncate flex items-center gap-1.5">
+                  <div className="font-bold text-[#1e1e1e] max-w-[250px] truncate flex items-center gap-1.5">
                     {p.name}
                     {!p.isActive && <Badge tone="gray">Hidden</Badge>}
                   </div>
@@ -605,7 +605,7 @@ export default function AdminProductsPage() {
             sortValue: (p) => p.category?.name || "",
             cell: (p) => (
               <div>
-                <div className="font-semibold text-[#222831]">{p.category?.name || "—"}</div>
+                <div className="font-semibold text-[#1e1e1e]">{p.category?.name || "—"}</div>
                 <div className="text-[10.5px] text-gray-400">{p.brand?.name || ""}</div>
               </div>
             ),
@@ -628,7 +628,7 @@ export default function AdminProductsPage() {
                     if (e.key === "Escape") setInlineCell(null);
                   }}
                   onClick={(e) => e.stopPropagation()}
-                  className="w-24 border-2 border-[#f48721] rounded px-2 py-1 text-right font-extrabold"
+                  className="w-24 border-2 border-[#ff9149] rounded px-2 py-1 text-right font-extrabold"
                 />
               ) : (
                 <button
@@ -638,7 +638,7 @@ export default function AdminProductsPage() {
                     e.stopPropagation();
                     setInlineCell({ id: p.id, field: "price", value: String(p.price) });
                   }}
-                  className="font-extrabold text-[#f48721] hover:underline"
+                  className="font-extrabold text-[#ff9149] hover:underline"
                 >
                   {formatTaka(p.price)}
                 </button>
@@ -679,7 +679,7 @@ export default function AdminProductsPage() {
                     if (e.key === "Escape") setInlineCell(null);
                   }}
                   onClick={(e) => e.stopPropagation()}
-                  className="w-16 border-2 border-[#f48721] rounded px-1.5 py-0.5 text-center font-extrabold"
+                  className="w-16 border-2 border-[#ff9149] rounded px-1.5 py-0.5 text-center font-extrabold"
                 />
               ) : (
                 <button
@@ -853,7 +853,7 @@ export default function AdminProductsPage() {
                     onChange={(e) => setForm((f) => ({ ...f, thumbnail: e.target.value }))}
                     className={inputClass}
                   />
-                  <label className="px-3 py-2 rounded-lg bg-[#041f1e] text-white font-bold cursor-pointer inline-flex items-center gap-1 shrink-0">
+                  <label className="px-3 py-2 rounded-lg bg-[#1e1e1e] text-white font-bold cursor-pointer inline-flex items-center gap-1 shrink-0">
                     <Upload className="w-3.5 h-3.5" /> {uploading ? "..." : "Upload"}
                     <input
                       type="file"
@@ -889,7 +889,7 @@ export default function AdminProductsPage() {
                     <label key={s.id} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border bg-gray-50 cursor-pointer">
                       <input
                         type="checkbox"
-                        className="accent-[#f48721]"
+                        className="accent-[#ff9149]"
                         checked={form.homeSections.includes(s.id)}
                         onChange={(e) =>
                           setForm((f) => ({
@@ -963,7 +963,7 @@ export default function AdminProductsPage() {
                   <input value={form.barcode} onChange={(e) => setForm((f) => ({ ...f, barcode: e.target.value }))} className={`${inputClass} font-mono`} />
                 </Field>
                 <Field label="Food Batch No.">
-                  <input value={form.batchNo} onChange={(e) => setForm((f) => ({ ...f, batchNo: e.target.value }))} placeholder="GB-B26-101" className={`${inputClass} font-mono`} />
+                  <input value={form.batchNo} onChange={(e) => setForm((f) => ({ ...f, batchNo: e.target.value }))} placeholder="AS-B26-101" className={`${inputClass} font-mono`} />
                 </Field>
               </div>
               <Field label="Food Batch Expiry Date (Triggers Operational Shelf-Life Alerts)">
@@ -975,7 +975,7 @@ export default function AdminProductsPage() {
           {drawerTab === "variants" && editingProduct && (
             <div className="space-y-4">
               <div className="p-4 rounded-xl bg-gray-50 border space-y-3">
-                <div className="font-extrabold text-[#222831]">Add Pack Weight / Container Variant</div>
+                <div className="font-extrabold text-[#1e1e1e]">Add Pack Weight / Container Variant</div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                   <input value={vForm.sizeName} onChange={(e) => setVForm((v) => ({ ...v, sizeName: e.target.value }))} placeholder="Size (e.g. 500g)" className={inputClass} />
                   <input value={vForm.colorName} onChange={(e) => setVForm((v) => ({ ...v, colorName: e.target.value }))} placeholder="Container (Glass Jar)" className={inputClass} />
@@ -997,7 +997,7 @@ export default function AdminProductsPage() {
                   editingProduct.variants!.map((v) => (
                     <div key={v.id} className="p-3 flex items-center justify-between gap-3">
                       <div>
-                        <div className="font-bold text-[#222831]">
+                        <div className="font-bold text-[#1e1e1e]">
                           {[v.sizeName, v.colorName].filter(Boolean).join(" • ") || `Variant #${v.id}`}
                         </div>
                         <div className="text-[10px] font-mono text-gray-400">
@@ -1005,7 +1005,7 @@ export default function AdminProductsPage() {
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="font-extrabold text-[#f48721]">{formatTaka(v.price)}</span>
+                        <span className="font-extrabold text-[#ff9149]">{formatTaka(v.price)}</span>
                         <Button variant="danger" size="sm" icon={Trash2} onClick={() => handleDeleteVariant(v.id)} />
                       </div>
                     </div>
@@ -1019,7 +1019,7 @@ export default function AdminProductsPage() {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <div className="font-extrabold text-[#222831]">Multi-SKU Combo Composition</div>
+                  <div className="font-extrabold text-[#1e1e1e]">Multi-SKU Combo Composition</div>
                   <div className="text-gray-500">Selling this bundle automatically deducts stock from each child SKU.</div>
                 </div>
                 <Button

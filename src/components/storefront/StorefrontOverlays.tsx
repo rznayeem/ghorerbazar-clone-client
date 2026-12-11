@@ -79,7 +79,7 @@ export default function StorefrontOverlays() {
       setAgeGateOpen(false);
       return;
     }
-    if (localStorage.getItem("gb_age_verified") !== "1") {
+    if (localStorage.getItem("adiswad_age_verified") !== "1" && localStorage.getItem("gb_age_verified") !== "1") {
       setAgeGateOpen(true);
     }
   }, [settings.ageVerificationEnabled]);
@@ -87,12 +87,12 @@ export default function StorefrontOverlays() {
   // Signup Campaign Coupon Popup
   useEffect(() => {
     if (!settings.signupPopupEnabled) return;
-    if (localStorage.getItem("gb_signup_popup_dismissed") === "1") return;
+    if (localStorage.getItem("adiswad_signup_popup_dismissed") === "1" || localStorage.getItem("gb_signup_popup_dismissed") === "1") return;
     const t = setTimeout(() => setSignupPopupOpen(true), 5000);
     return () => clearTimeout(t);
   }, [settings.signupPopupEnabled]);
 
-  // Dynamic Web Popup Renderer matching GhorerBazar inline_30.js (styles 1/2/3 + _forever + cooldown)
+  // Dynamic Web Popup Renderer (styles 1/2/3 + _forever + cooldown)
   useEffect(() => {
     const popups = bootstrap?.popups || [];
     if (!popups.length) return;
@@ -187,11 +187,11 @@ export default function StorefrontOverlays() {
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div className="fixed inset-0 bg-black/50" onClick={() => setMobileMenuOpen(false)} />
           <aside className="relative w-[300px] max-w-[85vw] bg-white h-full z-10 flex flex-col shadow-2xl">
-            <div className="px-4 py-4 bg-[#041f1e] text-white flex items-center justify-between">
+            <div className="px-4 py-4 bg-[#1e1e1e] text-white flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <img src="/media/ui/avatar.png" alt="" className="w-8 h-8 rounded-full bg-white p-0.5" />
                 <div>
-                  <div className="text-xs text-teal-200">Hello there!</div>
+                  <div className="text-xs text-orange-200">Welcome to Adi Swad!</div>
                   <Link href="/login" onClick={() => setMobileMenuOpen(false)} className="text-xs font-bold underline">
                     Sign In / Register
                   </Link>
@@ -211,7 +211,7 @@ export default function StorefrontOverlays() {
                       <Link
                         href={`/collections/${cat.slug}`}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="text-sm font-semibold text-[#222831] flex-1"
+                        className="text-sm font-semibold text-[#1e1e1e] flex-1"
                       >
                         {cat.name}
                       </Link>
@@ -222,7 +222,7 @@ export default function StorefrontOverlays() {
                       ) : null}
                     </div>
                     {hasChildren && open ? (
-                      <div className="bg-[#FBF9F5] pb-2">
+                      <div className="bg-[#FDF6EE] pb-2">
                         {cat.children!.map((sub) => (
                           <Link
                             key={sub.id}
@@ -293,49 +293,48 @@ export default function StorefrontOverlays() {
         </div>
       ) : null}
 
-      {/* 3. Sticky Orange Mobile Bottom Nav (Exact GhorerBazar Mobile Bar) */}
-      <nav
-        className="fixed bottom-0 inset-x-0 z-30 lg:hidden text-white shadow-[0_-2px_10px_rgba(0,0,0,0.12)]"
-        style={{ backgroundColor: "var(--primary-color)" }}
-      >
-        <div className="grid grid-cols-5 h-14 text-[11px] font-semibold">
-          <Link href="/" className="flex flex-col items-center justify-center gap-0.5">
+      {/* 3. Signature Adi Swad Dark Obsidian Mobile Bottom Nav */}
+      <nav className="fixed bottom-0 inset-x-0 z-30 lg:hidden bg-[#1e1e1e] text-[#fdf6ee] border-t border-white/10 shadow-[0_-6px_24px_rgba(0,0,0,0.2)]">
+        <div className="grid grid-cols-5 h-16 text-[10.5px] font-semibold">
+          <Link href="/" className="flex flex-col items-center justify-center gap-0.5 hover:text-[#ff9149]">
             <Home className="w-5 h-5" />
             <span>Home</span>
           </Link>
-          <button type="button" onClick={() => setMobileMenuOpen(true)} className="flex flex-col items-center justify-center gap-0.5">
+          <button type="button" onClick={() => setMobileMenuOpen(true)} className="flex flex-col items-center justify-center gap-0.5 hover:text-[#ff9149]">
             <LayoutGrid className="w-5 h-5" />
             <span>Menu</span>
           </button>
           <button type="button" onClick={() => setCartOpen(true)} className="flex flex-col items-center justify-center gap-0.5">
-            <ShoppingCart className="w-5 h-5" />
-            <span>Cart ({cartCount})</span>
+            <span className="px-3 py-1 rounded-full bg-[#ff9149] text-[#1e1e1e] flex items-center gap-1 font-extrabold shadow">
+              <ShoppingCart className="w-4 h-4" /> {cartCount}
+            </span>
+            <span className="text-[10px] text-[#ff9149]">Cart</span>
           </button>
-          <button type="button" onClick={() => setMobileSearchOpen(true)} className="flex flex-col items-center justify-center gap-0.5">
+          <button type="button" onClick={() => setMobileSearchOpen(true)} className="flex flex-col items-center justify-center gap-0.5 hover:text-[#ff9149]">
             <Search className="w-5 h-5" />
             <span>Search</span>
           </button>
-          <Link href="/account" className="flex flex-col items-center justify-center gap-0.5">
+          <Link href="/account" className="flex flex-col items-center justify-center gap-0.5 hover:text-[#ff9149]">
             <User className="w-5 h-5" />
             <span>Account</span>
           </Link>
         </div>
       </nav>
 
-      {/* 4. Floating Desktop Cart Pill (Exact .fixed-add-to-cart) */}
+      {/* 4. Floating Desktop Cart Pill */}
       <button
         type="button"
         onClick={() => setCartOpen(true)}
-        className="hidden lg:flex fixed right-0 top-1/2 -translate-y-1/2 z-30 flex-col items-center rounded-l-xl overflow-hidden shadow-xl border border-r-0 border-orange-200 transition-transform hover:scale-105"
+        className="hidden lg:flex fixed right-0 top-1/2 -translate-y-1/2 z-30 flex-col items-center rounded-l-2xl overflow-hidden shadow-2xl border border-r-0 border-[#ff9149]/40 transition-transform hover:scale-105"
       >
-        <div
-          className="px-3 py-2 text-white flex flex-col items-center min-w-[78px]"
-          style={{ backgroundColor: "var(--primary-color)" }}
-        >
-          <ShoppingCart className="w-5 h-5 mb-0.5" />
+        <div className="px-3.5 py-2.5 bg-[#1e1e1e] text-white flex flex-col items-center min-w-[82px]">
+          <ShoppingCart className="w-5 h-5 text-[#ff9149] mb-0.5" />
           <span className="text-[11px] font-bold">{cartCount} Items</span>
         </div>
-        <div className="bg-[#041f1e] text-white text-[11px] font-extrabold px-2.5 py-1.5 w-full text-center">
+        <div
+          className="text-[#1e1e1e] text-[11.5px] font-extrabold px-2.5 py-1.5 w-full text-center"
+          style={{ backgroundColor: "var(--primary-color)" }}
+        >
           {formatTaka(cartSubtotal)}
         </div>
       </button>
@@ -389,7 +388,7 @@ export default function StorefrontOverlays() {
             <Link href={activePopup.link || "/offered/product"} onClick={closeActivePopup}>
               <img src={resolveImageUrl(activePopup.image)} alt={activePopup.name} className="w-full h-auto object-cover" />
             </Link>
-            <div className="p-2.5 flex items-center justify-between bg-[#FBF9F5] text-xs">
+            <div className="p-2.5 flex items-center justify-between bg-[#FDF6EE] text-xs">
               <label className="inline-flex items-center gap-1.5 text-gray-600 cursor-pointer">
                 <input type="checkbox" checked={dontShowAgain} onChange={(e) => setDontShowAgain(e.target.checked)} />
                 Don&apos;t show again
@@ -416,7 +415,7 @@ export default function StorefrontOverlays() {
               <Link href={activePopup.link || "/offered/product"} onClick={closeActivePopup}>
                 <img src={resolveImageUrl(activePopup.image)} alt={activePopup.name} className="w-full h-auto object-cover" />
               </Link>
-              <div className="px-4 py-3 flex items-center justify-between bg-[#FBF9F5] text-xs">
+              <div className="px-4 py-3 flex items-center justify-between bg-[#FDF6EE] text-xs">
                 <label className="inline-flex items-center gap-1.5 text-gray-600 cursor-pointer">
                   <input type="checkbox" checked={dontShowAgain} onChange={(e) => setDontShowAgain(e.target.checked)} />
                   Don&apos;t show again
@@ -442,7 +441,7 @@ export default function StorefrontOverlays() {
             <button
               type="button"
               onClick={() => {
-                localStorage.setItem("gb_signup_popup_dismissed", "1");
+                localStorage.setItem("adiswad_signup_popup_dismissed", "1");
                 setSignupPopupOpen(false);
               }}
               className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/20 text-white flex items-center justify-center"
@@ -450,13 +449,13 @@ export default function StorefrontOverlays() {
               <X className="w-4 h-4" />
             </button>
             <div className="p-6 text-center text-white" style={{ backgroundColor: "var(--secondary-color)" }}>
-              <Gift className="w-10 h-10 text-[#f48721] mx-auto mb-2" />
+              <Gift className="w-10 h-10 text-[#ff9149] mx-auto mb-2" />
               <h3 className="text-xl font-extrabold">{settings.signupPopupTitle}</h3>
-              <p className="text-xs text-teal-100 mt-1">{settings.signupPopupText}</p>
+              <p className="text-xs text-orange-100 mt-1">{settings.signupPopupText}</p>
             </div>
             <div className="p-6 text-center space-y-4">
-              <div className="border-2 border-dashed border-[var(--primary-color)] bg-[#FFF2EA] rounded-xl p-3 flex items-center justify-between">
-                <span className="font-mono text-lg font-extrabold tracking-widest text-[#041f1e]">
+              <div className="border-2 border-dashed border-[var(--primary-color)] bg-[#FFF4EB] rounded-xl p-3 flex items-center justify-between">
+                <span className="font-mono text-lg font-extrabold tracking-widest text-[#1e1e1e]">
                   {settings.signupCouponCode || "WELCOME10"}
                 </span>
                 <button
@@ -474,10 +473,10 @@ export default function StorefrontOverlays() {
               <Link
                 href="/shop"
                 onClick={() => {
-                  localStorage.setItem("gb_signup_popup_dismissed", "1");
+                  localStorage.setItem("adiswad_signup_popup_dismissed", "1");
                   setSignupPopupOpen(false);
                 }}
-                className="block w-full py-2.5 rounded-xl bg-[#041f1e] text-white font-bold text-sm"
+                className="block w-full py-2.5 rounded-xl bg-[#1e1e1e] text-white font-bold text-sm"
               >
                 Shop &amp; Use Coupon
               </Link>
@@ -491,7 +490,7 @@ export default function StorefrontOverlays() {
         <div className="fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-7 text-center space-y-4 shadow-2xl">
             <ShieldAlert className="w-12 h-12 text-[var(--primary-color)] mx-auto" />
-            <h2 className="text-xl font-extrabold text-[#222831]">
+            <h2 className="text-xl font-extrabold text-[#1e1e1e]">
               {settings.ageVerificationTitle || "Age Verification Required"}
             </h2>
             <p className="text-xs text-gray-600 leading-relaxed">
@@ -501,7 +500,7 @@ export default function StorefrontOverlays() {
               <button
                 type="button"
                 onClick={() => {
-                  localStorage.setItem("gb_age_verified", "1");
+                  localStorage.setItem("adiswad_age_verified", "1");
                   setAgeGateOpen(false);
                 }}
                 className="py-2.5 rounded-xl text-white font-bold text-sm"
@@ -524,9 +523,9 @@ export default function StorefrontOverlays() {
       {payNowOrderNo ? (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
-            <div className="px-5 py-4 bg-[#041f1e] text-white flex items-center justify-between">
+            <div className="px-5 py-4 bg-[#1e1e1e] text-white flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <CreditCard className="w-5 h-5 text-[#f48721]" />
+                <CreditCard className="w-5 h-5 text-[#ff9149]" />
                 <h3 className="font-bold text-sm">Pay Online — {payNowOrderNo}</h3>
               </div>
               <button type="button" onClick={closePayNowModal}>
@@ -540,9 +539,9 @@ export default function StorefrontOverlays() {
               ) : paySuccessRef ? (
                 <div className="py-4 text-center space-y-3">
                   <CheckCircle2 className="w-12 h-12 text-[#34be82] mx-auto" />
-                  <h4 className="text-lg font-bold text-[#222831]">Payment Confirmed!</h4>
+                  <h4 className="text-lg font-bold text-[#1e1e1e]">Payment Confirmed!</h4>
                   <p className="text-xs text-gray-600">
-                    Reference: <strong className="text-[#041f1e]">{paySuccessRef}</strong>
+                    Reference: <strong className="text-[#1e1e1e]">{paySuccessRef}</strong>
                   </p>
                   <button
                     type="button"
@@ -555,7 +554,7 @@ export default function StorefrontOverlays() {
                 </div>
               ) : (
                 <div className="space-y-4">
-                  <div className="p-3 bg-[#FBF9F5] rounded-lg flex items-center justify-between border">
+                  <div className="p-3 bg-[#FDF6EE] rounded-lg flex items-center justify-between border">
                     <span className="text-xs font-semibold text-gray-600">Payable Amount</span>
                     <span className="text-lg font-extrabold text-[var(--primary-color)]">{formatTaka(payAmount)}</span>
                   </div>
@@ -566,7 +565,7 @@ export default function StorefrontOverlays() {
                         key={gw.id}
                         className={`flex items-center gap-3 p-3 rounded-xl border-2 cursor-pointer transition-all ${
                           selectedGateway === gw.id
-                            ? "border-[var(--primary-color)] bg-[#FFF2EA]"
+                            ? "border-[var(--primary-color)] bg-[#FFF4EB]"
                             : "border-gray-200 hover:border-gray-300"
                         }`}
                       >
@@ -575,10 +574,10 @@ export default function StorefrontOverlays() {
                           name="pay_gw"
                           checked={selectedGateway === gw.id}
                           onChange={() => setSelectedGateway(gw.id)}
-                          className="accent-[#f48721]"
+                          className="accent-[#ff9149]"
                         />
                         <div className="flex-1">
-                          <div className="text-sm font-bold text-[#222831]">{gw.name}</div>
+                          <div className="text-sm font-bold text-[#1e1e1e]">{gw.name}</div>
                           <div className="text-[11px] text-gray-500">{gw.description}</div>
                         </div>
                         <span className="w-3 h-3 rounded-full shrink-0" style={{ backgroundColor: gw.color }} />
@@ -613,7 +612,7 @@ export default function StorefrontOverlays() {
                 : t.type === "warning"
                   ? "bg-[#d97706]"
                   : t.type === "info"
-                    ? "bg-[#041f1e]"
+                    ? "bg-[#1e1e1e]"
                     : "bg-[#34be82]"
             }`}
           >

@@ -91,7 +91,7 @@ export default function DynamicCmsPage() {
   if (!page) {
     return (
       <div className="gb-container py-16 text-center space-y-3">
-        <h1 className="text-2xl font-extrabold text-[#222831]">Page Not Found</h1>
+        <h1 className="text-2xl font-extrabold text-[#1e1e1e]">Page Not Found</h1>
         <Link
           href="/"
           className="inline-block px-5 py-2.5 rounded-lg text-white text-sm font-bold"
@@ -122,11 +122,11 @@ export default function DynamicCmsPage() {
         <span>/</span>
         <span>{page.groupName}</span>
         <span>/</span>
-        <span className="font-semibold text-[#222831]">{page.title}</span>
+        <span className="font-semibold text-[#1e1e1e]">{page.title}</span>
       </div>
 
       <article className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-10 shadow-xs">
-        <h1 className="gb-section-head text-2xl sm:text-3xl font-extrabold text-[#222831] mb-6">{page.title}</h1>
+        <h1 className="gb-section-head text-2xl sm:text-3xl font-extrabold text-[#1e1e1e] mb-6">{page.title}</h1>
         <div
           className="gb-rich-html text-sm text-gray-700 leading-relaxed"
           dangerouslySetInnerHTML={{ __html: page.content }}

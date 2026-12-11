@@ -33,13 +33,13 @@ export default function WishlistPage() {
 
   return (
     <div className="gb-container py-8">
-      <h1 className="gb-section-head text-2xl font-extrabold text-[#222831] mb-8">My Wishlist</h1>
+      <h1 className="gb-section-head text-2xl font-extrabold text-[#1e1e1e] mb-8">My Wishlist</h1>
       {loading ? (
         <div className="text-sm text-gray-500">Loading saved products...</div>
       ) : products.length === 0 ? (
         <div className="bg-white border border-gray-200 rounded-2xl p-12 text-center space-y-3">
           <Heart className="w-12 h-12 text-gray-300 mx-auto" />
-          <h2 className="font-bold text-lg text-[#222831]">Your wishlist is empty</h2>
+          <h2 className="font-bold text-lg text-[#1e1e1e]">Your wishlist is empty</h2>
           <p className="text-xs text-gray-500">Tap the heart icon on any product to save it here.</p>
           <Link
             href="/shop"

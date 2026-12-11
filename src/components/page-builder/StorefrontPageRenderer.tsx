@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   ArrowDown,
   ArrowUp,
+  Award,
   Camera,
   ChevronDown,
   ChevronLeft,
@@ -72,33 +73,33 @@ export const FALLBACK_HERO_MAIN: Banner[] = [
   {
     id: 1,
     slot: "HERO_MAIN",
-    title: "Organic Beetroot Powder & Essentials",
-    desktopImage: "/media/banners/v4WL81794205199-dark-1000x400.png",
-    mobileImage: "/media/banners/TffM21794205199-dark-500x280.png",
-    linkUrl: "/products/organic-beetroot-powder-250g",
-    altText: "GhorerBazar Hero 1",
+    title: "Adi Swad Pure Heritage Organic Food",
+    desktopImage: "/media/banners/adi-swad-hero-main-1000x400.jpg",
+    mobileImage: "/media/banners/adi-swad-hero-main-500x279.jpg",
+    linkUrl: "/shop",
+    altText: "Adi Swad Heritage Pantry Hero",
     sortOrder: 1,
     isActive: true,
   },
   {
     id: 2,
     slot: "HERO_MAIN",
-    title: "Black Seed Natural Honey",
-    desktopImage: "/media/banners/y7Wvj1794204237-light-1000x400.png",
-    mobileImage: "/media/banners/mjtrm1794204237-light-500x280.png",
-    linkUrl: "/products/black-seed-honey-1kg",
-    altText: "GhorerBazar Hero 2",
+    title: "Adi Swad Raw Sundarban & Black Seed Honey",
+    desktopImage: "/media/banners/adi-swad-hero-honey-1000x400.png",
+    mobileImage: "/media/banners/adi-swad-hero-honey-500x280.png",
+    linkUrl: "/collections/honey-2",
+    altText: "Adi Swad Natural Raw Honey Hero",
     sortOrder: 2,
     isActive: true,
   },
   {
     id: 3,
     slot: "HERO_MAIN",
-    title: "GhorerBazar Pure Groceries",
-    desktopImage: "/media/banners/mM4zY1791177103-light-1000x400.jpg",
-    mobileImage: "/media/banners/CMSdo1791180033-light-500x279.jpg",
-    linkUrl: "/offered/product",
-    altText: "GhorerBazar Hero 3",
+    title: "Adi Swad Cold-Pressed Mustard Oil & Pure Gawa Ghee",
+    desktopImage: "/media/banners/adi-swad-hero-organic-1000x400.png",
+    mobileImage: "/media/banners/adi-swad-hero-organic-500x280.png",
+    linkUrl: "/collections/cooking-essentials",
+    altText: "Adi Swad Mustard Oil and Desi Ghee Hero",
     sortOrder: 3,
     isActive: true,
   },
@@ -107,10 +108,10 @@ export const FALLBACK_HERO_MAIN: Banner[] = [
 export const FALLBACK_HERO_SIDE: Banner = {
   id: 4,
   slot: "HERO_SIDE",
-  title: "Honey Special Combo Pack",
-  desktopImage: "/media/banners/IVSLi1794206372-500x410.jpg",
-  linkUrl: "/products/honey-special-combo-pack-4-types-honey",
-  altText: "Side Promo Banner",
+  title: "Adi Swad Family Kitchen Combo",
+  desktopImage: "/media/banners/adi-swad-side-promo-500x410.jpg",
+  linkUrl: "/shop?flag=combo",
+  altText: "Adi Swad Family Kitchen Combo Basket",
   sortOrder: 1,
   isActive: true,
 };
@@ -118,10 +119,10 @@ export const FALLBACK_HERO_SIDE: Banner = {
 export const FALLBACK_MID_BANNER: Banner = {
   id: 5,
   slot: "MID_FULL",
-  title: "Shosti Food Organic Range",
-  desktopImage: "/media/banners/KQlqd1788006502-4000x1039.jpeg",
-  linkUrl: "/brand/shosti-food",
-  altText: "Shosti Food Mid Banner",
+  title: "Adi Swad Pure Village Taste",
+  desktopImage: "/media/banners/adi-swad-mid-showcase.jpg",
+  linkUrl: "/all-brands",
+  altText: "Adi Swad Heritage Purity Banner",
   sortOrder: 1,
   isActive: true,
 };
@@ -183,7 +184,7 @@ function InlineText({
         if (next !== str) onChange(next);
       }}
       dangerouslySetInnerHTML={{ __html: str || placeholder }}
-      className={`${className} outline-none rounded px-0.5 -mx-0.5 hover:ring-1 hover:ring-[#f48721]/70 focus:ring-2 focus:ring-[#f48721] focus:bg-white/10 cursor-text transition`}
+      className={`${className} outline-none rounded px-0.5 -mx-0.5 hover:ring-1 hover:ring-[#ff9149]/70 focus:ring-2 focus:ring-[#ff9149] focus:bg-white/10 cursor-text transition`}
       style={style}
     />
   );
@@ -242,7 +243,7 @@ function ImageUploadOverlay({
   return (
     <label
       onClick={(e) => e.stopPropagation()}
-      className={`absolute ${compact ? "bottom-1.5 right-1.5 px-2 py-1 text-[10px]" : "bottom-2.5 right-2.5 px-2.5 py-1.5 text-[11px]"} z-20 rounded-lg bg-black/80 hover:bg-[#f48721] text-white font-extrabold inline-flex items-center gap-1 cursor-pointer shadow-lg opacity-0 group-hover/img:opacity-100 transition`}
+      className={`absolute ${compact ? "bottom-1.5 right-1.5 px-2 py-1 text-[10px]" : "bottom-2.5 right-2.5 px-2.5 py-1.5 text-[11px]"} z-20 rounded-lg bg-black/80 hover:bg-[#ff9149] text-white font-extrabold inline-flex items-center gap-1 cursor-pointer shadow-lg opacity-0 group-hover/img:opacity-100 transition`}
     >
       <Camera className={compact ? "w-3 h-3" : "w-3.5 h-3.5"} />
       {busy ? "Uploading..." : label}
@@ -532,7 +533,7 @@ export default function StorefrontPageRenderer({
         return (
           <div
             style={{
-              backgroundColor: sec.bgColor || "#041f1e",
+              backgroundColor: sec.bgColor || "#1e1e1e",
               backgroundImage: sec.bgGradient || undefined,
               color: sec.textColor || "#ffffff",
               borderRadius: radius || "12px",
@@ -597,16 +598,16 @@ export default function StorefrontPageRenderer({
         };
 
         return (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <div
-              className={`${isFullHero ? "lg:col-span-12" : "lg:col-span-8"} relative rounded-xl overflow-hidden bg-white shadow-xs border border-gray-200/70 group/img`}
+              className={`${isFullHero ? "lg:col-span-12" : "lg:col-span-8"} relative rounded-2xl sm:rounded-3xl overflow-hidden bg-[#1e1e1e] shadow-md border border-[#e8ddd2] group/img`}
             >
               <SmartLink href={activeSlide.linkUrl || "/shop"} editable={isEditorInteractive} className="block w-full h-full">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={resolveImageUrl(activeSlide.desktopImage)}
                   alt={activeSlide.title}
-                  style={{ height: viewportMode === "mobile" ? 210 : desktopHeroH }}
+                  style={{ height: viewportMode === "mobile" ? 215 : desktopHeroH }}
                   className="w-full object-cover"
                 />
               </SmartLink>
@@ -615,7 +616,7 @@ export default function StorefrontPageRenderer({
               {hasOverlayContent && (
                 <div
                   style={{
-                    backgroundColor: `rgba(4, 31, 30, ${(activeSlide.overlayOpacity ?? 45) / 100})`,
+                    backgroundColor: `rgba(30, 30, 30, ${(activeSlide.overlayOpacity ?? 45) / 100})`,
                     color: activeSlide.textColor || "#ffffff",
                   }}
                   className={`absolute inset-0 p-6 sm:p-10 flex flex-col justify-center ${
@@ -690,7 +691,7 @@ export default function StorefrontPageRenderer({
                       });
                     }
                   }}
-                  className="absolute bottom-2.5 left-2.5 z-20 px-2.5 py-1.5 rounded-lg bg-black/80 hover:bg-[#f48721] text-white text-[11px] font-extrabold inline-flex items-center gap-1 shadow-lg opacity-0 group-hover/img:opacity-100 transition"
+                  className="absolute bottom-2.5 left-2.5 z-20 px-2.5 py-1.5 rounded-lg bg-black/80 hover:bg-[#ff9149] text-white text-[11px] font-extrabold inline-flex items-center gap-1 shadow-lg opacity-0 group-hover/img:opacity-100 transition"
                 >
                   <Type className="w-3.5 h-3.5" /> {hasOverlayContent ? "Hide Slide Text" : "+ Add Text & Button on Slide"}
                 </button>
@@ -711,7 +712,7 @@ export default function StorefrontPageRenderer({
                       e.stopPropagation();
                       setHeroIndex((i) => (i - 1 + baseSlides.length) % baseSlides.length);
                     }}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/85 hover:bg-white shadow flex items-center justify-center text-[#222831] z-20"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/85 hover:bg-white shadow flex items-center justify-center text-[#1e1e1e] z-20"
                   >
                     <ChevronLeft className="w-5 h-5" />
                   </button>
@@ -721,7 +722,7 @@ export default function StorefrontPageRenderer({
                       e.stopPropagation();
                       setHeroIndex((i) => (i + 1) % baseSlides.length);
                     }}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/85 hover:bg-white shadow flex items-center justify-center text-[#222831] z-20"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/85 hover:bg-white shadow flex items-center justify-center text-[#1e1e1e] z-20"
                   >
                     <ChevronRight className="w-5 h-5" />
                   </button>
@@ -745,7 +746,7 @@ export default function StorefrontPageRenderer({
             </div>
 
             {!isFullHero && (
-              <div className="hidden lg:block lg:col-span-4 relative rounded-xl overflow-hidden bg-white shadow-xs border border-gray-200/70 group/img">
+              <div className="hidden lg:block lg:col-span-4 relative rounded-2xl sm:rounded-3xl overflow-hidden bg-[#1e1e1e] shadow-md border border-[#e8ddd2] group/img">
                 <SmartLink href={side.linkUrl || "/offered/product"} editable={isEditorInteractive} className="block w-full h-full">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -803,7 +804,7 @@ export default function StorefrontPageRenderer({
                         });
                       }
                     }}
-                    className="absolute bottom-2.5 left-2.5 z-20 px-2 py-1 rounded-lg bg-black/80 hover:bg-[#f48721] text-white text-[10px] font-extrabold opacity-0 group-hover/img:opacity-100 transition"
+                    className="absolute bottom-2.5 left-2.5 z-20 px-2 py-1 rounded-lg bg-black/80 hover:bg-[#ff9149] text-white text-[10px] font-extrabold opacity-0 group-hover/img:opacity-100 transition"
                   >
                     {side.ctaText || side.badgeText ? "Hide Text" : "+ Text"}
                   </button>
@@ -828,7 +829,7 @@ export default function StorefrontPageRenderer({
           <div
             style={{
               minHeight: sec.minHeight || 360,
-              backgroundColor: sec.bgColor || "#041f1e",
+              backgroundColor: sec.bgColor || "#1e1e1e",
               backgroundImage: sec.bgImage ? `url(${resolveImageUrl(sec.bgImage)})` : sec.bgGradient || undefined,
               color: sec.textColor || "#ffffff",
               borderRadius: radius || "20px",
@@ -910,44 +911,90 @@ export default function StorefrontPageRenderer({
             style={{
               backgroundColor: sec.bgColor || "#ffffff",
               backgroundImage: sec.bgGradient || undefined,
-              borderRadius: radius || "16px",
+              borderRadius: radius || "24px",
             }}
-            className={`border border-gray-200/80 p-4 sm:p-5 grid grid-cols-2 lg:grid-cols-4 gap-4 ${elev || "shadow-xs"}`}
+            className={`border border-[#ede2d6] p-5 sm:p-8 space-y-5 ${elev || "shadow-xs"}`}
           >
-            {(sec.items || []).map((it, idx) => {
-              const Icon = it.icon === "leaf" ? Leaf : it.icon === "truck" ? Truck : it.icon === "rotate" ? RotateCcw : ShieldCheck;
-              return (
-                <div key={it.id || idx} className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#FFF2EA] flex items-center justify-center shrink-0">
-                    <Icon className="w-5 h-5" style={{ color: sec.accentColor || settings.primaryColor }} />
-                  </div>
-                  <div className="min-w-0">
+            {(sec.title || sec.subtitle) && (
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-[#f3ece4]">
+                <div>
+                  {sec.title && (
                     <InlineText
-                      as="div"
-                      value={it.title}
+                      as="h2"
+                      value={sec.title}
                       editable={isEditorInteractive}
-                      onChange={(v) => {
-                        const next = [...(sec.items || [])];
-                        next[idx] = { ...it, title: v };
-                        patchSection?.({ items: next });
-                      }}
-                      className="text-xs sm:text-sm font-extrabold text-[var(--title-color)]"
+                      onChange={(v) => patchSection?.({ title: v })}
+                      style={hStyle}
+                      className="gb-section-head text-lg sm:text-2xl font-bold text-[var(--title-color)]"
                     />
+                  )}
+                  {sec.subtitle && (
                     <InlineText
-                      as="div"
-                      value={it.subtitle}
+                      as="p"
+                      value={sec.subtitle}
                       editable={isEditorInteractive}
-                      onChange={(v) => {
-                        const next = [...(sec.items || [])];
-                        next[idx] = { ...it, subtitle: v };
-                        patchSection?.({ items: next });
-                      }}
-                      className="text-[11px] text-gray-500 mt-0.5"
+                      onChange={(v) => patchSection?.({ subtitle: v })}
+                      className="text-xs sm:text-sm text-[#6b6560] mt-1.5 pl-4"
                     />
-                  </div>
+                  )}
                 </div>
-              );
-            })}
+                <SmartLink
+                  href="/all-brands"
+                  editable={isEditorInteractive}
+                  className="self-start sm:self-auto px-4 py-1.5 rounded-full bg-[#FFF4EB] border border-[#FFD9BD] text-[#b84e0a] hover:bg-[#ff9149] hover:text-[#1e1e1e] text-xs font-extrabold transition-colors"
+                >
+                  Our Purity Story →
+                </SmartLink>
+              </div>
+            )}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              {(sec.items || []).map((it, idx) => {
+                const Icon =
+                  it.icon === "leaf"
+                    ? Leaf
+                    : it.icon === "truck"
+                      ? Truck
+                      : it.icon === "award"
+                        ? Award
+                        : it.icon === "rotate"
+                          ? RotateCcw
+                          : ShieldCheck;
+                return (
+                  <div
+                    key={it.id || idx}
+                    className="flex items-start gap-3.5 p-4 rounded-2xl bg-[#FDF6EE] border border-[#efe4d8] hover:border-[#ff9149]/60 transition-colors"
+                  >
+                    <div className="w-11 h-11 rounded-2xl bg-[#1e1e1e] flex items-center justify-center shrink-0 shadow-xs">
+                      <Icon className="w-5 h-5" style={{ color: sec.accentColor || settings.primaryColor }} />
+                    </div>
+                    <div className="min-w-0">
+                      <InlineText
+                        as="div"
+                        value={it.title}
+                        editable={isEditorInteractive}
+                        onChange={(v) => {
+                          const next = [...(sec.items || [])];
+                          next[idx] = { ...it, title: v };
+                          patchSection?.({ items: next });
+                        }}
+                        className="text-xs sm:text-sm font-extrabold text-[#1e1e1e]"
+                      />
+                      <InlineText
+                        as="div"
+                        value={it.subtitle}
+                        editable={isEditorInteractive}
+                        onChange={(v) => {
+                          const next = [...(sec.items || [])];
+                          next[idx] = { ...it, subtitle: v };
+                          patchSection?.({ items: next });
+                        }}
+                        className="text-[11.5px] text-[#5a5550] mt-1 leading-relaxed"
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         );
 
@@ -966,14 +1013,23 @@ export default function StorefrontPageRenderer({
 
         return (
           <div>
-            <InlineText
-              as="h2"
-              value={sec.title || "Featured Categories"}
-              editable={isEditorInteractive}
-              onChange={(v) => patchSection?.({ title: v })}
-              style={hStyle}
-              className="block text-center text-[18px] sm:text-[22px] font-medium text-[var(--title-color)] mb-6"
-            />
+            <div className="gb-section-bar flex items-end justify-between gap-3">
+              <InlineText
+                as="h2"
+                value={sec.title || "Shop by Category"}
+                editable={isEditorInteractive}
+                onChange={(v) => patchSection?.({ title: v })}
+                style={hStyle}
+                className="gb-section-head text-[19px] sm:text-[24px] font-bold text-[var(--title-color)]"
+              />
+              <SmartLink
+                href="/shop"
+                editable={isEditorInteractive}
+                className="px-3.5 py-1.5 rounded-full bg-[#FFF4EB] border border-[#FFD9BD] text-[#b84e0a] hover:bg-[#ff9149] hover:text-[#1e1e1e] text-xs font-extrabold transition-colors shrink-0"
+              >
+                All Products →
+              </SmartLink>
+            </div>
             <div className="relative">
               {!isGrid && (
                 <button
@@ -982,8 +1038,7 @@ export default function StorefrontPageRenderer({
                     e.stopPropagation();
                     catScrollerRef.current?.scrollBy({ left: -260, behavior: "smooth" });
                   }}
-                  className="hidden md:flex absolute -left-3 top-[56px] z-10 w-8 h-8 rounded-full text-white items-center justify-center shadow"
-                  style={{ backgroundColor: settings.primaryColor }}
+                  className="hidden md:flex absolute -left-3 top-[58px] z-10 w-9 h-9 rounded-full bg-[#1e1e1e] hover:bg-[#ff9149] text-white hover:text-[#1e1e1e] items-center justify-center shadow-md transition-colors"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -1001,7 +1056,7 @@ export default function StorefrontPageRenderer({
                   const isCatSel = isEditorInteractive && selectedCategoryId === cat.id;
                   const imgShapeCls =
                     shape === "circle"
-                      ? "rounded-full ring-2 ring-[#f48721]/20"
+                      ? "rounded-full ring-2 ring-[#ff9149]/20"
                       : shape === "pill"
                         ? "rounded-2xl h-[84px] sm:h-[96px]"
                         : "rounded-[20px]";
@@ -1018,12 +1073,12 @@ export default function StorefrontPageRenderer({
                         isEditorInteractive
                           ? isCatSel
                             ? "ring-2 ring-[#0d99ff] bg-blue-50/40"
-                            : "hover:ring-1 hover:ring-[#f48721]"
+                            : "hover:ring-1 hover:ring-[#ff9149]"
                           : ""
                       }`}
                     >
                       <div
-                        className={`relative w-[100px] h-[100px] sm:w-[142px] sm:h-[142px] ${imgShapeCls} overflow-hidden bg-white border border-gray-100 shadow-xs group/img`}
+                        className={`relative w-[100px] h-[100px] sm:w-[138px] sm:h-[138px] ${imgShapeCls} overflow-hidden bg-white border border-[#ede2d6] group-hover:border-[#ff9149] shadow-xs group-hover:shadow-md transition-all group/img`}
                       >
                         <SmartLink href={`/collections/${cat.slug}`} editable={isEditorInteractive} className="block w-full h-full">
                           <SafeImage
@@ -1059,8 +1114,7 @@ export default function StorefrontPageRenderer({
                     e.stopPropagation();
                     catScrollerRef.current?.scrollBy({ left: 260, behavior: "smooth" });
                   }}
-                  className="hidden md:flex absolute -right-3 top-[56px] z-10 w-8 h-8 rounded-full text-white items-center justify-center shadow"
-                  style={{ backgroundColor: settings.primaryColor }}
+                  className="hidden md:flex absolute -right-3 top-[58px] z-10 w-9 h-9 rounded-full bg-[#1e1e1e] hover:bg-[#ff9149] text-white hover:text-[#1e1e1e] items-center justify-center shadow-md transition-colors"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -1175,7 +1229,7 @@ export default function StorefrontPageRenderer({
                       isEditorInteractive
                         ? isBrandSel
                           ? "ring-2 ring-[#0d99ff]"
-                          : "hover:ring-1 hover:ring-[#f48721]"
+                          : "hover:ring-1 hover:ring-[#ff9149]"
                         : ""
                     }`}
                   >
@@ -1294,8 +1348,8 @@ export default function StorefrontPageRenderer({
         const imgUrl = sec.imageUrl || catalog.midBanner?.desktopImage || FALLBACK_MID_BANNER.desktopImage;
         const dest = sec.ctaHref || catalog.midBanner?.linkUrl || FALLBACK_MID_BANNER.linkUrl || "/shop";
         return (
-          <div className="relative group/img" style={{ borderRadius: radius || "12px", overflow: "hidden" }}>
-            <SmartLink href={dest} editable={isEditorInteractive} className={`block border border-gray-200 ${elev || "shadow-xs"}`}>
+          <div className="relative group/img" style={{ borderRadius: radius || "24px", overflow: "hidden" }}>
+            <SmartLink href={dest} editable={isEditorInteractive} className={`block border border-[#e8ddd2] ${elev || "shadow-md"}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={resolveImageUrl(imgUrl)}
@@ -1442,7 +1496,7 @@ export default function StorefrontPageRenderer({
         return (
           <div
             style={{
-              backgroundColor: sec.bgColor || "#041f1e",
+              backgroundColor: sec.bgColor || "#1e1e1e",
               backgroundImage: sec.bgGradient || undefined,
               color: sec.textColor || "#ffffff",
               borderRadius: radius || "20px",
@@ -1505,9 +1559,9 @@ export default function StorefrontPageRenderer({
         return (
           <div
             style={{
-              backgroundColor: sec.bgColor || "#FFF2EA",
+              backgroundColor: sec.bgColor || "#FFF4EB",
               backgroundImage: sec.bgGradient || undefined,
-              color: sec.textColor || "#222831",
+              color: sec.textColor || "#1e1e1e",
               borderRadius: radius || "20px",
             }}
             className={`border border-gray-200/80 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center ${elev}`}
@@ -1552,7 +1606,7 @@ export default function StorefrontPageRenderer({
                   href={sec.ctaHref || "/shop"}
                   editable={isEditorInteractive}
                   className="inline-block px-5 py-2.5 rounded-xl text-white text-xs font-extrabold hover:opacity-95"
-                  style={{ backgroundColor: sec.accentColor || "#041f1e" }}
+                  style={{ backgroundColor: sec.accentColor || "#1e1e1e" }}
                 >
                   <InlineText value={sec.ctaText} editable={isEditorInteractive} onChange={(v) => patchSection?.({ ctaText: v })} /> →
                 </SmartLink>
@@ -1576,7 +1630,7 @@ export default function StorefrontPageRenderer({
             style={{
               backgroundColor: sec.bgColor || "transparent",
               backgroundImage: sec.bgGradient || undefined,
-              color: sec.textColor || "#222831",
+              color: sec.textColor || "#1e1e1e",
               borderRadius: radius,
             }}
             className={sec.bgColor && sec.bgColor !== "transparent" ? `p-6 sm:p-8 border border-gray-200/80 ${elev}` : ""}
@@ -1605,7 +1659,7 @@ export default function StorefrontPageRenderer({
               {cards.map((it, idx) => (
                 <div
                   key={it.id || idx}
-                  className="bg-white border border-gray-200 rounded-2xl overflow-hidden flex flex-col justify-between shadow-xs hover:border-[#f48721]/60 transition"
+                  className="bg-white border border-gray-200 rounded-2xl overflow-hidden flex flex-col justify-between shadow-xs hover:border-[#ff9149]/60 transition"
                 >
                   {it.imageUrl ? (
                     <div className="relative h-44 bg-gray-100 overflow-hidden group/img">
@@ -1632,7 +1686,7 @@ export default function StorefrontPageRenderer({
                             next[idx] = { ...it, badge: v };
                             patchSection?.({ items: next });
                           }}
-                          className="inline-block px-2.5 py-0.5 rounded-full bg-[#FFF2EA] text-[#f48721] text-[10px] font-extrabold uppercase"
+                          className="inline-block px-2.5 py-0.5 rounded-full bg-[#FFF4EB] text-[#ff9149] text-[10px] font-extrabold uppercase"
                         />
                       ) : null}
                       <InlineText
@@ -1644,7 +1698,7 @@ export default function StorefrontPageRenderer({
                           next[idx] = { ...it, title: v };
                           patchSection?.({ items: next });
                         }}
-                        className="text-base font-extrabold text-[#222831]"
+                        className="text-base font-extrabold text-[#1e1e1e]"
                       />
                       <InlineText
                         as="p"
@@ -1662,7 +1716,7 @@ export default function StorefrontPageRenderer({
                       <SmartLink
                         href={it.ctaHref || "/shop"}
                         editable={isEditorInteractive}
-                        className="inline-block pt-2 text-xs font-extrabold text-[#f48721] hover:underline"
+                        className="inline-block pt-2 text-xs font-extrabold text-[#ff9149] hover:underline"
                       >
                         <InlineText
                           value={it.ctaText}
@@ -1707,7 +1761,7 @@ export default function StorefrontPageRenderer({
             style={{
               backgroundColor: sec.bgColor || "#ffffff",
               backgroundImage: sec.bgGradient || undefined,
-              color: sec.textColor || "#222831",
+              color: sec.textColor || "#1e1e1e",
               borderRadius: radius || "16px",
             }}
             className={`border border-gray-200 p-6 sm:p-10 ${elev || "shadow-xs"}`}
@@ -1731,7 +1785,7 @@ export default function StorefrontPageRenderer({
                 dangerouslySetInnerHTML={{
                   __html: sec.htmlContent || "<p>Click here to write your page content...</p>",
                 }}
-                className="gb-rich-html text-sm leading-relaxed outline-none rounded-lg p-2 -m-2 focus:ring-2 focus:ring-[#f48721]"
+                className="gb-rich-html text-sm leading-relaxed outline-none rounded-lg p-2 -m-2 focus:ring-2 focus:ring-[#ff9149]"
               />
             ) : (
               <div
@@ -1755,7 +1809,7 @@ export default function StorefrontPageRenderer({
                 editable={isEditorInteractive}
                 onChange={(v) => patchSection?.({ title: v })}
                 style={hStyle}
-                className="text-xl sm:text-2xl font-extrabold text-[#222831]"
+                className="text-xl sm:text-2xl font-extrabold text-[#1e1e1e]"
               />
               {sec.subtitle ? (
                 <InlineText
@@ -1768,7 +1822,7 @@ export default function StorefrontPageRenderer({
                 />
               ) : null}
             </div>
-            <div className="divide-y border rounded-xl overflow-hidden bg-[#FBF9F5]/50">
+            <div className="divide-y border rounded-xl overflow-hidden bg-[#FDF6EE]/50">
               {(sec.items || []).map((q, idx) => {
                 const key = `${sec.id}-${idx}`;
                 const open = isEditorInteractive || openFaqKey === key || (openFaqKey === null && idx === 0);
@@ -1791,9 +1845,9 @@ export default function StorefrontPageRenderer({
                           next[idx] = { ...q, title: v };
                           patchSection?.({ items: next });
                         }}
-                        className="text-sm font-extrabold text-[#222831]"
+                        className="text-sm font-extrabold text-[#1e1e1e]"
                       />
-                      <ChevronDown className={`w-4 h-4 text-[#f48721] shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
+                      <ChevronDown className={`w-4 h-4 text-[#ff9149] shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
                     </button>
                     {open && (
                       <InlineText
@@ -1908,13 +1962,13 @@ export default function StorefrontPageRenderer({
                       onSelectProduct?.(combo);
                     }}
                     className={`bg-white border border-[#cccccc] rounded-xl overflow-hidden flex flex-col justify-between shadow-xs hover:border-[var(--primary-color)] transition-all relative group ${
-                      isEditorInteractive ? (isComboSel ? "ring-2 ring-[#0d99ff]" : "hover:ring-2 hover:ring-[#f48721]/80") : ""
+                      isEditorInteractive ? (isComboSel ? "ring-2 ring-[#0d99ff]" : "hover:ring-2 hover:ring-[#ff9149]/80") : ""
                     }`}
                   >
                     {isEditorInteractive && (
                       <span
                         className={`absolute top-1.5 right-2 z-20 px-2 py-0.5 rounded-full text-[10px] font-extrabold inline-flex items-center gap-1 shadow transition ${
-                          isComboSel ? "bg-[#0d99ff] text-white" : "bg-[#041f1e]/90 text-white opacity-0 group-hover:opacity-100"
+                          isComboSel ? "bg-[#0d99ff] text-white" : "bg-[#1e1e1e]/90 text-white opacity-0 group-hover:opacity-100"
                         }`}
                       >
                         <Pencil className="w-2.5 h-2.5" /> Edit Combo
@@ -2095,7 +2149,7 @@ export default function StorefrontPageRenderer({
                           next[idx] = { ...it, subtitle: v };
                           patchSection?.({ items: next });
                         }}
-                        className="text-[14px] text-[#252a34] leading-relaxed"
+                        className="text-[14px] text-[#2a2725] leading-relaxed"
                       />
                     </div>
                     <div className="flex items-center gap-3 mt-4 pt-3 border-t border-gray-100">
@@ -2123,7 +2177,7 @@ export default function StorefrontPageRenderer({
                             next[idx] = { ...it, title: v };
                             patchSection?.({ items: next });
                           }}
-                          className="font-bold text-sm text-[#222831]"
+                          className="font-bold text-sm text-[#1e1e1e]"
                         />
                         <InlineText
                           as="div"
@@ -2158,7 +2212,7 @@ export default function StorefrontPageRenderer({
                         isEditorInteractive
                           ? isTestiSel
                             ? "ring-2 ring-[#0d99ff]"
-                            : "hover:ring-1 hover:ring-[#f48721]"
+                            : "hover:ring-1 hover:ring-[#ff9149]"
                           : ""
                       }`}
                     >
@@ -2184,7 +2238,7 @@ export default function StorefrontPageRenderer({
                           value={t.quote}
                           editable={isEditorInteractive}
                           onChange={(v) => onQuickUpdateTestimonial?.(t.id, { quote: v })}
-                          className="text-[14px] text-[#252a34] leading-relaxed"
+                          className="text-[14px] text-[#2a2725] leading-relaxed"
                         />
                       </div>
                       <div className="flex items-center gap-3 mt-4 pt-3 border-t border-gray-100">
@@ -2204,7 +2258,7 @@ export default function StorefrontPageRenderer({
                             value={t.authorName}
                             editable={isEditorInteractive}
                             onChange={(v) => onQuickUpdateTestimonial?.(t.id, { authorName: v })}
-                            className="font-bold text-sm text-[#222831]"
+                            className="font-bold text-sm text-[#1e1e1e]"
                           />
                           <InlineText
                             as="div"
@@ -2228,7 +2282,7 @@ export default function StorefrontPageRenderer({
         return (
           <div
             style={{
-              backgroundColor: sec.bgColor || "#041f1e",
+              backgroundColor: sec.bgColor || "#1e1e1e",
               backgroundImage: sec.bgGradient || undefined,
               color: sec.textColor || "#ffffff",
               borderRadius: radius || "20px",
@@ -2265,10 +2319,10 @@ export default function StorefrontPageRenderer({
               )}
               <div className="flex flex-wrap gap-4 pt-2 text-xs opacity-90">
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 text-[#f48721]" /> {settings.address}
+                  <MapPin className="w-4 h-4 text-[#ff9149]" /> {settings.address}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Phone className="w-4 h-4 text-[#f48721]" /> {settings.hotline}
+                  <Phone className="w-4 h-4 text-[#ff9149]" /> {settings.hotline}
                 </span>
               </div>
             </div>
@@ -2276,9 +2330,9 @@ export default function StorefrontPageRenderer({
               <a
                 href={editable ? undefined : `tel:${settings.hotline}`}
                 onClick={(e) => editable && e.preventDefault()}
-                className="px-5 py-3 rounded-xl bg-white text-[#041f1e] font-extrabold text-xs inline-flex items-center gap-2 shadow"
+                className="px-5 py-3 rounded-xl bg-white text-[#1e1e1e] font-extrabold text-xs inline-flex items-center gap-2 shadow"
               >
-                <Phone className="w-4 h-4 text-[#f48721]" /> Call {settings.hotline}
+                <Phone className="w-4 h-4 text-[#ff9149]" /> Call {settings.hotline}
               </a>
               <a
                 href={editable ? undefined : `https://wa.me/${settings.whatsapp.replace(/\D/g, "")}`}
@@ -2302,12 +2356,12 @@ export default function StorefrontPageRenderer({
         return (
           <div
             style={{
-              backgroundColor: sec.bgColor || "#FFF2EA",
+              backgroundColor: sec.bgColor || "#FFF4EB",
               backgroundImage: sec.bgGradient || undefined,
-              color: sec.textColor || "#222831",
+              color: sec.textColor || "#1e1e1e",
               borderRadius: radius || "20px",
             }}
-            className={`border border-[#f48721]/25 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center ${elev}`}
+            className={`border border-[#ff9149]/25 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center ${elev}`}
           >
             <div className="lg:col-span-7 space-y-2">
               {sec.badgeText && (
@@ -2354,7 +2408,7 @@ export default function StorefrontPageRenderer({
                 value={newsletterValue}
                 onChange={(e) => setNewsletterValue(e.target.value)}
                 placeholder="Enter Mobile Number or Email..."
-                className="flex-1 px-4 py-3 rounded-xl bg-white border border-gray-300 text-xs focus:outline-none focus:border-[#f48721]"
+                className="flex-1 px-4 py-3 rounded-xl bg-white border border-gray-300 text-xs focus:outline-none focus:border-[#ff9149]"
               />
               <button
                 type="submit"
@@ -2421,15 +2475,15 @@ export default function StorefrontPageRenderer({
   if (sections.length === 0 && isEditorInteractive) {
     return (
       <div className="gb-container py-16">
-        <div className="border-2 border-dashed border-[#f48721]/60 bg-white rounded-2xl p-12 text-center space-y-3">
-          <div className="text-base font-extrabold text-[#222831]">This Page Has No Sections Yet</div>
+        <div className="border-2 border-dashed border-[#ff9149]/60 bg-white rounded-2xl p-12 text-center space-y-3">
+          <div className="text-base font-extrabold text-[#1e1e1e]">This Page Has No Sections Yet</div>
           <p className="text-xs text-gray-500 max-w-md mx-auto">
             Click below to add a Hero Banner, Custom Columns Row, Product Grid, Story Section, FAQ, or Freeform Figma Canvas!
           </p>
           <button
             type="button"
             onClick={() => onOpenAddModal?.(0)}
-            className="px-5 py-2.5 rounded-xl bg-[#f48721] text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow"
+            className="px-5 py-2.5 rounded-xl bg-[#ff9149] text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow"
           >
             <Plus className="w-4 h-4" /> Add First Section
           </button>
@@ -2495,18 +2549,18 @@ export default function StorefrontPageRenderer({
                   className={`pointer-events-none absolute inset-x-2 inset-y-1 rounded-2xl border-2 transition z-20 ${
                     isSelected
                       ? "border-[#0d99ff] ring-2 ring-[#0d99ff]/20"
-                      : "border-transparent group-hover/sec:border-[#f48721]/75"
+                      : "border-transparent group-hover/sec:border-[#ff9149]/75"
                   }`}
                 />
 
                 {/* Top Floating Section Toolbar */}
                 <div
                   onClick={(e) => e.stopPropagation()}
-                  className={`absolute top-2 left-6 z-30 flex items-center gap-1 bg-[#041f1e] text-white px-2.5 py-1 rounded-full text-[11px] font-bold shadow-lg transition ${
+                  className={`absolute top-2 left-6 z-30 flex items-center gap-1 bg-[#1e1e1e] text-white px-2.5 py-1 rounded-full text-[11px] font-bold shadow-lg transition ${
                     isSelected ? "opacity-100" : "opacity-0 group-hover/sec:opacity-100"
                   }`}
                 >
-                  <span className="text-[#f48721] font-extrabold mr-1">{sec.title || sec.type}</span>
+                  <span className="text-[#ff9149] font-extrabold mr-1">{sec.title || sec.type}</span>
                   {!sec.enabled && <span className="px-1.5 py-0.2 rounded bg-rose-500/30 text-rose-200 text-[9px]">HIDDEN</span>}
                   <button
                     type="button"
@@ -2560,7 +2614,7 @@ export default function StorefrontPageRenderer({
                   <button
                     type="button"
                     onClick={() => onOpenAddModal?.(idx + 1)}
-                    className="px-3 py-1 rounded-full bg-[#f48721] hover:bg-[#e07614] text-white text-[11px] font-extrabold inline-flex items-center gap-1 shadow-lg"
+                    className="px-3 py-1 rounded-full bg-[#ff9149] hover:bg-[#e6762e] text-white text-[11px] font-extrabold inline-flex items-center gap-1 shadow-lg"
                   >
                     <Plus className="w-3.5 h-3.5" /> Add Section Here
                   </button>

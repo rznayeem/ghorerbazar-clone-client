@@ -101,7 +101,7 @@ export function DataTable<T>({
   useEffect(() => {
     if (!storageKey) return;
     try {
-      const raw = localStorage.getItem(`gb_dt_${storageKey}`);
+      const raw = localStorage.getItem(`adiswad_dt_${storageKey}`) || localStorage.getItem(`gb_dt_${storageKey}`);
       if (raw) {
         const saved = JSON.parse(raw) as { hidden?: string[]; dense?: boolean; pageSize?: number };
         if (saved.hidden) setHidden(new Set(saved.hidden));
@@ -114,7 +114,7 @@ export function DataTable<T>({
   useEffect(() => {
     if (!storageKey) return;
     try {
-      localStorage.setItem(`gb_dt_${storageKey}`, JSON.stringify({ hidden: [...hidden], dense, pageSize }));
+      localStorage.setItem(`adiswad_dt_${storageKey}`, JSON.stringify({ hidden: [...hidden], dense, pageSize }));
     } catch {}
   }, [storageKey, hidden, dense, pageSize]);
 
@@ -230,7 +230,7 @@ export function DataTable<T>({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={searchPlaceholder}
-                className="w-full pl-8 pr-8 py-1.5 border border-gray-200 rounded-lg text-xs bg-gray-50 focus:bg-white focus:outline-none focus:border-[#f48721]"
+                className="w-full pl-8 pr-8 py-1.5 border border-gray-200 rounded-lg text-xs bg-gray-50 focus:bg-white focus:outline-none focus:border-[#ff9149]"
               />
               {query ? (
                 <button
@@ -255,7 +255,7 @@ export function DataTable<T>({
             type="button"
             title={dense ? "Comfortable rows" : "Compact rows"}
             onClick={() => setDense((d) => !d)}
-            className="p-1.5 rounded-lg border border-gray-200 text-gray-500 hover:text-[#222831]"
+            className="p-1.5 rounded-lg border border-gray-200 text-gray-500 hover:text-[#1e1e1e]"
           >
             <Rows3 className="w-3.5 h-3.5" />
           </button>
@@ -264,7 +264,7 @@ export function DataTable<T>({
               type="button"
               title="Columns"
               onClick={() => setColMenu((v) => !v)}
-              className="p-1.5 rounded-lg border border-gray-200 text-gray-500 hover:text-[#222831]"
+              className="p-1.5 rounded-lg border border-gray-200 text-gray-500 hover:text-[#1e1e1e]"
             >
               <Columns3 className="w-3.5 h-3.5" />
             </button>
@@ -282,7 +282,7 @@ export function DataTable<T>({
                       >
                         <input
                           type="checkbox"
-                          className="accent-[#f48721]"
+                          className="accent-[#ff9149]"
                           checked={!hidden.has(c.key)}
                           onChange={() =>
                             setHidden((prev) => {
@@ -305,7 +305,7 @@ export function DataTable<T>({
               type="button"
               title={selectedRows.length ? `Export ${selectedRows.length} selected` : "Export CSV"}
               onClick={exportCsv}
-              className="p-1.5 rounded-lg border border-gray-200 text-gray-500 hover:text-[#222831]"
+              className="p-1.5 rounded-lg border border-gray-200 text-gray-500 hover:text-[#1e1e1e]"
             >
               <Download className="w-3.5 h-3.5" />
             </button>
@@ -315,7 +315,7 @@ export function DataTable<T>({
 
       {/* Bulk action bar */}
       {selectable && selected.size > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#041f1e] text-white text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#1e1e1e] text-white text-xs">
           <div className="flex items-center gap-3">
             <span className="font-extrabold">{selected.size} selected</span>
             {allPageSelected && sorted.length > pageRows.length && selected.size < sorted.length && (
@@ -348,7 +348,7 @@ export function DataTable<T>({
             <tr>
               {selectable && (
                 <th className="w-9 px-3 py-2.5">
-                  <input type="checkbox" className="accent-[#f48721]" checked={allPageSelected} onChange={togglePage} />
+                  <input type="checkbox" className="accent-[#ff9149]" checked={allPageSelected} onChange={togglePage} />
                 </th>
               )}
               {visibleCols.map((c) => {
@@ -365,14 +365,14 @@ export function DataTable<T>({
                       <button
                         type="button"
                         onClick={() => toggleSort(c.key)}
-                        className={`inline-flex items-center gap-1 hover:text-[#222831] ${active ? "text-[#222831]" : ""}`}
+                        className={`inline-flex items-center gap-1 hover:text-[#1e1e1e] ${active ? "text-[#1e1e1e]" : ""}`}
                       >
                         {c.header}
                         {active ? (
                           sort!.dir === "asc" ? (
-                            <ArrowUp className="w-3 h-3 text-[#f48721]" />
+                            <ArrowUp className="w-3 h-3 text-[#ff9149]" />
                           ) : (
-                            <ArrowDown className="w-3 h-3 text-[#f48721]" />
+                            <ArrowDown className="w-3 h-3 text-[#ff9149]" />
                           )
                         ) : (
                           <ArrowUpDown className="w-3 h-3 opacity-40" />
@@ -420,7 +420,7 @@ export function DataTable<T>({
                       <td className={cellPad} onClick={(e) => e.stopPropagation()}>
                         <input
                           type="checkbox"
-                          className="accent-[#f48721]"
+                          className="accent-[#ff9149]"
                           checked={isSel}
                           onChange={() => toggleRow(k)}
                         />
@@ -472,7 +472,7 @@ export function DataTable<T>({
           >
             <ChevronLeft className="w-3.5 h-3.5" />
           </button>
-          <span className="font-bold text-[#222831]">
+          <span className="font-bold text-[#1e1e1e]">
             {safePage + 1} / {pageCount}
           </span>
           <button

@@ -1,7 +1,7 @@
-# GhorerBazar Admin UI Kit
+# Adi Swad Admin UI Kit
 
 Import everything from `@/components/admin/ui`. All components are client components, Tailwind-styled with the
-GhorerBazar design tokens (primary `#f48721`, secondary/dark `#041f1e`, title `#222831`, canvas `#FBF9F5`).
+Adi Swad design tokens (primary `#ff9149`, secondary/dark `#1e1e1e`, title `#1e1e1e`, canvas `#FDF6EE`).
 
 ## Layout & primitives (`primitives.tsx`)
 - `PageHeader({ title, description?, icon?, actions?, meta? })` — every admin page should start with this.

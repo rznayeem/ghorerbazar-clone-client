@@ -1,10 +1,16 @@
-# GhorerBazar Client (Next.js App Router)
+# Adi Swad (আদি স্বাদ) Client — Next.js App Router
 
-Full-featured **GhorerBazar** storefront + Business Admin Dashboard built with Next.js 15, TypeScript, Tailwind CSS, and Lucide icons.
+Full-featured **Adi Swad (আদি স্বাদ)** storefront + Business Admin Dashboard built with Next.js 15, TypeScript, Tailwind CSS, and Lucide icons.
+
+## Brand Theme (Extracted from Logo)
+- **Primary Apricot-Orange:** `#FF9149`
+- **Charcoal Ink (Secondary / Title):** `#1E1E1E`
+- **Warm Heritage Cream Canvas:** `#FDF6EE`
+- **Logo & Favicon:** Main logo (`/media/logos/adi-swad-logo.png`), Dark-surface badge (`/media/logos/adi-swad-logo-dark.png`), Favicon (`/media/logos/adi-swad-favicon.png`)
 
 ## Quick Start
 
-1. Ensure `ghorerbazar-server` is running on `http://localhost:4000` (see `../ghorerbazar-server/README.md`).
+1. Ensure your backend API server is running on `http://localhost:4000`.
 2. Configure `.env.local`:
    ```env
    NEXT_PUBLIC_API_URL=http://localhost:4000
@@ -18,6 +24,6 @@ Full-featured **GhorerBazar** storefront + Business Admin Dashboard built with N
    - Storefront: `http://localhost:3000`
    - Business Admin Dashboard: `http://localhost:3000/admin`
 
-## Seeded Demo Credentials
-- **Admin Owner:** `admin@ghorerbazar.com` / `Admin@123456`
-- **Customer:** `customer@ghorerbazar.com` / `Customer@123456`
+## Demo Credentials
+- **Admin Owner:** `admin@adiswad.com` / `Admin@123456`
+- **Customer:** `customer@adiswad.com` / `Customer@123456`

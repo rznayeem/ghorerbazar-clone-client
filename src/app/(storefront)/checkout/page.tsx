@@ -38,7 +38,7 @@ export default function CheckoutPage() {
     setShippingAddress((v) => v || user.address || "");
   }, [user]);
 
-  // Exact GhorerBazar abandoned checkout capture (gcSetIncompletePhone -> POST /api/incomplete-orders)
+  // Abandoned checkout capture (POST /api/incomplete-orders)
   const incompleteTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => {
     const cleanPhone = customerPhone.replace(/\s+/g, "");
@@ -177,13 +177,13 @@ export default function CheckoutPage() {
             <CheckCircle2 className="w-10 h-10" />
           </div>
           <div>
-            <h1 className="text-2xl font-extrabold text-[#222831]">Thank You! Your Order is Confirmed</h1>
+            <h1 className="text-2xl font-extrabold text-[#1e1e1e]">Thank You! Your Order is Confirmed</h1>
             <p className="text-sm text-gray-600 mt-1">
               Order Number: <strong className="text-[var(--primary-color)]">{confirmedOrder.orderNo}</strong>
             </p>
           </div>
 
-          <div className="bg-[#FBF9F5] rounded-xl p-4 text-left border text-xs space-y-2">
+          <div className="bg-[#FDF6EE] rounded-xl p-4 text-left border text-xs space-y-2">
             <div className="flex justify-between">
               <span className="text-gray-500">Customer:</span>
               <span className="font-bold">{confirmedOrder.customerName} ({confirmedOrder.customerPhone})</span>
@@ -207,9 +207,9 @@ export default function CheckoutPage() {
               <button
                 type="button"
                 onClick={() => openPayNowModal(confirmedOrder.orderNo)}
-                className="px-5 py-2.5 rounded-lg bg-[#041f1e] text-white text-sm font-bold inline-flex items-center gap-2 hover:opacity-90"
+                className="px-5 py-2.5 rounded-lg bg-[#1e1e1e] text-white text-sm font-bold inline-flex items-center gap-2 hover:opacity-90"
               >
-                <CreditCard className="w-4 h-4 text-[#f48721]" />
+                <CreditCard className="w-4 h-4 text-[#ff9149]" />
                 Pay Online Now
               </button>
             ) : null}
@@ -237,7 +237,7 @@ export default function CheckoutPage() {
     return (
       <div className="gb-container py-16 text-center">
         <img src="/media/ui/empty_cart.png" alt="Empty cart" className="w-36 h-36 mx-auto mb-4" />
-        <h1 className="text-2xl font-extrabold text-[#222831]">Your Cart is Empty</h1>
+        <h1 className="text-2xl font-extrabold text-[#1e1e1e]">Your Cart is Empty</h1>
         <p className="text-sm text-gray-500 mt-1">Add pure honey, mustard oil, or dates before checking out.</p>
         <Link
           href="/shop"
@@ -259,13 +259,13 @@ export default function CheckoutPage() {
 
   return (
     <div className="gb-container py-8">
-      <h1 className="gb-section-head text-2xl font-extrabold text-[#222831] mb-8">Checkout</h1>
+      <h1 className="gb-section-head text-2xl font-extrabold text-[#1e1e1e] mb-8">Checkout</h1>
 
       <form onSubmit={handlePlaceOrder} className="grid grid-cols-1 lg:grid-cols-12 gap-7">
         {/* Left: Shipping & Payment Form */}
         <div className="lg:col-span-7 space-y-6">
           <div className="bg-white border border-gray-200 rounded-2xl p-6 space-y-4 shadow-xs">
-            <h2 className="text-base font-extrabold text-[#222831] pb-2 border-b">
+            <h2 className="text-base font-extrabold text-[#1e1e1e] pb-2 border-b">
               1. Delivery Information
             </h2>
 
@@ -339,7 +339,7 @@ export default function CheckoutPage() {
                     key={z.id}
                     className={`p-3.5 rounded-xl border-2 cursor-pointer flex items-center justify-between transition-all ${
                       deliveryZone === z.id
-                        ? "border-[var(--primary-color)] bg-[#FFF2EA]"
+                        ? "border-[var(--primary-color)] bg-[#FFF4EB]"
                         : "border-gray-200 hover:border-gray-300"
                     }`}
                   >
@@ -349,10 +349,10 @@ export default function CheckoutPage() {
                         name="zone"
                         checked={deliveryZone === z.id}
                         onChange={() => setDeliveryZone(z.id)}
-                        className="accent-[#f48721]"
+                        className="accent-[#ff9149]"
                       />
                       <div>
-                        <div className="text-xs font-bold text-[#222831]">{z.title}</div>
+                        <div className="text-xs font-bold text-[#1e1e1e]">{z.title}</div>
                         <div className="text-[11px] text-gray-500">{z.eta}</div>
                       </div>
                     </div>
@@ -378,7 +378,7 @@ export default function CheckoutPage() {
 
           {/* Payment Methods */}
           <div className="bg-white border border-gray-200 rounded-2xl p-6 space-y-4 shadow-xs">
-            <h2 className="text-base font-extrabold text-[#222831] pb-2 border-b">
+            <h2 className="text-base font-extrabold text-[#1e1e1e] pb-2 border-b">
               2. Payment Method
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -389,7 +389,7 @@ export default function CheckoutPage() {
                     key={opt.id}
                     className={`p-3.5 rounded-xl border-2 cursor-pointer flex items-start gap-2.5 transition-all ${
                       paymentMethod === opt.id
-                        ? "border-[var(--primary-color)] bg-[#FFF2EA]"
+                        ? "border-[var(--primary-color)] bg-[#FFF4EB]"
                         : "border-gray-200 hover:border-gray-300"
                     }`}
                   >
@@ -398,10 +398,10 @@ export default function CheckoutPage() {
                       name="paymentMethod"
                       checked={paymentMethod === opt.id}
                       onChange={() => setPaymentMethod(opt.id)}
-                      className="mt-1 accent-[#f48721]"
+                      className="mt-1 accent-[#ff9149]"
                     />
                     <div>
-                      <div className="text-xs font-bold text-[#222831]">{opt.label}</div>
+                      <div className="text-xs font-bold text-[#1e1e1e]">{opt.label}</div>
                       <div className="text-[11px] text-gray-500 mt-0.5">{opt.desc}</div>
                     </div>
                   </label>
@@ -413,7 +413,7 @@ export default function CheckoutPage() {
         {/* Right: Order Summary */}
         <div className="lg:col-span-5">
           <div className="bg-white border border-gray-200 rounded-2xl p-6 space-y-5 sticky top-32 shadow-xs">
-            <h2 className="text-base font-extrabold text-[#222831] pb-2 border-b">
+            <h2 className="text-base font-extrabold text-[#1e1e1e] pb-2 border-b">
               Order Summary ({cart.reduce((s, i) => s + i.quantity, 0)} Items)
             </h2>
 
@@ -426,12 +426,12 @@ export default function CheckoutPage() {
                     className="w-12 h-12 rounded-lg object-cover border shrink-0"
                   />
                   <div className="flex-1 min-w-0">
-                    <div className="font-bold text-[#222831] line-clamp-1">{item.name}</div>
+                    <div className="font-bold text-[#1e1e1e] line-clamp-1">{item.name}</div>
                     <div className="text-gray-500">
                       {formatTaka(item.price)} × {item.quantity}
                     </div>
                   </div>
-                  <div className="font-extrabold text-[#222831]">
+                  <div className="font-extrabold text-[#1e1e1e]">
                     {formatTaka(item.price * item.quantity)}
                   </div>
                 </div>
@@ -456,7 +456,7 @@ export default function CheckoutPage() {
                   type="button"
                   disabled={applyingCoupon}
                   onClick={handleApplyCoupon}
-                  className="px-4 py-2 rounded-lg bg-[#041f1e] text-white text-xs font-bold hover:opacity-90"
+                  className="px-4 py-2 rounded-lg bg-[#1e1e1e] text-white text-xs font-bold hover:opacity-90"
                 >
                   {applyingCoupon ? "..." : "Apply"}
                 </button>
@@ -477,13 +477,13 @@ export default function CheckoutPage() {
                       type="checkbox"
                       checked={useLoyalty}
                       onChange={(e) => setUseLoyalty(e.target.checked)}
-                      className="accent-[#f48721]"
+                      className="accent-[#ff9149]"
                     />
                     <span className="font-bold text-amber-900">
                       Redeem {availablePoints} Loyalty Points ({user?.loyaltyTier || "MEMBER"})
                     </span>
                   </div>
-                  <span className="font-extrabold text-[#f48721]">-{formatTaka(Math.min(availablePoints, Math.max(0, cartSubtotal - couponDiscount)))}</span>
+                  <span className="font-extrabold text-[#ff9149]">-{formatTaka(Math.min(availablePoints, Math.max(0, cartSubtotal - couponDiscount)))}</span>
                 </label>
               ) : null}
             </div>
@@ -492,7 +492,7 @@ export default function CheckoutPage() {
             <div className="space-y-2 pt-3 border-t text-sm">
               <div className="flex justify-between text-gray-600">
                 <span>Subtotal</span>
-                <span className="font-bold text-[#222831]">{formatTaka(cartSubtotal)}</span>
+                <span className="font-bold text-[#1e1e1e]">{formatTaka(cartSubtotal)}</span>
               </div>
               {discount > 0 ? (
                 <div className="flex justify-between text-[#168755]">
@@ -505,11 +505,11 @@ export default function CheckoutPage() {
                   <Truck className="w-3.5 h-3.5" />
                   Delivery Charge
                 </span>
-                <span className={freeDelivery ? "font-bold text-[#168755]" : "font-bold text-[#222831]"}>
+                <span className={freeDelivery ? "font-bold text-[#168755]" : "font-bold text-[#1e1e1e]"}>
                   {freeDelivery ? "FREE" : formatTaka(shippingFee)}
                 </span>
               </div>
-              <div className="flex justify-between text-base font-extrabold text-[#222831] pt-2 border-t">
+              <div className="flex justify-between text-base font-extrabold text-[#1e1e1e] pt-2 border-t">
                 <span>Grand Total</span>
                 <span className="text-xl text-[var(--primary-color)]">{formatTaka(grandTotal)}</span>
               </div>
@@ -520,10 +520,10 @@ export default function CheckoutPage() {
                 type="checkbox"
                 checked={agreed}
                 onChange={(e) => setAgreed(e.target.checked)}
-                className="mt-0.5 accent-[#f48721]"
+                className="mt-0.5 accent-[#ff9149]"
               />
               <span>
-                I agree to GhorerBazar&apos;s{" "}
+                I agree to Adi Swad&apos;s{" "}
                 <Link href="/page/terms-conditions-2" className="text-[var(--primary-color)] underline">
                   Terms &amp; Conditions
                 </Link>{" "}

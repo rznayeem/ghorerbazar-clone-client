@@ -51,9 +51,9 @@ export default function CountdownTimer({ endsAt, compact = false }: CountdownTim
       ].map((b) => (
         <div
           key={b.label}
-          className="bg-[#041f1e] text-white rounded-md px-2.5 py-1.5 min-w-[48px] text-center shadow-sm"
+          className="bg-[#1e1e1e] text-white rounded-md px-2.5 py-1.5 min-w-[48px] text-center shadow-sm"
         >
-          <div className="text-base font-extrabold leading-none text-[#f48721]">{b.val}</div>
+          <div className="text-base font-extrabold leading-none text-[#ff9149]">{b.val}</div>
           <div className="text-[10px] uppercase tracking-wider text-gray-300 mt-0.5">{b.label}</div>
         </div>
       ))}

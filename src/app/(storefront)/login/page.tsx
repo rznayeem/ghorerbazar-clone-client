@@ -105,7 +105,7 @@ export default function LoginPage() {
   };
 
   const handleGoogleSignIn = async () => {
-    const email = prompt("Enter your Google email to continue (configure GOOGLE_CLIENT_ID for live Google Identity SDK):", "customer@ghorerbazar.com");
+    const email = prompt("Enter your Google email to continue (configure GOOGLE_CLIENT_ID for live Google Identity SDK):", "customer@adiswad.com");
     if (!email) return;
     setLoading(true);
     try {
@@ -143,20 +143,20 @@ export default function LoginPage() {
 
   return (
     <div className="gb-container py-10 max-w-md">
-      <div className="bg-[#eaf4f4] border border-teal-200/70 rounded-2xl p-6 sm:p-8 shadow-sm">
+      <div className="bg-[#FDF6EE] border border-[#FFD9BD] rounded-2xl p-6 sm:p-8 shadow-sm">
         <div className="text-center mb-6">
-          <img src="/media/logos/qJaKf1768887846.png" alt="GhorerBazar" className="h-10 mx-auto mb-3" />
-          <h1 className="text-xl font-extrabold text-[#041f1e]">Sign in to GhorerBazar</h1>
-          <p className="text-xs text-gray-600 mt-1">Manage orders, wishlists, or enterprise staff workspace</p>
+          <img src="/media/logos/adi-swad-logo.png" alt="Adi Swad (আদি স্বাদ)" className="h-14 mx-auto mb-3 object-contain" />
+          <h1 className="text-xl font-extrabold text-[#1e1e1e]">Sign in to Adi Swad</h1>
+          <p className="text-xs text-[#5a5550] mt-1">Manage orders, wishlists, or enterprise staff workspace</p>
         </div>
 
         {/* Multi-Tab Menu */}
-        <div className="grid grid-cols-3 gap-1.5 bg-white p-1 rounded-xl border mb-5 text-xs font-bold">
+        <div className="grid grid-cols-3 gap-1.5 bg-white p-1 rounded-xl border border-[#e8ddd2] mb-5 text-xs font-bold">
           <button
             type="button"
             onClick={() => setMode("login")}
             className={`py-2 rounded-lg transition-colors flex items-center justify-center gap-1 ${
-              mode === "login" ? "bg-[#041f1e] text-white" : "text-gray-600"
+              mode === "login" ? "bg-[#1e1e1e] text-white" : "text-gray-600"
             }`}
           >
             <KeyRound className="w-3.5 h-3.5" /> Password
@@ -165,7 +165,7 @@ export default function LoginPage() {
             type="button"
             onClick={() => setMode("otp")}
             className={`py-2 rounded-lg transition-colors flex items-center justify-center gap-1 ${
-              mode === "otp" ? "bg-[#041f1e] text-white" : "text-gray-600"
+              mode === "otp" ? "bg-[#1e1e1e] text-white" : "text-gray-600"
             }`}
           >
             <Phone className="w-3.5 h-3.5" /> Phone OTP
@@ -174,7 +174,7 @@ export default function LoginPage() {
             type="button"
             onClick={() => setMode("register")}
             className={`py-2 rounded-lg transition-colors flex items-center justify-center gap-1 ${
-              mode === "register" ? "bg-[#041f1e] text-white" : "text-gray-600"
+              mode === "register" ? "bg-[#1e1e1e] text-white" : "text-gray-600"
             }`}
           >
             <UserPlus className="w-3.5 h-3.5" /> Register
@@ -184,7 +184,7 @@ export default function LoginPage() {
         {mode === "login" ? (
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="block text-xs font-bold text-[#041f1e] mb-1">Email or Phone Number</label>
+              <label className="block text-xs font-bold text-[#1e1e1e] mb-1">Email or Phone Number</label>
               <input
                 type="text"
                 required
@@ -195,7 +195,7 @@ export default function LoginPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-[#041f1e] mb-1">Password</label>
+              <label className="block text-xs font-bold text-[#1e1e1e] mb-1">Password</label>
               <input
                 type="password"
                 required
@@ -218,7 +218,7 @@ export default function LoginPage() {
           !otpSent ? (
             <form onSubmit={handleRequestOtp} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-[#041f1e] mb-1">Bangladesh Mobile Number</label>
+                <label className="block text-xs font-bold text-[#1e1e1e] mb-1">Bangladesh Mobile Number</label>
                 <input
                   type="tel"
                   required
@@ -306,16 +306,16 @@ export default function LoginPage() {
           </form>
         )}
 
-        {/* Exact Google OAuth Button (.auth-card-google-btn) */}
-        <div className="my-4 flex items-center gap-3 text-[11px] text-gray-500">
-          <div className="flex-1 h-px bg-teal-200" />
+        {/* Google OAuth Button */}
+        <div className="my-4 flex items-center gap-3 text-[11px] text-[#78716c]">
+          <div className="flex-1 h-px bg-[#FFD9BD]" />
           <span>OR</span>
-          <div className="flex-1 h-px bg-teal-200" />
+          <div className="flex-1 h-px bg-[#FFD9BD]" />
         </div>
         <button
           type="button"
           onClick={handleGoogleSignIn}
-          className="w-full py-2.5 px-4 rounded-xl bg-white border border-gray-300 text-xs font-bold text-[#222831] hover:border-[var(--primary-color)] flex items-center justify-center gap-2 transition-colors"
+          className="w-full py-2.5 px-4 rounded-xl bg-white border border-[#e8ddd2] text-xs font-bold text-[#1e1e1e] hover:border-[var(--primary-color)] flex items-center justify-center gap-2 transition-colors"
         >
           <span className="w-5 h-5 rounded-full bg-[#4285F4] text-white font-extrabold flex items-center justify-center text-[11px]">
             G
@@ -324,17 +324,17 @@ export default function LoginPage() {
         </button>
 
         {/* Quick Demo RBAC & Customer Autofills */}
-        <div className="mt-5 pt-4 border-t border-teal-200/70 space-y-2 text-xs">
-          <div className="font-bold text-[#041f1e] flex items-center gap-1.5">
+        <div className="mt-5 pt-4 border-t border-[#FFD9BD] space-y-2 text-xs">
+          <div className="font-bold text-[#1e1e1e] flex items-center gap-1.5">
             <ShieldCheck className="w-4 h-4 text-[var(--primary-color)]" />
             Demo Accounts (click to fill):
           </div>
           <div className="grid grid-cols-2 gap-2">
             {[
-              { label: "Super Admin", email: "admin@ghorerbazar.com", pass: "Admin@123456", accent: true },
-              { label: "Customer", email: "customer@ghorerbazar.com", pass: "Customer@123456", accent: false },
-              { label: "Order Agent (RBAC)", email: "order.agent@ghorerbazar.com", pass: "Staff@123456", accent: false },
-              { label: "Warehouse (RBAC)", email: "warehouse@ghorerbazar.com", pass: "Staff@123456", accent: false },
+              { label: "Super Admin", email: "admin@adiswad.com", pass: "Admin@123456", accent: true },
+              { label: "Customer", email: "customer@adiswad.com", pass: "Customer@123456", accent: false },
+              { label: "Order Agent (RBAC)", email: "order.agent@adiswad.com", pass: "Staff@123456", accent: false },
+              { label: "Warehouse (RBAC)", email: "warehouse@adiswad.com", pass: "Staff@123456", accent: false },
             ].map((acc) => (
               <button
                 key={acc.email}
@@ -344,9 +344,9 @@ export default function LoginPage() {
                   setIdentifier(acc.email);
                   setPassword(acc.pass);
                 }}
-                className="p-2 rounded-lg bg-white border text-left hover:border-[var(--primary-color)]"
+                className="p-2 rounded-lg bg-white border border-[#e8ddd2] text-left hover:border-[var(--primary-color)]"
               >
-                <div className={`font-bold ${acc.accent ? "text-[var(--primary-color)]" : "text-[#222831]"}`}>
+                <div className={`font-bold ${acc.accent ? "text-[var(--primary-color)]" : "text-[#1e1e1e]"}`}>
                   {acc.label}
                 </div>
                 <div className="text-[10px] text-gray-500 truncate">{acc.email}</div>

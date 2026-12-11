@@ -30,9 +30,9 @@ export default function FaqPage() {
     <div className="gb-container py-8 max-w-3xl">
       <div className="text-center mb-8">
         <HelpCircle className="w-10 h-10 text-[var(--primary-color)] mx-auto mb-2" />
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#222831]">Frequently Asked Questions</h1>
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1e1e1e]">Frequently Asked Questions</h1>
         <p className="text-xs sm:text-sm text-gray-500 mt-1">
-          Everything you need to know about GhorerBazar products, delivery &amp; returns.
+          Everything you need to know about Adi Swad products, delivery &amp; returns.
         </p>
       </div>
 
@@ -53,7 +53,7 @@ export default function FaqPage() {
                     <span className="text-[10px] font-bold uppercase text-[var(--primary-color)] block">
                       {faq.category}
                     </span>
-                    <span className="font-bold text-sm text-[#222831]">{faq.question}</span>
+                    <span className="font-bold text-sm text-[#1e1e1e]">{faq.question}</span>
                   </div>
                   <ChevronDown
                     className={`w-5 h-5 text-gray-500 shrink-0 transition-transform ${open ? "rotate-180" : ""}`}

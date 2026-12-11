@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Camera, Mail, MapPin, Pencil, Phone, Facebook, Instagram, Twitter, ShieldCheck } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { resolveImageUrl, uploadAdminImage } from "@/lib/api";
+import { BRAND, getFooterLogoUrl } from "@/lib/brand";
 import type { StoreSettings } from "@/types/store";
 
 function FooterInlineText({
@@ -30,7 +31,7 @@ function FooterInlineText({
         const next = e.currentTarget.innerText.trim();
         if (next !== value) onChange(next);
       }}
-      className={`${className} outline-none rounded px-1 -mx-1 hover:ring-1 hover:ring-[#f48721] focus:ring-2 focus:ring-[#f48721] cursor-text`}
+      className={`${className} outline-none rounded px-1 -mx-1 hover:ring-1 hover:ring-[#ff9149] focus:ring-2 focus:ring-[#ff9149] cursor-text`}
     >
       {value}
     </Tag>
@@ -59,7 +60,7 @@ export default function Footer({
   const supportPages = cmsPages.filter((p) => p.groupName === "Support");
   const policyPages = cmsPages.filter((p) => p.groupName === "Consumer Policy");
 
-  const isDarkFooter = settings.footerStyle === "style-1";
+  const isDarkFooter = settings.footerStyle !== "style-3";
 
   return (
     <footer
@@ -68,43 +69,45 @@ export default function Footer({
         e.stopPropagation();
         onSelect?.();
       }}
-      className={`relative border-t mt-14 pb-20 lg:pb-0 group/ftr ${
-        isDarkFooter ? "bg-[#041f1e] text-gray-200 border-white/10" : "bg-white border-gray-200"
+      className={`relative mt-16 pb-20 lg:pb-0 group/ftr ${
+        isDarkFooter
+          ? "bg-[#1e1e1e] text-[#e7e1da] border-t-4 border-[#ff9149]"
+          : "bg-white border-t border-[#e8ddd2]"
       } ${editable ? "cursor-pointer" : ""}`}
     >
       {editable && (
         <>
           <div
             className={`pointer-events-none absolute inset-1 rounded-xl border-2 z-20 transition ${
-              selected ? "border-[#0d99ff] ring-2 ring-[#0d99ff]/20" : "border-transparent group-hover/ftr:border-[#f48721]/75"
+              selected ? "border-[#0d99ff] ring-2 ring-[#0d99ff]/20" : "border-transparent group-hover/ftr:border-[#ff9149]/75"
             }`}
           />
           <div
-            className={`absolute top-2 left-4 z-30 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#041f1e] text-white text-[11px] font-extrabold shadow-lg transition ${
+            className={`absolute top-2 left-4 z-30 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1e1e1e] text-white text-[11px] font-extrabold shadow-lg transition ${
               selected ? "opacity-100" : "opacity-0 group-hover/ftr:opacity-100"
             }`}
           >
-            <Pencil className="w-3 h-3 text-[#f48721]" /> Global Footer — Click any text or logo to edit
+            <Pencil className="w-3 h-3 text-[#ff9149]" /> Global Footer — Click any text or logo to edit
           </div>
         </>
       )}
 
       <div className="gb-container py-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
-          {/* Column 1: Brand & Contact */}
+          {/* Column 1: Brand & Contact (Bengali আদি স্বাদ logo in footer) */}
           <div className="sm:col-span-2 lg:col-span-1 space-y-3.5">
             <div className="relative inline-block group/flogo">
               <Link href="/" onClick={(e) => editable && e.preventDefault()} className="inline-block">
                 <img
-                  src={resolveImageUrl(settings.logoUrl)}
-                  alt={settings.storeName}
-                  className="h-10 w-auto object-contain"
+                  src={resolveImageUrl(getFooterLogoUrl(settings.logoUrl, isDarkFooter))}
+                  alt={`${settings.storeName} (${BRAND.bengaliName})`}
+                  className="h-14 w-auto object-contain"
                 />
               </Link>
               {editable && onUpdateSettings && (
                 <label
                   onClick={(e) => e.stopPropagation()}
-                  className="absolute -bottom-2 -right-2 px-2 py-0.5 rounded bg-black/80 hover:bg-[#f48721] text-white text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer opacity-0 group-hover/flogo:opacity-100 transition shadow"
+                  className="absolute -bottom-2 -right-2 px-2 py-0.5 rounded bg-black/80 hover:bg-[#ff9149] text-white text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer opacity-0 group-hover/flogo:opacity-100 transition shadow"
                 >
                   <Camera className="w-3 h-3" /> Logo
                   <input
@@ -170,7 +173,7 @@ export default function Footer({
                   target="_blank"
                   rel="noreferrer"
                   onClick={(e) => editable && e.preventDefault()}
-                  className="w-8 h-8 rounded-full bg-[#FBF9F5] border flex items-center justify-center text-gray-700 hover:bg-[var(--primary-color)] hover:text-white transition-colors"
+                  className="w-8 h-8 rounded-full bg-[#FDF6EE] border border-[#e8ddd2] flex items-center justify-center text-[#2a2725] hover:bg-[var(--primary-color)] hover:text-white transition-colors"
                 >
                   <Facebook className="w-4 h-4" />
                 </a>
@@ -181,7 +184,7 @@ export default function Footer({
                   target="_blank"
                   rel="noreferrer"
                   onClick={(e) => editable && e.preventDefault()}
-                  className="w-8 h-8 rounded-full bg-[#FBF9F5] border flex items-center justify-center text-gray-700 hover:bg-[var(--primary-color)] hover:text-white transition-colors"
+                  className="w-8 h-8 rounded-full bg-[#FDF6EE] border border-[#e8ddd2] flex items-center justify-center text-[#2a2725] hover:bg-[var(--primary-color)] hover:text-white transition-colors"
                 >
                   <Instagram className="w-4 h-4" />
                 </a>
@@ -192,7 +195,7 @@ export default function Footer({
                   target="_blank"
                   rel="noreferrer"
                   onClick={(e) => editable && e.preventDefault()}
-                  className="w-8 h-8 rounded-full bg-[#FBF9F5] border flex items-center justify-center text-gray-700 hover:bg-[var(--primary-color)] hover:text-white transition-colors"
+                  className="w-8 h-8 rounded-full bg-[#FDF6EE] border border-[#e8ddd2] flex items-center justify-center text-[#2a2725] hover:bg-[var(--primary-color)] hover:text-white transition-colors"
                 >
                   <Twitter className="w-4 h-4" />
                 </a>
@@ -216,7 +219,7 @@ export default function Footer({
               value={settings.footerCol1Title || "Information"}
               editable={editable}
               onChange={(v) => onUpdateSettings?.({ footerCol1Title: v })}
-              className={`text-sm font-bold mb-4 uppercase tracking-wide ${isDarkFooter ? "text-white" : "text-[#222831]"}`}
+              className={`text-sm font-bold mb-4 uppercase tracking-wide ${isDarkFooter ? "text-white" : "text-[#1e1e1e]"}`}
             />
             <ul className={`space-y-2.5 text-xs ${isDarkFooter ? "text-gray-300" : "text-gray-600"}`}>
               {infoPages.map((p) => (
@@ -246,7 +249,7 @@ export default function Footer({
               value={settings.footerCol2Title || "Shop By"}
               editable={editable}
               onChange={(v) => onUpdateSettings?.({ footerCol2Title: v })}
-              className={`text-sm font-bold mb-4 uppercase tracking-wide ${isDarkFooter ? "text-white" : "text-[#222831]"}`}
+              className={`text-sm font-bold mb-4 uppercase tracking-wide ${isDarkFooter ? "text-white" : "text-[#1e1e1e]"}`}
             />
             <ul className={`space-y-2.5 text-xs ${isDarkFooter ? "text-gray-300" : "text-gray-600"}`}>
               {footerCategories.slice(0, 7).map((cat) => (
@@ -262,7 +265,7 @@ export default function Footer({
               ))}
               <li>
                 <Link href="/all-brands" onClick={(e) => editable && e.preventDefault()} className="hover:text-[var(--primary-color)] transition-colors">
-                  All Brands
+                  Our Purity &amp; Craft
                 </Link>
               </li>
               <li>
@@ -280,7 +283,7 @@ export default function Footer({
               value={settings.footerCol3Title || "Support"}
               editable={editable}
               onChange={(v) => onUpdateSettings?.({ footerCol3Title: v })}
-              className={`text-sm font-bold mb-4 uppercase tracking-wide ${isDarkFooter ? "text-white" : "text-[#222831]"}`}
+              className={`text-sm font-bold mb-4 uppercase tracking-wide ${isDarkFooter ? "text-white" : "text-[#1e1e1e]"}`}
             />
             <ul className={`space-y-2.5 text-xs ${isDarkFooter ? "text-gray-300" : "text-gray-600"}`}>
               {supportPages.map((p) => (
@@ -304,7 +307,7 @@ export default function Footer({
                 <Link
                   href="/admin"
                   onClick={(e) => editable && e.preventDefault()}
-                  className={`inline-flex items-center gap-1.5 font-bold hover:text-[var(--primary-color)] ${isDarkFooter ? "text-[#f8b400]" : "text-[#041f1e]"}`}
+                  className={`inline-flex items-center gap-1.5 font-bold hover:text-[var(--primary-color)] ${isDarkFooter ? "text-[#ff9149]" : "text-[#1e1e1e]"}`}
                 >
                   <ShieldCheck className="w-3.5 h-3.5 text-[var(--primary-color)]" />
                   Business Admin Dashboard
@@ -320,7 +323,7 @@ export default function Footer({
               value={settings.footerCol4Title || "Consumer Policy"}
               editable={editable}
               onChange={(v) => onUpdateSettings?.({ footerCol4Title: v })}
-              className={`text-sm font-bold mb-4 uppercase tracking-wide ${isDarkFooter ? "text-white" : "text-[#222831]"}`}
+              className={`text-sm font-bold mb-4 uppercase tracking-wide ${isDarkFooter ? "text-white" : "text-[#1e1e1e]"}`}
             />
             <ul className={`space-y-2.5 text-xs ${isDarkFooter ? "text-gray-300" : "text-gray-600"}`}>
               {policyPages.map((p) => (
@@ -336,7 +339,7 @@ export default function Footer({
       </div>
 
       {/* Bottom Payment Strip & Copyright */}
-      <div className={`border-t ${isDarkFooter ? "border-white/10 bg-black/25" : "border-gray-200 bg-[#FBF9F5]"}`}>
+      <div className={`border-t ${isDarkFooter ? "border-white/10 bg-black/25" : "border-[#e8ddd2] bg-[#FDF6EE]"}`}>
         <div className="gb-container py-4 flex flex-col md:flex-row items-center justify-between gap-4">
           <FooterInlineText
             as="p"

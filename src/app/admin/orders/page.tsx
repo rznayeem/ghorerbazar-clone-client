@@ -364,7 +364,7 @@ export default function AdminOrdersPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `ghorerbazar-orders-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `adiswad-orders-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -482,7 +482,7 @@ export default function AdminOrdersPage() {
           rowKey={(o) => o.id}
           loading={loading}
           storageKey="orders_v5"
-          exportFileName="ghorerbazar-orders"
+          exportFileName="adiswad-orders"
           searchPlaceholder="Search Order #, customer, phone, tracking… (/)"
           searchFn={(o, q) =>
             o.orderNo.toLowerCase().includes(q) ||
@@ -496,7 +496,7 @@ export default function AdminOrdersPage() {
               <select
                 value={bulkStatusTarget}
                 onChange={(e) => setBulkStatusTarget(e.target.value as OrderRecord["status"])}
-                className="bg-white text-[#222831] rounded-md px-2 py-1 text-xs font-bold"
+                className="bg-white text-[#1e1e1e] rounded-md px-2 py-1 text-xs font-bold"
               >
                 {ALL_STATUSES.map((s) => (
                   <option key={s} value={s}>
@@ -514,7 +514,7 @@ export default function AdminOrdersPage() {
               <select
                 value={bulkCourier}
                 onChange={(e) => setBulkCourier(e.target.value as (typeof COURIERS)[number])}
-                className="bg-white text-[#222831] rounded-md px-2 py-1 text-xs font-bold"
+                className="bg-white text-[#1e1e1e] rounded-md px-2 py-1 text-xs font-bold"
               >
                 {COURIERS.map((c) => (
                   <option key={c} value={c}>
@@ -543,7 +543,7 @@ export default function AdminOrdersPage() {
               sortValue: (o) => o.orderNo,
               cell: (o) => (
                 <div>
-                  <div className="font-mono font-extrabold text-[#041f1e] flex items-center gap-1.5">
+                  <div className="font-mono font-extrabold text-[#1e1e1e] flex items-center gap-1.5">
                     {o.orderNo}
                     <Badge tone={o.channel === "POS" ? "teal" : o.channel === "CAMPAIGN" ? "indigo" : "gray"}>
                       {o.channel || "WEB"}
@@ -559,7 +559,7 @@ export default function AdminOrdersPage() {
               sortValue: (o) => o.customerName,
               cell: (o) => (
                 <div>
-                  <div className="font-bold text-[#222831]">{o.customerName}</div>
+                  <div className="font-bold text-[#1e1e1e]">{o.customerName}</div>
                   <div className="text-[11px] text-gray-500 flex items-center gap-1.5">
                     <span>{o.customerPhone}</span>
                     {o.fraudRisk && o.fraudRisk !== "LOW" && <Badge tone="red">{o.fraudRisk} RISK</Badge>}
@@ -598,7 +598,7 @@ export default function AdminOrdersPage() {
                     <button
                       type="button"
                       onClick={() => openOrder(o, "fulfilment")}
-                      className="block text-[10px] font-bold text-[#f48721] hover:underline"
+                      className="block text-[10px] font-bold text-[#ff9149] hover:underline"
                     >
                       Scan-to-Pack →
                     </button>
@@ -622,7 +622,7 @@ export default function AdminOrdersPage() {
               header: "Total",
               align: "right",
               sortValue: (o) => o.totalAmount,
-              cell: (o) => <span className="font-extrabold text-[#222831]">{formatTaka(o.totalAmount)}</span>,
+              cell: (o) => <span className="font-extrabold text-[#1e1e1e]">{formatTaka(o.totalAmount)}</span>,
             },
             {
               key: "status",
@@ -671,19 +671,19 @@ export default function AdminOrdersPage() {
                       draggable
                       onDragStart={() => setDragOrderId(o.id)}
                       onClick={() => openOrder(o, "overview")}
-                      className="bg-white border border-gray-200 hover:border-[#f48721] rounded-xl p-3 shadow-xs cursor-grab active:cursor-grabbing space-y-1.5 text-xs transition"
+                      className="bg-white border border-gray-200 hover:border-[#ff9149] rounded-xl p-3 shadow-xs cursor-grab active:cursor-grabbing space-y-1.5 text-xs transition"
                     >
                       <div className="flex items-center justify-between gap-1">
-                        <span className="font-mono font-extrabold text-[#041f1e] text-[11px]">{o.orderNo}</span>
+                        <span className="font-mono font-extrabold text-[#1e1e1e] text-[11px]">{o.orderNo}</span>
                         <Badge tone={o.paymentStatus === "PAID" ? "green" : "amber"}>{o.paymentMethod}</Badge>
                       </div>
-                      <div className="font-bold text-[#222831] truncate">{o.customerName}</div>
+                      <div className="font-bold text-[#1e1e1e] truncate">{o.customerName}</div>
                       <div className="text-[10.5px] text-gray-500">{o.customerPhone}</div>
                       <div className="flex items-center justify-between pt-1.5 border-t border-gray-100">
                         <span className="text-[10px] text-gray-400">
                           {o.items.reduce((s, i) => s + i.quantity, 0)} items
                         </span>
-                        <span className="font-extrabold text-[#f48721]">{formatTaka(o.totalAmount)}</span>
+                        <span className="font-extrabold text-[#ff9149]">{formatTaka(o.totalAmount)}</span>
                       </div>
                     </div>
                   ))}
@@ -772,14 +772,14 @@ export default function AdminOrdersPage() {
             {drawerTab === "overview" && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="p-3.5 rounded-xl bg-[#FBF9F5] border space-y-1">
+                  <div className="p-3.5 rounded-xl bg-[#FDF6EE] border space-y-1">
                     <div className="text-[10px] font-extrabold uppercase text-gray-400">Customer &amp; Destination</div>
-                    <div className="font-extrabold text-sm text-[#222831]">{selectedOrder.customerName}</div>
+                    <div className="font-extrabold text-sm text-[#1e1e1e]">{selectedOrder.customerName}</div>
                     <div className="font-semibold">{selectedOrder.customerPhone}</div>
                     <div className="text-gray-600">{selectedOrder.shippingAddress}</div>
                     <Badge tone="gray">{selectedOrder.deliveryZone}</Badge>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-[#FBF9F5] border space-y-1.5">
+                  <div className="p-3.5 rounded-xl bg-[#FDF6EE] border space-y-1.5">
                     <div className="text-[10px] font-extrabold uppercase text-gray-400">Order Economics</div>
                     <div className="flex justify-between">
                       <span>Subtotal</span>
@@ -795,18 +795,18 @@ export default function AdminOrdersPage() {
                     </div>
                     <div className="flex justify-between pt-1.5 border-t text-sm font-extrabold">
                       <span>Grand Total</span>
-                      <span className="text-[#f48721]">{formatTaka(selectedOrder.totalAmount)}</span>
+                      <span className="text-[#ff9149]">{formatTaka(selectedOrder.totalAmount)}</span>
                     </div>
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <div className="font-extrabold text-[#222831]">Line Items ({selectedOrder.items.length})</div>
+                  <div className="font-extrabold text-[#1e1e1e]">Line Items ({selectedOrder.items.length})</div>
                   {selectedOrder.items.map((it) => (
                     <div key={it.id} className="flex items-center gap-3 p-2.5 rounded-xl border">
                       <SafeImage src={it.productImage} alt="" className="w-10 h-10 rounded-lg object-cover border shrink-0" />
                       <div className="flex-1 min-w-0">
-                        <div className="font-bold text-[#222831] truncate">{it.productName}</div>
+                        <div className="font-bold text-[#1e1e1e] truncate">{it.productName}</div>
                         <div className="text-gray-500">
                           {formatTaka(it.unitPrice)} × {it.quantity}
                         </div>
@@ -866,8 +866,8 @@ export default function AdminOrdersPage() {
             {drawerTab === "fulfilment" && (
               <div className="space-y-4">
                 <div className="p-4 rounded-xl bg-teal-50/70 border border-teal-200 space-y-3">
-                  <div className="font-extrabold text-[#041f1e] flex items-center gap-1.5">
-                    <Truck className="w-4 h-4 text-[#f48721]" /> 1-Click Carrier Consignment Booking
+                  <div className="font-extrabold text-[#1e1e1e] flex items-center gap-1.5">
+                    <Truck className="w-4 h-4 text-[#ff9149]" /> 1-Click Carrier Consignment Booking
                   </div>
                   {selectedOrder.courierTrackingCode ? (
                     <div className="text-teal-900">
@@ -901,8 +901,8 @@ export default function AdminOrdersPage() {
                 <div className="p-4 rounded-xl border space-y-3">
                   <div className="flex items-center justify-between">
                     <div>
-                      <div className="font-extrabold text-[#222831] flex items-center gap-1.5">
-                        <Barcode className="w-4 h-4 text-[#f48721]" /> Warehouse Barcode Scan-to-Pack
+                      <div className="font-extrabold text-[#1e1e1e] flex items-center gap-1.5">
+                        <Barcode className="w-4 h-4 text-[#ff9149]" /> Warehouse Barcode Scan-to-Pack
                       </div>
                       <div className="text-[11px] text-gray-500">
                         Scan EAN-13 jar stickers or SKUs to guarantee zero wrong-item dispatches.
@@ -920,7 +920,7 @@ export default function AdminOrdersPage() {
                       value={packScanInput}
                       onChange={(e) => setPackScanInput(e.target.value)}
                       placeholder="Focus & scan EAN-13 barcode or SKU..."
-                      className="flex-1 border-2 border-[#f48721] rounded-lg px-3 py-2 font-mono font-bold focus:outline-none"
+                      className="flex-1 border-2 border-[#ff9149] rounded-lg px-3 py-2 font-mono font-bold focus:outline-none"
                     />
                     <Button variant="dark" type="submit">
                       Verify Scan
@@ -953,7 +953,7 @@ export default function AdminOrdersPage() {
                               <button
                                 type="button"
                                 onClick={() => setPackedCounts((p) => ({ ...p, [it.id]: it.quantity }))}
-                                className="text-[10px] font-bold underline text-[#f48721]"
+                                className="text-[10px] font-bold underline text-[#ff9149]"
                               >
                                 Check ✓
                               </button>
@@ -983,12 +983,12 @@ export default function AdminOrdersPage() {
             {drawerTab === "timeline" && (
               <div className="space-y-3 pl-2">
                 {(selectedOrder.trackingHistory || []).map((ev, i) => (
-                  <div key={i} className="border-l-2 border-[#f48721] pl-3 py-1">
+                  <div key={i} className="border-l-2 border-[#ff9149] pl-3 py-1">
                     <div className="flex items-center gap-2">
                       <Badge tone={statusTone(ev.status)}>{ev.status}</Badge>
                       <span className="text-[10px] text-gray-400">{new Date(ev.timestamp).toLocaleString()}</span>
                     </div>
-                    <div className="font-semibold text-[#222831] mt-1">{ev.note}</div>
+                    <div className="font-semibold text-[#1e1e1e] mt-1">{ev.note}</div>
                   </div>
                 ))}
               </div>
@@ -1185,7 +1185,7 @@ export default function AdminOrdersPage() {
           {labelOrders.map((o) => (
             <div key={o.id} className="border-2 border-dashed border-gray-800 rounded-xl p-4 text-xs space-y-2 break-inside-avoid">
               <div className="flex justify-between items-center border-b pb-2">
-                <span className="font-extrabold text-sm">GhorerBazar.com</span>
+                <span className="font-extrabold text-sm">AdiSwad.com (আদি স্বাদ)</span>
                 <span className="font-mono font-bold bg-gray-100 px-2 py-0.5 rounded">
                   {o.courierProvider || "DISPATCH"}: {o.courierTrackingCode || o.orderNo}
                 </span>

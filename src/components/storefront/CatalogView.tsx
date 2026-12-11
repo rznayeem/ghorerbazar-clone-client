@@ -163,7 +163,7 @@ export default function CatalogView({
               setMinPrice(Math.min(v, maxPrice - 100));
               setPage(0);
             }}
-            className="w-full accent-[#f48721]"
+            className="w-full accent-[#ff9149]"
           />
           <input
             type="range"
@@ -176,7 +176,7 @@ export default function CatalogView({
               setMaxPrice(Math.max(v, minPrice + 100));
               setPage(0);
             }}
-            className="w-full accent-[#041f1e]"
+            className="w-full accent-[#1e1e1e]"
           />
         </div>
       </div>
@@ -191,7 +191,7 @@ export default function CatalogView({
               setPage(0);
             }}
             className={`w-full text-left px-2.5 py-1.5 rounded text-xs font-semibold ${
-              !category ? "bg-[#FFF2EA] text-[var(--primary-color)]" : "text-gray-700 hover:bg-gray-100"
+              !category ? "bg-[#FFF4EB] text-[var(--primary-color)]" : "text-gray-700 hover:bg-gray-100"
             }`}
           >
             All Categories
@@ -205,7 +205,7 @@ export default function CatalogView({
                 setPage(0);
               }}
               className={`w-full text-left px-2.5 py-1.5 rounded text-xs font-semibold flex justify-between ${
-                category === c.slug ? "bg-[#FFF2EA] text-[var(--primary-color)]" : "text-gray-700 hover:bg-gray-100"
+                category === c.slug ? "bg-[#FFF4EB] text-[var(--primary-color)]" : "text-gray-700 hover:bg-gray-100"
               }`}
             >
               <span className="truncate">{c.name}</span>
@@ -225,7 +225,7 @@ export default function CatalogView({
               setPage(0);
             }}
             className={`w-full text-left px-2.5 py-1.5 rounded text-xs font-semibold ${
-              !brand ? "bg-[#FFF2EA] text-[var(--primary-color)]" : "text-gray-700 hover:bg-gray-100"
+              !brand ? "bg-[#FFF4EB] text-[var(--primary-color)]" : "text-gray-700 hover:bg-gray-100"
             }`}
           >
             All Brands
@@ -239,7 +239,7 @@ export default function CatalogView({
                 setPage(0);
               }}
               className={`w-full text-left px-2.5 py-1.5 rounded text-xs font-semibold flex justify-between ${
-                brand === b.slug ? "bg-[#FFF2EA] text-[var(--primary-color)]" : "text-gray-700 hover:bg-gray-100"
+                brand === b.slug ? "bg-[#FFF4EB] text-[var(--primary-color)]" : "text-gray-700 hover:bg-gray-100"
               }`}
             >
               <span>{b.name}</span>
@@ -264,11 +264,11 @@ export default function CatalogView({
       <div className="text-xs text-gray-500 flex items-center gap-1.5 mb-4">
         <Link href="/" className="hover:text-[var(--primary-color)]">Home</Link>
         <span>/</span>
-        <span className="font-semibold text-[#222831]">{title}</span>
+        <span className="font-semibold text-[#1e1e1e]">{title}</span>
       </div>
 
       {showFlashBanner ? (
-        <div className="mb-6 rounded-2xl bg-gradient-to-r from-[#041f1e] via-[#0c3937] to-[#f48721] text-white p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-md">
+        <div className="mb-6 rounded-2xl bg-gradient-to-r from-[#1e1e1e] via-[#0c3937] to-[#ff9149] text-white p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-md">
           <div>
             <span className="inline-block bg-[#ff3f33] text-white text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full mb-2">
               Limited Time Offers
@@ -283,7 +283,7 @@ export default function CatalogView({
       ) : (
         <div className="gb-section-bar flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <h1 className="gb-section-head text-2xl font-extrabold text-[#222831]">{title}</h1>
+            <h1 className="gb-section-head text-2xl font-extrabold text-[#1e1e1e]">{title}</h1>
             {subtitle ? <p className="text-xs text-gray-500 mt-2 mb-2">{subtitle}</p> : null}
           </div>
           <div className="text-xs text-gray-500 font-semibold pb-2">
@@ -294,7 +294,7 @@ export default function CatalogView({
 
       <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-6">
         <aside className="hidden lg:block bg-white border border-gray-200 rounded-xl p-5 h-fit sticky top-32">
-          <div className="flex items-center gap-2 font-bold text-sm text-[#222831] pb-3 mb-4 border-b">
+          <div className="flex items-center gap-2 font-bold text-sm text-[#1e1e1e] pb-3 mb-4 border-b">
             <Filter className="w-4 h-4 text-[var(--primary-color)]" />
             <span>Filter Products</span>
           </div>

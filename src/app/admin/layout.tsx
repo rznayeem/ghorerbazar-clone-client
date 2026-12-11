@@ -90,7 +90,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const { user, token, hasPermission, setAuthSession, logout, toasts, showToast } = useStore();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  const [identifier, setIdentifier] = useState("admin@ghorerbazar.com");
+  const [identifier, setIdentifier] = useState("admin@adiswad.com");
   const [password, setPassword] = useState("Admin@123456");
   const [loggingIn, setLoggingIn] = useState(false);
 
@@ -171,15 +171,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen bg-[#041f1e] flex items-center justify-center p-4">
+      <div className="min-h-screen bg-[#1e1e1e] flex items-center justify-center p-4">
         <div className="bg-white rounded-2xl max-w-md w-full p-7 shadow-2xl space-y-5">
           <div className="text-center space-y-2">
-            <img src="/media/logos/qJaKf1768887846.png" alt="GhorerBazar" className="h-10 mx-auto" />
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#041f1e] bg-amber-100 px-3 py-1 rounded-full">
-              <ShieldCheck className="w-4 h-4 text-[#f48721]" />
+            <img src="/media/logos/adi-swad-logo.png" alt="Adi Swad (আদি স্বাদ)" className="h-14 mx-auto object-contain" />
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1e1e1e] bg-[#FFF4EB] px-3 py-1 rounded-full border border-[#FFD9BD]">
+              <ShieldCheck className="w-4 h-4 text-[#ff9149]" />
               Enterprise Operations, POS &amp; ERP Control Center
             </div>
-            <h1 className="text-xl font-extrabold text-[#222831]">Admin / Staff Sign In</h1>
+            <h1 className="text-xl font-extrabold text-[#1e1e1e]">Admin / Staff Sign In</h1>
           </div>
 
           <form onSubmit={handleAdminLogin} className="space-y-4">
@@ -190,7 +190,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 required
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
-                className="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#f48721]"
+                className="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#ff9149]"
               />
             </div>
             <div>
@@ -200,26 +200,26 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#f48721]"
+                className="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#ff9149]"
               />
             </div>
             <button
               type="submit"
               disabled={loggingIn}
-              className="w-full py-3 rounded-xl bg-[#f48721] text-white font-bold text-sm hover:opacity-95 disabled:opacity-60"
+              className="w-full py-3 rounded-xl bg-[#ff9149] text-white font-bold text-sm hover:opacity-95 disabled:opacity-60"
             >
               {loggingIn ? "Signing In..." : "Enter Enterprise Dashboard"}
             </button>
           </form>
 
-          <div className="p-3 rounded-xl bg-[#FBF9F5] border text-xs text-gray-600 space-y-1.5">
-            <div className="font-bold text-[#222831]">Role-Based Accounts (click to fill):</div>
+          <div className="p-3 rounded-xl bg-[#FDF6EE] border text-xs text-gray-600 space-y-1.5">
+            <div className="font-bold text-[#1e1e1e]">Role-Based Accounts (click to fill):</div>
             <div className="grid grid-cols-1 gap-1.5">
               {[
-                { label: "Super Admin (All Access)", e: "admin@ghorerbazar.com", p: "Admin@123456" },
-                { label: "POS Retail Cashier (RBAC)", e: "pos.cashier@ghorerbazar.com", p: "Staff@123456" },
-                { label: "Order & Courier Agent (RBAC)", e: "order.agent@ghorerbazar.com", p: "Staff@123456" },
-                { label: "Warehouse Manager (RBAC)", e: "warehouse@ghorerbazar.com", p: "Staff@123456" },
+                { label: "Super Admin (All Access)", e: "admin@adiswad.com", p: "Admin@123456" },
+                { label: "POS Retail Cashier (RBAC)", e: "pos.cashier@adiswad.com", p: "Staff@123456" },
+                { label: "Order & Courier Agent (RBAC)", e: "order.agent@adiswad.com", p: "Staff@123456" },
+                { label: "Warehouse Manager (RBAC)", e: "warehouse@adiswad.com", p: "Staff@123456" },
               ].map((a) => (
                 <button
                   key={a.e}
@@ -228,17 +228,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     setIdentifier(a.e);
                     setPassword(a.p);
                   }}
-                  className="text-left px-2.5 py-1.5 rounded bg-white border hover:border-[#f48721] flex justify-between"
+                  className="text-left px-2.5 py-1.5 rounded bg-white border hover:border-[#ff9149] flex justify-between"
                 >
-                  <span className="font-bold text-[#041f1e]">{a.label}</span>
+                  <span className="font-bold text-[#1e1e1e]">{a.label}</span>
                   <span className="text-[10px] text-gray-500">{a.e}</span>
                 </button>
               ))}
             </div>
           </div>
 
-          <Link href="/" className="block text-center text-xs font-bold text-[#041f1e] hover:underline">
-            ← Back to GhorerBazar Storefront
+          <Link href="/" className="block text-center text-xs font-bold text-[#1e1e1e] hover:text-[#ff9149] hover:underline">
+            ← Back to Adi Swad Storefront
           </Link>
         </div>
 
@@ -264,18 +264,20 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   return (
     <div className="min-h-screen bg-[#f4f6f8] flex">
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 bg-[#041f1e] text-white flex flex-col transition-transform lg:translate-x-0 lg:static no-print ${
+        className={`fixed inset-y-0 left-0 z-40 w-64 bg-[#1e1e1e] text-white flex flex-col transition-transform lg:translate-x-0 lg:static no-print ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between">
           <Link href="/admin" className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#f48721] flex items-center justify-center font-extrabold text-white text-sm">
-              GB
-            </div>
+            <img
+              src="/media/logos/adi-swad-favicon.png"
+              alt="Adi Swad"
+              className="w-8 h-8 rounded-lg object-contain shrink-0"
+            />
             <div>
-              <div className="font-extrabold text-sm leading-tight">GhorerBazar</div>
-              <div className="text-[10px] text-teal-200/80 uppercase tracking-wider">Enterprise ERP + POS</div>
+              <div className="font-extrabold text-sm leading-tight">Adi Swad</div>
+              <div className="text-[10px] text-orange-200/80 uppercase tracking-wider">আদি স্বাদ • ERP + POS</div>
             </div>
           </Link>
           <button type="button" onClick={() => setSidebarOpen(false)} className="lg:hidden p-1 text-gray-300">
@@ -289,7 +291,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             if (!visibleItems.length) return null;
             return (
               <div key={grp.group}>
-                <div className="px-3 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-teal-200/60">
+                <div className="px-3 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-orange-200/55">
                   {grp.group}
                 </div>
                 <div className="space-y-0.5">
@@ -302,7 +304,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                         onClick={() => setSidebarOpen(false)}
                         className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-bold transition-colors ${
                           active
-                            ? "bg-[#f48721] text-white shadow-sm"
+                            ? "bg-[#ff9149] text-white shadow-sm"
                             : "text-gray-200 hover:bg-white/10 hover:text-white"
                         }`}
                       >
@@ -322,7 +324,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             href="/"
             className="flex items-center justify-center gap-2 w-full py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-white"
           >
-            <ExternalLink className="w-3.5 h-3.5 text-[#f48721]" />
+            <ExternalLink className="w-3.5 h-3.5 text-[#ff9149]" />
             View Live Storefront
           </Link>
           <button
@@ -346,7 +348,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <button type="button" onClick={() => setSidebarOpen(true)} className="lg:hidden p-2 rounded-lg hover:bg-gray-100">
               <Menu className="w-5 h-5" />
             </button>
-            <span className="text-sm font-extrabold text-[#222831]">
+            <span className="text-sm font-extrabold text-[#1e1e1e]">
               {flatItems.find((i) => (i.href === "/admin" ? pathname === "/admin" : pathname.startsWith(i.href)))
                 ?.label || "Admin Panel"}
             </span>
@@ -356,7 +358,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <button
               type="button"
               onClick={() => setCmdOpen(true)}
-              className="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gray-200 bg-gray-50 hover:border-[#f48721] text-gray-500 font-semibold"
+              className="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gray-200 bg-gray-50 hover:border-[#ff9149] text-gray-500 font-semibold"
             >
               <Search className="w-3.5 h-3.5" />
               <span>Search ERP, Orders, Barcodes...</span>
@@ -367,7 +369,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             {hasPermission("pos:operate") && !pathname.startsWith("/admin/pos") ? (
               <Link
                 href="/admin/pos"
-                className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#f48721] text-white font-extrabold hover:opacity-95"
+                className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#ff9149] text-white font-extrabold hover:opacity-95"
               >
                 <Store className="w-3.5 h-3.5" /> Launch POS
               </Link>
@@ -385,7 +387,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 {alerts.length > 0 && (
                   <span
                     className={`absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full text-[10px] font-extrabold text-white flex items-center justify-center ${
-                      criticalCount > 0 ? "bg-rose-600" : "bg-[#f48721]"
+                      criticalCount > 0 ? "bg-rose-600" : "bg-[#ff9149]"
                     }`}
                   >
                     {alerts.length}
@@ -395,7 +397,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
               {alertsOpen && (
                 <div className="absolute right-0 top-full mt-2 w-80 bg-white border border-gray-200 rounded-xl shadow-2xl z-40 overflow-hidden">
-                  <div className="px-3.5 py-2.5 bg-[#041f1e] text-white flex items-center justify-between">
+                  <div className="px-3.5 py-2.5 bg-[#1e1e1e] text-white flex items-center justify-between">
                     <span className="font-extrabold text-xs">Live Operations Alert Center</span>
                     <button type="button" onClick={() => setAlertsOpen(false)} className="text-gray-300">
                       <X className="w-3.5 h-3.5" />
@@ -423,7 +425,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                               }`}
                             />
                             <div>
-                              <div className="font-extrabold text-[#222831]">{a.title}</div>
+                              <div className="font-extrabold text-[#1e1e1e]">{a.title}</div>
                               <div className="text-[11px] text-gray-500 mt-0.5">{a.detail}</div>
                             </div>
                           </div>
@@ -435,10 +437,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               )}
             </div>
 
-            <span className="hidden sm:inline px-2.5 py-1 rounded-full bg-teal-50 text-[#041f1e] font-bold">
+            <span className="hidden sm:inline px-2.5 py-1 rounded-full bg-[#FFF4EB] text-[#1e1e1e] border border-[#FFD9BD] font-bold">
               {user?.staffTitle || user?.role}
             </span>
-            <Link href="/" className="px-3 py-1.5 rounded-lg border border-gray-300 font-bold text-[#222831] hover:border-[#f48721]">
+            <Link href="/" className="px-3 py-1.5 rounded-lg border border-gray-300 font-bold text-[#1e1e1e] hover:border-[#ff9149]">
               Storefront ↗
             </Link>
           </div>
@@ -454,7 +456,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div className="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-start justify-center pt-20 p-4 no-print">
           <div className="bg-white rounded-2xl max-w-xl w-full shadow-2xl border overflow-hidden">
             <div className="flex items-center gap-2.5 px-4 py-3 border-b">
-              <Search className="w-4 h-4 text-[#f48721]" />
+              <Search className="w-4 h-4 text-[#ff9149]" />
               <input
                 autoFocus
                 type="text"
@@ -481,9 +483,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                           setCmdOpen(false);
                           router.push(i.href);
                         }}
-                        className="w-full px-3 py-2 rounded-lg hover:bg-[#FFF2EA] flex items-center gap-2.5 font-bold text-[#222831] text-left"
+                        className="w-full px-3 py-2 rounded-lg hover:bg-[#FFF4EB] flex items-center gap-2.5 font-bold text-[#1e1e1e] text-left"
                       >
-                        <i.icon className="w-4 h-4 text-[#f48721]" />
+                        <i.icon className="w-4 h-4 text-[#ff9149]" />
                         {i.label}
                       </button>
                     ))}
@@ -504,7 +506,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                           className="w-full px-3 py-2 rounded-lg hover:bg-gray-50 flex justify-between text-left"
                         >
                           <span className="font-bold">{o.orderNo} • {o.customerName}</span>
-                          <span className="text-[#f48721] font-extrabold">{o.status} ({o.channel || "WEB"})</span>
+                          <span className="text-[#ff9149] font-extrabold">{o.status} ({o.channel || "WEB"})</span>
                         </button>
                       ))}
                     </div>
@@ -570,7 +572,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 : t.type === "warning"
                   ? "bg-amber-600"
                   : t.type === "info"
-                    ? "bg-[#041f1e]"
+                    ? "bg-[#1e1e1e]"
                     : "bg-emerald-600"
             }`}
           >

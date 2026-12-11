@@ -203,7 +203,7 @@ export default function AdminCustomersPage() {
           loading={loading}
           selectable={false}
           storageKey="crm_customers_v5"
-          exportFileName="ghorerbazar-customers"
+          exportFileName="adiswad-customers"
           onRowClick={(c) => open360(c.id)}
           searchPlaceholder="Search customer name, phone, email… (/)"
           searchFn={(c, q) =>
@@ -223,7 +223,7 @@ export default function AdminCustomersPage() {
             />
           }
           columns={[
-            { key: "name", header: "Customer", sortValue: (c) => c.name, cell: (c) => <span className="font-bold text-[#222831]">{c.name}</span> },
+            { key: "name", header: "Customer", sortValue: (c) => c.name, cell: (c) => <span className="font-bold text-[#1e1e1e]">{c.name}</span> },
             {
               key: "contact",
               header: "Contact",
@@ -253,7 +253,7 @@ export default function AdminCustomersPage() {
               header: "Lifetime Spend",
               align: "right",
               sortValue: (c) => c.totalSpent,
-              cell: (c) => <span className="font-extrabold text-[#f48721]">{formatTaka(c.totalSpent)}</span>,
+              cell: (c) => <span className="font-extrabold text-[#ff9149]">{formatTaka(c.totalSpent)}</span>,
             },
             {
               key: "actions",
@@ -365,7 +365,7 @@ export default function AdminCustomersPage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={resolveImageUrl(t.avatar)} alt="" className="w-12 h-12 rounded-full object-cover border shrink-0" />
               <div className="flex-1 min-w-0">
-                <div className="font-extrabold text-sm text-[#222831]">
+                <div className="font-extrabold text-sm text-[#1e1e1e]">
                   {t.authorName} <span className="text-gray-400 font-normal text-xs">• {t.designation}</span>
                 </div>
                 <p className="text-gray-600 mt-1 leading-relaxed">&ldquo;{t.quote}&rdquo;</p>
@@ -408,15 +408,15 @@ export default function AdminCustomersPage() {
         {profile360 && (
           <div className="space-y-4 text-xs">
             <div className="grid grid-cols-4 gap-2 text-center">
-              <div className="p-3 rounded-xl bg-[#FBF9F5] border">
+              <div className="p-3 rounded-xl bg-[#FDF6EE] border">
                 <div className="text-[10px] text-gray-500">LTV</div>
-                <div className="font-extrabold text-sm text-[#f48721] mt-0.5">{formatTaka(profile360.metrics.totalSpent)}</div>
+                <div className="font-extrabold text-sm text-[#ff9149] mt-0.5">{formatTaka(profile360.metrics.totalSpent)}</div>
               </div>
-              <div className="p-3 rounded-xl bg-[#FBF9F5] border">
+              <div className="p-3 rounded-xl bg-[#FDF6EE] border">
                 <div className="text-[10px] text-gray-500">AOV</div>
-                <div className="font-extrabold text-sm text-[#222831] mt-0.5">{formatTaka(profile360.metrics.avgOrderValue)}</div>
+                <div className="font-extrabold text-sm text-[#1e1e1e] mt-0.5">{formatTaka(profile360.metrics.avgOrderValue)}</div>
               </div>
-              <div className="p-3 rounded-xl bg-[#FBF9F5] border">
+              <div className="p-3 rounded-xl bg-[#FDF6EE] border">
                 <div className="text-[10px] text-gray-500">Web / POS</div>
                 <div className="font-extrabold text-sm text-indigo-700 mt-0.5">
                   {profile360.metrics.webOrders} / {profile360.metrics.posOrders}
@@ -443,7 +443,7 @@ export default function AdminCustomersPage() {
             </div>
 
             <div className="space-y-2">
-              <div className="font-extrabold text-[#222831]">Order History ({profile360.customer.orders.length})</div>
+              <div className="font-extrabold text-[#1e1e1e]">Order History ({profile360.customer.orders.length})</div>
               {profile360.customer.orders.slice(0, 10).map((o) => (
                 <div key={o.id} className="p-2.5 rounded-xl border flex items-center justify-between">
                   <div>
@@ -452,7 +452,7 @@ export default function AdminCustomersPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Badge tone={statusTone(o.status)}>{o.status}</Badge>
-                    <span className="font-extrabold text-[#f48721]">{formatTaka(o.totalAmount)}</span>
+                    <span className="font-extrabold text-[#ff9149]">{formatTaka(o.totalAmount)}</span>
                   </div>
                 </div>
               ))}

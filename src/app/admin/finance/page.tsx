@@ -65,8 +65,8 @@ const EXPENSE_CATS = [
   "OTHER",
 ] as const;
 
-const CH_COLORS: Record<string, string> = { WEB: "#f48721", POS: "#168755", CAMPAIGN: "#6366f1", PHONE: "#0ea5e9" };
-const PM_COLORS: Record<string, string> = { COD: "#f48721", BKASH: "#e11d48", NAGAD: "#ea580c", SSLCOMMERZ: "#2563eb", CASH: "#168755" };
+const CH_COLORS: Record<string, string> = { WEB: "#ff9149", POS: "#168755", CAMPAIGN: "#6366f1", PHONE: "#0ea5e9" };
+const PM_COLORS: Record<string, string> = { COD: "#ff9149", BKASH: "#e11d48", NAGAD: "#ea580c", SSLCOMMERZ: "#2563eb", CASH: "#168755" };
 
 export default function AdminFinancePage() {
   const { showToast, hasPermission } = useStore();
@@ -221,11 +221,11 @@ export default function AdminFinancePage() {
             <tbody className="divide-y divide-gray-100">
               {statementRows.map((r) => (
                 <tr key={r.label} className={r.highlight ? "bg-emerald-50/70" : r.bold ? "bg-gray-50/60" : ""}>
-                  <td className={`py-2.5 px-4 ${r.bold ? "font-extrabold text-[#222831]" : "text-gray-600"}`}>{r.label}</td>
+                  <td className={`py-2.5 px-4 ${r.bold ? "font-extrabold text-[#1e1e1e]" : "text-gray-600"}`}>{r.label}</td>
                   <td
                     className={`py-2.5 px-3 text-right font-mono ${
                       r.bold ? "font-extrabold" : "font-semibold"
-                    } ${r.amount < 0 ? "text-rose-600" : r.highlight ? "text-emerald-800 text-sm" : "text-[#222831]"}`}
+                    } ${r.amount < 0 ? "text-rose-600" : r.highlight ? "text-emerald-800 text-sm" : "text-[#1e1e1e]"}`}
                   >
                     {r.amount < 0 ? `-${formatTaka(Math.abs(r.amount))}` : formatTaka(r.amount)}
                   </td>
@@ -240,7 +240,7 @@ export default function AdminFinancePage() {
           <AreaChart
             data={dailyPnL}
             series={[
-              { key: "revenue", label: "Gross Revenue", color: "#f48721" },
+              { key: "revenue", label: "Gross Revenue", color: "#ff9149" },
               { key: "profit", label: "Gross Profit", color: "#168755" },
             ]}
             height={280}
@@ -302,7 +302,7 @@ export default function AdminFinancePage() {
         }
         columns={[
           { key: "date", header: "Date", sortValue: (e) => e.expenseDate, cell: (e) => <span>{new Date(e.expenseDate).toLocaleDateString()}</span> },
-          { key: "title", header: "Expense Voucher", sortValue: (e) => e.title, cell: (e) => <span className="font-bold text-[#222831]">{e.title}</span> },
+          { key: "title", header: "Expense Voucher", sortValue: (e) => e.title, cell: (e) => <span className="font-bold text-[#1e1e1e]">{e.title}</span> },
           { key: "cat", header: "Cost Center", sortValue: (e) => e.category, cell: (e) => <Badge tone="gray">{e.category}</Badge> },
           { key: "ref", header: "Invoice Ref", cell: (e) => <span className="font-mono text-[11px] text-gray-500">{e.referenceNo || "—"}</span> },
           { key: "by", header: "Recorded By", cell: (e) => <span className="text-gray-500">{e.recordedBy || "Admin"}</span> },

@@ -188,7 +188,7 @@ export default function AdminPosPage() {
   useEffect(() => {
     loadShiftsAndRecent();
     try {
-      const savedHeld = localStorage.getItem("gb_pos_held_carts");
+      const savedHeld = localStorage.getItem("adiswad_pos_held_carts") || localStorage.getItem("gb_pos_held_carts");
       if (savedHeld) setHeldCarts(JSON.parse(savedHeld));
     } catch {}
   }, [loadShiftsAndRecent]);
@@ -209,7 +209,7 @@ export default function AdminPosPage() {
   const persistHeld = (next: HeldCart[]) => {
     setHeldCarts(next);
     try {
-      localStorage.setItem("gb_pos_held_carts", JSON.stringify(next));
+      localStorage.setItem("adiswad_pos_held_carts", JSON.stringify(next));
     } catch {}
   };
 
@@ -517,14 +517,14 @@ export default function AdminPosPage() {
   return (
     <div className="space-y-4">
       {/* Top POS Register Control Strip */}
-      <div className="bg-[#041f1e] text-white rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 no-print">
+      <div className="bg-[#1e1e1e] text-white rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 no-print">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#f48721] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-[#ff9149] flex items-center justify-center">
             <Store className="w-5 h-5 text-white" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-base font-extrabold">GhorerBazar Flagship POS Terminal</h1>
+              <h1 className="text-base font-extrabold">Adi Swad Flagship POS Terminal</h1>
               {activeShift ? (
                 <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold border border-emerald-400/30">
                   ● SHIFT OPEN: {activeShift.shiftCode}
@@ -535,7 +535,7 @@ export default function AdminPosPage() {
                 </span>
               )}
             </div>
-            <p className="text-[11px] text-teal-200/80">
+            <p className="text-[11px] text-orange-200/80">
               {activeShift
                 ? `${activeShift.registerName} • Shift Sales: ${formatTaka(activeShift.totalSales)} (${activeShift.totalOrders} orders) • Drawer Expected: ${formatTaka(activeShift.expectedCash)}`
                 : "Open a cash register shift to track counter cash float, sales, and end-of-day variance."}
@@ -575,7 +575,7 @@ export default function AdminPosPage() {
             href="/admin/barcodes"
             className="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 font-bold inline-flex items-center gap-1.5"
           >
-            <Barcode className="w-3.5 h-3.5 text-[#f48721]" /> Barcode Studio
+            <Barcode className="w-3.5 h-3.5 text-[#ff9149]" /> Barcode Studio
           </Link>
           <button
             type="button"
@@ -608,7 +608,7 @@ export default function AdminPosPage() {
         <div className="xl:col-span-7 space-y-3">
           <div className="bg-white border border-gray-200 rounded-xl p-3 space-y-3">
             <div className="relative">
-              <Barcode className="w-4 h-4 text-[#f48721] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Barcode className="w-4 h-4 text-[#ff9149] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 ref={searchInputRef}
                 type="text"
@@ -616,7 +616,7 @@ export default function AdminPosPage() {
                 onChange={(e) => setSearch(e.target.value)}
                 onKeyDown={handleBarcodeEnter}
                 placeholder="Scan Barcode (e.g. 880964210001), enter SKU, or search product name... [F2]"
-                className="w-full pl-10 pr-24 py-2.5 border border-gray-300 rounded-xl text-sm font-medium focus:outline-none focus:border-[#f48721]"
+                className="w-full pl-10 pr-24 py-2.5 border border-gray-300 rounded-xl text-sm font-medium focus:outline-none focus:border-[#ff9149]"
               />
               <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono bg-gray-100 text-gray-500 px-2 py-0.5 rounded">
                 Enter = Scan
@@ -628,7 +628,7 @@ export default function AdminPosPage() {
                 type="button"
                 onClick={() => setSelectedCat("ALL")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 ${
-                  selectedCat === "ALL" ? "bg-[#f48721] text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                  selectedCat === "ALL" ? "bg-[#ff9149] text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                 }`}
               >
                 All Items
@@ -640,7 +640,7 @@ export default function AdminPosPage() {
                   onClick={() => setSelectedCat(String(cat.id))}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 ${
                     selectedCat === String(cat.id)
-                      ? "bg-[#f48721] text-white"
+                      ? "bg-[#ff9149] text-white"
                       : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                   }`}
                 >
@@ -666,7 +666,7 @@ export default function AdminPosPage() {
                   type="button"
                   disabled={prod.stock <= 0}
                   onClick={() => handleProductTileClick(prod)}
-                  className="bg-white border border-gray-200 hover:border-[#f48721] rounded-xl p-2.5 text-left flex flex-col justify-between transition shadow-xs disabled:opacity-45 group"
+                  className="bg-white border border-gray-200 hover:border-[#ff9149] rounded-xl p-2.5 text-left flex flex-col justify-between transition shadow-xs disabled:opacity-45 group"
                 >
                   <div className="relative aspect-square rounded-lg overflow-hidden bg-gray-50 mb-2">
                     <SafeImage
@@ -682,15 +682,15 @@ export default function AdminPosPage() {
                       {prod.stock} left
                     </span>
                     {prod.variants && prod.variants.length > 0 ? (
-                      <span className="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-[#f48721] text-white text-[9px] font-bold">
+                      <span className="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-[#ff9149] text-white text-[9px] font-bold">
                         {prod.variants.length} Packs
                       </span>
                     ) : null}
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-[#222831] line-clamp-2 leading-snug">{prod.name}</div>
+                    <div className="text-xs font-bold text-[#1e1e1e] line-clamp-2 leading-snug">{prod.name}</div>
                     <div className="flex items-center justify-between mt-1.5">
-                      <span className="text-sm font-extrabold text-[#f48721]">{formatTaka(prod.price)}</span>
+                      <span className="text-sm font-extrabold text-[#ff9149]">{formatTaka(prod.price)}</span>
                       {prod.barcode ? (
                         <span className="text-[9px] font-mono text-gray-400 truncate max-w-[70px]">{prod.barcode.slice(-5)}</span>
                       ) : null}
@@ -705,15 +705,15 @@ export default function AdminPosPage() {
         {/* RIGHT: Counter Cart, Customer Lookup, Hold Queue, Split Payment & Checkout */}
         <div className="xl:col-span-5 bg-white border border-gray-200 rounded-2xl flex flex-col overflow-hidden h-fit">
           {/* Customer Bar */}
-          <div className="p-3.5 bg-[#FBF9F5] border-b space-y-2 text-xs">
+          <div className="p-3.5 bg-[#FDF6EE] border-b space-y-2 text-xs">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-extrabold text-[#222831] flex items-center gap-1.5">
-                <Users className="w-4 h-4 text-[#f48721]" /> Retail Customer &amp; Loyalty
+              <span className="font-extrabold text-[#1e1e1e] flex items-center gap-1.5">
+                <Users className="w-4 h-4 text-[#ff9149]" /> Retail Customer &amp; Loyalty
               </span>
               <button
                 type="button"
                 onClick={() => setNewCustOpen(true)}
-                className="text-[11px] font-bold text-[#f48721] hover:underline inline-flex items-center gap-1"
+                className="text-[11px] font-bold text-[#ff9149] hover:underline inline-flex items-center gap-1"
               >
                 <UserPlus className="w-3.5 h-3.5" /> Quick Add
               </button>
@@ -722,7 +722,7 @@ export default function AdminPosPage() {
             {customer ? (
               <div className="p-2.5 rounded-xl bg-white border border-emerald-200 flex items-center justify-between gap-2">
                 <div>
-                  <div className="font-extrabold text-[#222831] flex items-center gap-1.5">
+                  <div className="font-extrabold text-[#1e1e1e] flex items-center gap-1.5">
                     {customer.name}
                     <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[9px] font-extrabold inline-flex items-center gap-0.5">
                       <Award className="w-3 h-3" /> {customer.loyaltyTier}
@@ -764,10 +764,10 @@ export default function AdminPosPage() {
                           setCustQuery("");
                           setCustResults([]);
                         }}
-                        className="w-full px-3 py-2 text-left hover:bg-[#FFF2EA] flex justify-between items-center"
+                        className="w-full px-3 py-2 text-left hover:bg-[#FFF4EB] flex justify-between items-center"
                       >
                         <div>
-                          <div className="font-bold text-[#222831]">{c.name}</div>
+                          <div className="font-bold text-[#1e1e1e]">{c.name}</div>
                           <div className="text-[10px] text-gray-500">{c.phone}</div>
                         </div>
                         <span className="text-[10px] font-extrabold text-emerald-700">{c.loyaltyPoints} pts</span>
@@ -807,7 +807,7 @@ export default function AdminPosPage() {
                 <div key={line.key} className="pt-2 first:pt-0 flex items-center gap-2.5 text-xs">
                   <SafeImage src={line.image} alt={line.name} className="w-10 h-10 rounded-lg object-cover border shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <div className="font-bold text-[#222831] truncate">{line.name}</div>
+                    <div className="font-bold text-[#1e1e1e] truncate">{line.name}</div>
                     <div className="text-[11px] text-gray-500">
                       {line.variantLabel ? `${line.variantLabel} • ` : ""}
                       {formatTaka(line.unitPrice)}
@@ -822,7 +822,7 @@ export default function AdminPosPage() {
                       <Plus className="w-3 h-3" />
                     </button>
                   </div>
-                  <div className="w-16 text-right font-extrabold text-[#222831]">
+                  <div className="w-16 text-right font-extrabold text-[#1e1e1e]">
                     {formatTaka(line.unitPrice * line.quantity)}
                   </div>
                   <button
@@ -885,8 +885,8 @@ export default function AdminPosPage() {
                   onClick={() => setPaymentMethod(m)}
                   className={`py-2 rounded-lg font-extrabold text-[11px] border transition ${
                     paymentMethod === m
-                      ? "bg-[#041f1e] text-white border-[#041f1e]"
-                      : "bg-white text-gray-700 hover:border-[#f48721]"
+                      ? "bg-[#1e1e1e] text-white border-[#1e1e1e]"
+                      : "bg-white text-gray-700 hover:border-[#ff9149]"
                   }`}
                 >
                   {m}
@@ -914,7 +914,7 @@ export default function AdminPosPage() {
                       key={amt}
                       type="button"
                       onClick={() => setPaidAmount(String(amt))}
-                      className="px-2 py-1.5 rounded bg-white border text-[10px] font-bold hover:border-[#f48721]"
+                      className="px-2 py-1.5 rounded bg-white border text-[10px] font-bold hover:border-[#ff9149]"
                     >
                       {amt}
                     </button>
@@ -952,9 +952,9 @@ export default function AdminPosPage() {
                   <span>-{formatTaka(totalDiscount)}</span>
                 </div>
               )}
-              <div className="flex justify-between text-base font-extrabold text-[#222831] pt-1">
+              <div className="flex justify-between text-base font-extrabold text-[#1e1e1e] pt-1">
                 <span>Payable Total</span>
-                <span className="text-[#f48721]">{formatTaka(grandTotal)}</span>
+                <span className="text-[#ff9149]">{formatTaka(grandTotal)}</span>
               </div>
               {changeDue > 0 && (
                 <div className="flex justify-between text-sm font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">
@@ -980,7 +980,7 @@ export default function AdminPosPage() {
                 type="button"
                 disabled={submitting || !cart.length}
                 onClick={handleCompleteSale}
-                className="col-span-8 py-3 rounded-xl bg-[#f48721] text-white font-extrabold text-sm inline-flex items-center justify-center gap-2 shadow-md hover:opacity-95 disabled:opacity-50"
+                className="col-span-8 py-3 rounded-xl bg-[#ff9149] text-white font-extrabold text-sm inline-flex items-center justify-center gap-2 shadow-md hover:opacity-95 disabled:opacity-50"
               >
                 <CreditCard className="w-4 h-4" />
                 {submitting ? "Processing..." : `Charge ${formatTaka(grandTotal)} & Print`}
@@ -995,7 +995,7 @@ export default function AdminPosPage() {
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 no-print">
           <div className="bg-white rounded-2xl max-w-md w-full p-5 space-y-4 shadow-xl">
             <div className="flex items-center justify-between border-b pb-2">
-              <h3 className="font-extrabold text-sm text-[#222831]">Select Pack / Variant — {variantPicker.name}</h3>
+              <h3 className="font-extrabold text-sm text-[#1e1e1e]">Select Pack / Variant — {variantPicker.name}</h3>
               <button onClick={() => setVariantPicker(null)} className="text-gray-400">
                 <X className="w-4 h-4" />
               </button>
@@ -1010,17 +1010,17 @@ export default function AdminPosPage() {
                     addLineToCart(variantPicker, v);
                     setVariantPicker(null);
                   }}
-                  className="w-full p-3 rounded-xl border hover:border-[#f48721] flex items-center justify-between text-xs disabled:opacity-40"
+                  className="w-full p-3 rounded-xl border hover:border-[#ff9149] flex items-center justify-between text-xs disabled:opacity-40"
                 >
                   <div className="text-left">
-                    <div className="font-extrabold text-[#222831]">
+                    <div className="font-extrabold text-[#1e1e1e]">
                       {[v.colorName, v.sizeName].filter(Boolean).join(" — ") || `Variant #${v.id}`}
                     </div>
                     <div className="text-[11px] text-gray-500">
                       SKU: {v.sku || "N/A"} • Stock: {v.stock}
                     </div>
                   </div>
-                  <span className="text-sm font-extrabold text-[#f48721]">{formatTaka(v.price)}</span>
+                  <span className="text-sm font-extrabold text-[#ff9149]">{formatTaka(v.price)}</span>
                 </button>
               ))}
             </div>
@@ -1032,7 +1032,7 @@ export default function AdminPosPage() {
       {receiptOrder && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl">
-            <div className="p-3 bg-[#041f1e] text-white flex items-center justify-between no-print">
+            <div className="p-3 bg-[#1e1e1e] text-white flex items-center justify-between no-print">
               <span className="text-xs font-extrabold inline-flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" /> 80mm Thermal POS Receipt
               </span>
@@ -1040,7 +1040,7 @@ export default function AdminPosPage() {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="px-3 py-1 rounded-lg bg-[#f48721] text-white text-xs font-extrabold inline-flex items-center gap-1"
+                  className="px-3 py-1 rounded-lg bg-[#ff9149] text-white text-xs font-extrabold inline-flex items-center gap-1"
                 >
                   <Printer className="w-3.5 h-3.5" /> Print
                 </button>
@@ -1146,7 +1146,7 @@ export default function AdminPosPage() {
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 no-print">
           <div className="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-xl text-xs">
             <div className="flex items-center justify-between border-b pb-2">
-              <h3 className="text-base font-extrabold text-[#222831]">
+              <h3 className="text-base font-extrabold text-[#1e1e1e]">
                 {shiftModal === "open"
                   ? "Open POS Cash Register Shift"
                   : shiftModal === "close"
@@ -1204,7 +1204,7 @@ export default function AdminPosPage() {
                 {shifts.map((s) => (
                   <div key={s.id} className="p-3 rounded-xl border flex justify-between items-center">
                     <div>
-                      <div className="font-extrabold text-[#222831]">
+                      <div className="font-extrabold text-[#1e1e1e]">
                         {s.shiftCode} • <span className={s.status === "OPEN" ? "text-emerald-600" : "text-gray-500"}>{s.status}</span>
                       </div>
                       <div className="text-[11px] text-gray-500">
@@ -1212,7 +1212,7 @@ export default function AdminPosPage() {
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="font-extrabold text-[#f48721]">{formatTaka(s.totalSales)} ({s.totalOrders})</div>
+                      <div className="font-extrabold text-[#ff9149]">{formatTaka(s.totalSales)} ({s.totalOrders})</div>
                       {s.cashDifference !== null && s.cashDifference !== undefined && (
                         <div className={`text-[10px] font-bold ${s.cashDifference === 0 ? "text-emerald-600" : "text-rose-600"}`}>
                           Cash Variance: {formatTaka(s.cashDifference)}
@@ -1238,7 +1238,7 @@ export default function AdminPosPage() {
             <input required placeholder="Full Name *" value={newCustForm.name} onChange={(e) => setNewCustForm((f) => ({ ...f, name: e.target.value }))} className="w-full border rounded-lg px-3 py-2" />
             <input required placeholder="Phone (01XXXXXXXXX) *" value={newCustForm.phone} onChange={(e) => setNewCustForm((f) => ({ ...f, phone: e.target.value }))} className="w-full border rounded-lg px-3 py-2" />
             <input placeholder="Address (optional)" value={newCustForm.address} onChange={(e) => setNewCustForm((f) => ({ ...f, address: e.target.value }))} className="w-full border rounded-lg px-3 py-2" />
-            <button type="submit" className="w-full py-2.5 rounded-xl bg-[#f48721] text-white font-extrabold">
+            <button type="submit" className="w-full py-2.5 rounded-xl bg-[#ff9149] text-white font-extrabold">
               Save &amp; Award 50 Welcome Points
             </button>
           </form>
@@ -1250,7 +1250,7 @@ export default function AdminPosPage() {
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 no-print">
           <form onSubmit={handleQuickReturn} className="bg-white rounded-2xl max-w-md w-full p-5 space-y-3 text-xs shadow-2xl">
             <div className="flex justify-between items-center border-b pb-2">
-              <h3 className="font-extrabold text-sm text-[#222831]">POS Counter Return / Instant Refund</h3>
+              <h3 className="font-extrabold text-sm text-[#1e1e1e]">POS Counter Return / Instant Refund</h3>
               <button type="button" onClick={() => setQuickReturnOpen(false)}><X className="w-4 h-4" /></button>
             </div>
             <div>
@@ -1259,7 +1259,7 @@ export default function AdminPosPage() {
                 required
                 value={returnOrderNo}
                 onChange={(e) => setReturnOrderNo(e.target.value)}
-                placeholder="e.g. GB-POS-2026-0001"
+                placeholder="e.g. AS-POS-2026-0001"
                 className="w-full border rounded-lg px-3 py-2 font-mono font-bold"
               />
             </div>
@@ -1268,7 +1268,7 @@ export default function AdminPosPage() {
               <input value={returnReason} onChange={(e) => setReturnReason(e.target.value)} className="w-full border rounded-lg px-3 py-2" />
             </div>
             <label className="inline-flex items-center gap-2 font-bold cursor-pointer">
-              <input type="checkbox" checked={returnRestock} onChange={(e) => setReturnRestock(e.target.checked)} className="accent-[#f48721]" />
+              <input type="checkbox" checked={returnRestock} onChange={(e) => setReturnRestock(e.target.checked)} className="accent-[#ff9149]" />
               Auto-restock products &amp; variants into warehouse ledger
             </label>
             <button type="submit" className="w-full py-2.5 rounded-xl bg-rose-600 text-white font-extrabold">
@@ -1289,20 +1289,20 @@ export default function AdminPosPage() {
             {recentSales.map((o) => (
               <div key={o.id} className="p-3 rounded-xl border flex justify-between items-center">
                 <div>
-                  <div className="font-extrabold font-mono text-[#222831]">{o.orderNo}</div>
+                  <div className="font-extrabold font-mono text-[#1e1e1e]">{o.orderNo}</div>
                   <div className="text-[11px] text-gray-500">
                     {o.customerName} • {o.paymentMethod} • {new Date(o.createdAt).toLocaleString()}
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="font-extrabold text-[#f48721]">{formatTaka(o.totalAmount)}</span>
+                  <span className="font-extrabold text-[#ff9149]">{formatTaka(o.totalAmount)}</span>
                   <button
                     type="button"
                     onClick={() => {
                       setRecentOpen(false);
                       setReceiptOrder(o);
                     }}
-                    className="px-2.5 py-1.5 rounded-lg bg-[#041f1e] text-white font-bold inline-flex items-center gap-1"
+                    className="px-2.5 py-1.5 rounded-lg bg-[#1e1e1e] text-white font-bold inline-flex items-center gap-1"
                   >
                     <Printer className="w-3.5 h-3.5" /> Reprint
                   </button>

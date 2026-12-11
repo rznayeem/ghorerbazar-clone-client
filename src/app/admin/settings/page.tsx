@@ -13,6 +13,7 @@ import {
   Truck,
 } from "lucide-react";
 import { apiRequest } from "@/lib/api";
+import { BRAND, normalizeBrandSettings } from "@/lib/brand";
 import type { StoreSettings } from "@/types/store";
 import { useStore } from "@/context/StoreContext";
 import { Badge, Button, Card, Field, PageHeader, Toggle, inputClass, useConfirm } from "@/components/admin/ui";
@@ -31,8 +32,9 @@ export default function AdminSettingsPage() {
   useEffect(() => {
     apiRequest<{ success: boolean; settings: StoreSettings }>("/api/admin/settings")
       .then((res) => {
-        setSavedSnapshot(res.settings);
-        setForm(res.settings);
+        const normalized = normalizeBrandSettings(res.settings);
+        setSavedSnapshot(normalized);
+        setForm(normalized);
       })
       .catch(() => {
         setSavedSnapshot(ctxSettings);
@@ -81,7 +83,7 @@ export default function AdminSettingsPage() {
     <div className="space-y-5 pb-16">
       <PageHeader
         title="Enterprise Storefront & Integration Settings"
-        description="Additive, live-synced configuration for GhorerBazar theme tokens, Bangladesh couriers, gateways, and server-side CAPI."
+        description="Additive, live-synced configuration for Adi Swad theme tokens, Bangladesh couriers, gateways, and server-side CAPI."
         icon={Settings}
         meta={isDirty ? <Badge tone="amber" dot>Unsaved Changes</Badge> : <Badge tone="green" dot>Synced</Badge>}
         actions={
@@ -109,10 +111,10 @@ export default function AdminSettingsPage() {
                 type="button"
                 onClick={() => setSection(n.id)}
                 className={`w-full p-3 rounded-xl text-left flex items-start gap-2.5 transition ${
-                  active ? "bg-[#FFF2EA] text-[#c2410c] ring-1 ring-[#f48721]/40" : "hover:bg-gray-50 text-gray-700"
+                  active ? "bg-[#FFF4EB] text-[#b84e0a] ring-1 ring-[#ff9149]/40" : "hover:bg-gray-50 text-gray-700"
                 }`}
               >
-                <n.icon className={`w-4 h-4 mt-0.5 shrink-0 ${active ? "text-[#f48721]" : "text-gray-400"}`} />
+                <n.icon className={`w-4 h-4 mt-0.5 shrink-0 ${active ? "text-[#ff9149]" : "text-gray-400"}`} />
                 <div className="min-w-0">
                   <div className="text-xs font-extrabold truncate">{n.label}</div>
                   <div className="text-[10.5px] text-gray-500 truncate">{n.desc}</div>
@@ -136,17 +138,17 @@ export default function AdminSettingsPage() {
                   onClick={() =>
                     setForm((f) => ({
                       ...f,
-                      primaryColor: "#f48721",
-                      secondaryColor: "#041f1e",
-                      canvasColor: "#FBF9F5",
-                      titleColor: "#222831",
-                      successColor: "#34be82",
-                      alertColor: "#ff1818",
-                      warningColor: "#f8b400",
+                      primaryColor: BRAND.colors.primary,
+                      secondaryColor: BRAND.colors.secondary,
+                      canvasColor: BRAND.colors.canvas,
+                      titleColor: BRAND.colors.title,
+                      successColor: BRAND.colors.success,
+                      alertColor: BRAND.colors.alert,
+                      warningColor: BRAND.colors.warning,
                     }))
                   }
                 >
-                  Reset Brand Palette
+                  Reset Adi Swad Palette
                 </Button>
               }
             >
@@ -288,7 +290,7 @@ export default function AdminSettingsPage() {
                 <input
                   value={form.sslcommerzStoreId || ""}
                   onChange={(e) => setForm((f) => ({ ...f, sslcommerzStoreId: e.target.value }))}
-                  placeholder="ghore66f123456sandbox"
+                  placeholder="adisw66f123456sandbox"
                   className={`${inputClass} font-mono`}
                 />
               </Field>
@@ -365,7 +367,7 @@ export default function AdminSettingsPage() {
 
       {/* Sticky Unsaved Changes Bar */}
       {isDirty && (
-        <div className="fixed bottom-4 right-6 z-40 bg-[#041f1e] text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-4 text-xs">
+        <div className="fixed bottom-4 right-6 z-40 bg-[#1e1e1e] text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-4 text-xs">
           <span className="font-bold">You have unsaved configuration changes</span>
           <Button variant="secondary" size="sm" onClick={handleDiscard}>
             Discard

@@ -64,7 +64,7 @@ export default function InlineFreeformCanvas({
       width: 1200,
       height: sec.canvasHeight || 440,
       mobileHeight: sec.mobileCanvasHeight || 580,
-      background: sec.bgGradient || sec.bgColor || "#FFF2EA",
+      background: sec.bgGradient || sec.bgColor || "#FFF4EB",
       bgImage: sec.bgImage || null,
       elements,
       isPublished: true,
@@ -436,7 +436,7 @@ export default function InlineFreeformCanvas({
                     fontStyle: el.italic ? "italic" : undefined,
                     textTransform: el.uppercase ? "uppercase" : undefined,
                     letterSpacing: el.letterSpacing ? `${el.letterSpacing}em` : undefined,
-                    color: el.color || "#222831",
+                    color: el.color || "#1e1e1e",
                     textAlign: el.align || "left",
                     lineHeight: el.lineHeight || 1.2,
                     whiteSpace: el.type === "text" ? "pre-wrap" : "nowrap",
@@ -467,7 +467,7 @@ export default function InlineFreeformCanvas({
                     <label
                       onMouseDown={(e) => e.stopPropagation()}
                       onClick={(e) => e.stopPropagation()}
-                      className="absolute bottom-2 right-2 px-2 py-1 rounded bg-black/80 hover:bg-[#f48721] text-white text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer shadow"
+                      className="absolute bottom-2 right-2 px-2 py-1 rounded bg-black/80 hover:bg-[#ff9149] text-white text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer shadow"
                     >
                       <Camera className="w-3 h-3" /> Upload
                       <input
@@ -504,8 +504,8 @@ export default function InlineFreeformCanvas({
                     )}
                   </div>
                   <div className="p-2.5">
-                    <div className="text-xs font-bold text-[#222831] truncate">{p?.name || "Product Card"}</div>
-                    <div className="text-sm font-extrabold text-[#f48721]">{p ? formatTaka(p.price) : "৳0"}</div>
+                    <div className="text-xs font-bold text-[#1e1e1e] truncate">{p?.name || "Product Card"}</div>
+                    <div className="text-sm font-extrabold text-[#ff9149]">{p ? formatTaka(p.price) : "৳0"}</div>
                   </div>
                 </div>
               )}

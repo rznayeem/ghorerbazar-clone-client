@@ -42,7 +42,7 @@ export function makeDefaultWidget(type: ColumnWidgetType, defaultProductId?: num
   const id = `w-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 5)}`;
   switch (type) {
     case "heading":
-      return { id, type, title: "Click to Edit Column Heading", fontSize: 24, fontWeight: 800, color: "#222831", align: "left" };
+      return { id, type, title: "Click to Edit Column Heading", fontSize: 24, fontWeight: 800, color: "#1e1e1e", align: "left" };
     case "text":
       return {
         id,
@@ -78,7 +78,7 @@ export function makeDefaultWidget(type: ColumnWidgetType, defaultProductId?: num
         type,
         title: "100% Pure & Lab Certified",
         content: "Zero chemicals, zero added sugar, sourced directly from rural farms.",
-        bgColor: "#FFF2EA",
+        bgColor: "#FFF4EB",
         borderRadius: 14,
       };
     case "video":
@@ -234,7 +234,7 @@ export default function CustomColumnsSection({
                 borderRadius: col.borderRadius !== undefined ? `${col.borderRadius}px` : "14px",
               }}
               className={`flex-1 min-w-0 flex flex-col gap-3.5 ${vAlign} ${
-                editable ? "border border-dashed border-gray-300/90 p-3 bg-white/40 hover:border-[#f48721]" : ""
+                editable ? "border border-dashed border-gray-300/90 p-3 bg-white/40 hover:border-[#ff9149]" : ""
               }`}
             >
               {col.widgets.map((w, wIdx) => {
@@ -256,7 +256,7 @@ export default function CustomColumnsSection({
                       editable
                         ? isWidgetSel
                           ? "ring-2 ring-[#0d99ff] bg-blue-50/20"
-                          : "hover:ring-1 hover:ring-[#f48721]/70"
+                          : "hover:ring-1 hover:ring-[#ff9149]/70"
                         : ""
                     }`}
                   >
@@ -268,14 +268,14 @@ export default function CustomColumnsSection({
                           isWidgetSel ? "opacity-100" : "opacity-0 group-hover/wdg:opacity-100"
                         }`}
                       >
-                        <span className="text-[#f48721] uppercase mr-1">{w.type}</span>
-                        <button type="button" onClick={() => moveWidget(colIdx, wIdx, -1)} className="p-0.5 hover:text-[#f48721]">
+                        <span className="text-[#ff9149] uppercase mr-1">{w.type}</span>
+                        <button type="button" onClick={() => moveWidget(colIdx, wIdx, -1)} className="p-0.5 hover:text-[#ff9149]">
                           <ArrowUp className="w-3 h-3" />
                         </button>
-                        <button type="button" onClick={() => moveWidget(colIdx, wIdx, 1)} className="p-0.5 hover:text-[#f48721]">
+                        <button type="button" onClick={() => moveWidget(colIdx, wIdx, 1)} className="p-0.5 hover:text-[#ff9149]">
                           <ArrowDown className="w-3 h-3" />
                         </button>
-                        <button type="button" onClick={() => duplicateWidget(colIdx, wIdx)} className="p-0.5 hover:text-[#f48721]">
+                        <button type="button" onClick={() => duplicateWidget(colIdx, wIdx)} className="p-0.5 hover:text-[#ff9149]">
                           <Copy className="w-3 h-3" />
                         </button>
                         <button type="button" onClick={() => removeWidget(colIdx, wIdx)} className="p-0.5 text-rose-300 hover:text-rose-400">
@@ -299,7 +299,7 @@ export default function CustomColumnsSection({
                           style={{
                             fontSize: w.fontSize ? `${w.fontSize}px` : "24px",
                             fontWeight: w.fontWeight || 800,
-                            color: w.color || "#222831",
+                            color: w.color || "#1e1e1e",
                           }}
                           className={`${alignCls} leading-tight outline-none cursor-text`}
                         />
@@ -309,7 +309,7 @@ export default function CustomColumnsSection({
                           style={{
                             fontSize: w.fontSize ? `${w.fontSize}px` : "24px",
                             fontWeight: w.fontWeight || 800,
-                            color: w.color || "#222831",
+                            color: w.color || "#1e1e1e",
                           }}
                           className={`${alignCls} leading-tight`}
                         />
@@ -349,7 +349,7 @@ export default function CustomColumnsSection({
                         {editable && (
                           <label
                             onClick={(e) => e.stopPropagation()}
-                            className="absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-black/80 hover:bg-[#f48721] text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer opacity-0 group-hover/wimg:opacity-100 transition shadow"
+                            className="absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-black/80 hover:bg-[#ff9149] text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer opacity-0 group-hover/wimg:opacity-100 transition shadow"
                           >
                             <Camera className="w-3.5 h-3.5" /> Change Photo
                             <input
@@ -377,7 +377,7 @@ export default function CustomColumnsSection({
                             borderRadius: w.borderRadius !== undefined ? `${w.borderRadius}px` : "10px",
                             backgroundColor:
                               w.buttonVariant === "dark"
-                                ? "#041f1e"
+                                ? "#1e1e1e"
                                 : w.buttonVariant === "outline"
                                   ? "transparent"
                                   : w.bgColor || primaryColor,
@@ -417,7 +417,7 @@ export default function CustomColumnsSection({
                     {w.type === "icon_box" && (
                       <div
                         style={{
-                          backgroundColor: w.bgColor || "#FFF2EA",
+                          backgroundColor: w.bgColor || "#FFF4EB",
                           borderRadius: w.borderRadius !== undefined ? `${w.borderRadius}px` : "14px",
                         }}
                         className="p-4 flex items-start gap-3 border border-gray-200/60"
@@ -433,7 +433,7 @@ export default function CustomColumnsSection({
                                 suppressContentEditableWarning
                                 onClick={(e) => e.stopPropagation()}
                                 onBlur={(e) => patchWidget(colIdx, wIdx, { title: e.currentTarget.innerText.trim() })}
-                                className="font-extrabold text-sm text-[#222831] outline-none cursor-text"
+                                className="font-extrabold text-sm text-[#1e1e1e] outline-none cursor-text"
                               >
                                 {w.title}
                               </div>
@@ -449,7 +449,7 @@ export default function CustomColumnsSection({
                             </>
                           ) : (
                             <>
-                              <div className="font-extrabold text-sm text-[#222831]">{w.title}</div>
+                              <div className="font-extrabold text-sm text-[#1e1e1e]">{w.title}</div>
                               <div className="text-xs text-gray-600">{w.content}</div>
                             </>
                           )}
@@ -470,7 +470,7 @@ export default function CustomColumnsSection({
                     )}
 
                     {w.type === "countdown" && (
-                      <div className="p-3 rounded-xl bg-[#041f1e] text-white flex items-center justify-between gap-2 text-xs font-bold">
+                      <div className="p-3 rounded-xl bg-[#1e1e1e] text-white flex items-center justify-between gap-2 text-xs font-bold">
                         <span>{w.title || "Offer Ends Soon"}</span>
                         <span className="font-mono text-[#f8b400]">
                           {w.countdownEndsAt ? new Date(w.countdownEndsAt).toLocaleDateString() : "24h Left"}
@@ -500,7 +500,7 @@ export default function CustomColumnsSection({
                       e.stopPropagation();
                       setOpenAddMenuCol(openAddMenuCol === col.id ? null : col.id);
                     }}
-                    className="w-full py-2 rounded-xl border border-dashed border-gray-300 hover:border-[#f48721] hover:bg-[#FFF2EA]/60 text-[11px] font-extrabold text-gray-600 hover:text-[#f48721] inline-flex items-center justify-center gap-1 transition"
+                    className="w-full py-2 rounded-xl border border-dashed border-gray-300 hover:border-[#ff9149] hover:bg-[#FFF4EB]/60 text-[11px] font-extrabold text-gray-600 hover:text-[#ff9149] inline-flex items-center justify-center gap-1 transition"
                   >
                     <Plus className="w-3.5 h-3.5" /> Add Widget to Column {colIdx + 1}
                   </button>
@@ -517,9 +517,9 @@ export default function CustomColumnsSection({
                             key={wp.type}
                             type="button"
                             onClick={() => addWidgetToColumn(colIdx, wp.type)}
-                            className="px-2.5 py-1.5 rounded-lg border border-gray-100 hover:border-[#f48721] hover:bg-[#FFF2EA] text-[11px] font-bold text-[#222831] inline-flex items-center gap-1.5 text-left"
+                            className="px-2.5 py-1.5 rounded-lg border border-gray-100 hover:border-[#ff9149] hover:bg-[#FFF4EB] text-[11px] font-bold text-[#1e1e1e] inline-flex items-center gap-1.5 text-left"
                           >
-                            <Icon className="w-3.5 h-3.5 text-[#f48721] shrink-0" />
+                            <Icon className="w-3.5 h-3.5 text-[#ff9149] shrink-0" />
                             <span className="truncate">{wp.label}</span>
                           </button>
                         );

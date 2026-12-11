@@ -52,7 +52,7 @@ export function GlobalHeaderInspector({
           <div className="h-12 px-3 rounded-xl border bg-gray-50 flex items-center justify-center shrink-0">
             <SafeImage src={settings.logoUrl} alt={settings.storeName} className="h-8 w-auto object-contain" />
           </div>
-          <label className="flex-1 py-2 px-2.5 rounded-lg bg-[#041f1e] text-white font-bold cursor-pointer inline-flex items-center justify-center gap-1">
+          <label className="flex-1 py-2 px-2.5 rounded-lg bg-[#1e1e1e] text-white font-bold cursor-pointer inline-flex items-center justify-center gap-1">
             <Upload className="w-3.5 h-3.5" /> Upload
             <input
               type="file"
@@ -122,7 +122,7 @@ export function GlobalHeaderInspector({
       />
 
       {/* Flash Sale Button */}
-      <div className="p-3 rounded-xl bg-[#FFF2EA]/60 border border-[#f48721]/30 space-y-2">
+      <div className="p-3 rounded-xl bg-[#FFF4EB]/60 border border-[#ff9149]/30 space-y-2">
         <Toggle
           checked={settings.showFlashSaleBtn}
           onChange={(v) => onChangeSettings({ showFlashSaleBtn: v })}
@@ -157,7 +157,7 @@ export function GlobalHeaderInspector({
       {/* Navigation Links Builder */}
       <div className="pt-2 border-t space-y-2">
         <div className="flex items-center justify-between">
-          <span className="font-extrabold text-[#222831]">Navigation Menu Links</span>
+          <span className="font-extrabold text-[#1e1e1e]">Navigation Menu Links</span>
           {customLinks.length === 0 ? (
             <Button
               variant="secondary"
@@ -221,7 +221,7 @@ export function GlobalHeaderInspector({
                       [next[i - 1], next[i]] = [next[i], next[i - 1]];
                       updateCustomLinks(next);
                     }}
-                    className="p-1 text-gray-500 hover:text-[#222831]"
+                    className="p-1 text-gray-500 hover:text-[#1e1e1e]"
                   >
                     <ArrowUp className="w-3 h-3" />
                   </button>
@@ -233,7 +233,7 @@ export function GlobalHeaderInspector({
                       [next[i + 1], next[i]] = [next[i], next[i + 1]];
                       updateCustomLinks(next);
                     }}
-                    className="p-1 text-gray-500 hover:text-[#222831]"
+                    className="p-1 text-gray-500 hover:text-[#1e1e1e]"
                   >
                     <ArrowDown className="w-3 h-3" />
                   </button>
@@ -297,12 +297,12 @@ export function GlobalHeaderInspector({
               .filter((c) => !c.parentId)
               .map((c) => (
                 <label key={c.id} className="flex items-center justify-between py-1 px-1.5 rounded hover:bg-white cursor-pointer">
-                  <span className="font-semibold text-[#222831]">{c.name}</span>
+                  <span className="font-semibold text-[#1e1e1e]">{c.name}</span>
                   <input
                     type="checkbox"
                     checked={c.showInNav}
                     onChange={(e) => onToggleCategoryNav(c, e.target.checked)}
-                    className="accent-[#f48721]"
+                    className="accent-[#ff9149]"
                   />
                 </label>
               ))}
@@ -551,7 +551,7 @@ export function QuickProductEditor({
       <div className="flex items-center gap-2.5">
         <SafeImage src={form.thumbnail} alt={form.name} className="w-16 h-16 rounded-xl object-cover border bg-white shrink-0" />
         <div className="space-y-1.5 flex-1">
-          <label className="w-full py-1.5 px-2.5 rounded-lg bg-[#041f1e] text-white font-bold cursor-pointer inline-flex items-center justify-center gap-1">
+          <label className="w-full py-1.5 px-2.5 rounded-lg bg-[#1e1e1e] text-white font-bold cursor-pointer inline-flex items-center justify-center gap-1">
             <Upload className="w-3.5 h-3.5" /> Upload Photo
             <input
               type="file"
@@ -628,7 +628,7 @@ export function QuickProductEditor({
               type="checkbox"
               checked={Boolean(form[k])}
               onChange={(e) => setForm((p) => ({ ...p, [k]: e.target.checked }))}
-              className="accent-[#f48721]"
+              className="accent-[#ff9149]"
             />
             <span className="font-semibold text-[11px]">{lbl}</span>
           </label>
@@ -676,7 +676,7 @@ export function HandpickedProductsPicker({
   return (
     <div className="space-y-2.5 p-2.5 rounded-xl bg-gray-50 border text-xs">
       <div className="flex items-center justify-between">
-        <span className="font-extrabold text-[#222831]">Handpicked Products ({pinned.length})</span>
+        <span className="font-extrabold text-[#1e1e1e]">Handpicked Products ({pinned.length})</span>
         {pinned.length > 0 && (
           <button type="button" onClick={() => onChangeIds([])} className="text-[10px] font-bold text-rose-600 underline">
             Clear (Use Auto Filter)
@@ -698,7 +698,7 @@ export function HandpickedProductsPicker({
                   [next[i - 1], next[i]] = [next[i], next[i - 1]];
                   onChangeIds(next);
                 }}
-                className="p-0.5 text-gray-500 hover:text-[#222831]"
+                className="p-0.5 text-gray-500 hover:text-[#1e1e1e]"
               >
                 <ArrowUp className="w-3 h-3" />
               </button>
@@ -710,7 +710,7 @@ export function HandpickedProductsPicker({
                   [next[i + 1], next[i]] = [next[i], next[i + 1]];
                   onChangeIds(next);
                 }}
-                className="p-0.5 text-gray-500 hover:text-[#222831]"
+                className="p-0.5 text-gray-500 hover:text-[#1e1e1e]"
               >
                 <ArrowDown className="w-3 h-3" />
               </button>
@@ -738,13 +738,13 @@ export function HandpickedProductsPicker({
               type="button"
               onClick={() => togglePin(p.id)}
               className={`w-full p-1.5 rounded-lg border text-left flex items-center gap-2 transition ${
-                active ? "border-[#f48721] bg-[#FFF2EA]" : "border-transparent bg-white hover:border-gray-200"
+                active ? "border-[#ff9149] bg-[#FFF4EB]" : "border-transparent bg-white hover:border-gray-200"
               }`}
             >
               <SafeImage src={p.thumbnail} alt="" className="w-6 h-6 rounded object-cover shrink-0" />
               <span className="flex-1 truncate font-medium text-[11px]">{p.name}</span>
-              <span className="font-bold text-[10px] text-[#f48721]">{formatTaka(p.price)}</span>
-              {active && <Check className="w-3.5 h-3.5 text-[#f48721] shrink-0" />}
+              <span className="font-bold text-[10px] text-[#ff9149]">{formatTaka(p.price)}</span>
+              {active && <Check className="w-3.5 h-3.5 text-[#ff9149] shrink-0" />}
             </button>
           );
         })}
@@ -787,7 +787,7 @@ export function QuickCategoryEditor({
       </div>
       <div className="flex items-center gap-2">
         <SafeImage src={image} alt="" className="w-12 h-12 rounded-xl object-cover border bg-white" />
-        <label className="flex-1 py-1.5 px-2.5 rounded-lg bg-[#041f1e] text-white font-bold cursor-pointer inline-flex items-center justify-center gap-1">
+        <label className="flex-1 py-1.5 px-2.5 rounded-lg bg-[#1e1e1e] text-white font-bold cursor-pointer inline-flex items-center justify-center gap-1">
           <Upload className="w-3.5 h-3.5" /> Upload Category Photo
           <input
             type="file"
@@ -855,7 +855,7 @@ export function QuickBrandEditor({
       </div>
       <div className="flex items-center gap-2">
         <SafeImage src={logo} alt="" className="w-12 h-12 rounded-xl object-contain border bg-white p-1" />
-        <label className="flex-1 py-1.5 px-2.5 rounded-lg bg-[#041f1e] text-white font-bold cursor-pointer inline-flex items-center justify-center gap-1">
+        <label className="flex-1 py-1.5 px-2.5 rounded-lg bg-[#1e1e1e] text-white font-bold cursor-pointer inline-flex items-center justify-center gap-1">
           <Upload className="w-3.5 h-3.5" /> Upload Logo
           <input
             type="file"
@@ -925,7 +925,7 @@ export function QuickTestimonialEditor({
       </div>
       <div className="flex items-center gap-2">
         <SafeImage src={avatar} alt="" className="w-11 h-11 rounded-full object-cover border bg-white" />
-        <label className="flex-1 py-1.5 px-2.5 rounded-lg bg-[#041f1e] text-white font-bold cursor-pointer inline-flex items-center justify-center gap-1">
+        <label className="flex-1 py-1.5 px-2.5 rounded-lg bg-[#1e1e1e] text-white font-bold cursor-pointer inline-flex items-center justify-center gap-1">
           <Upload className="w-3.5 h-3.5" /> Upload Customer Photo
           <input
             type="file"

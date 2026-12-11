@@ -13,7 +13,7 @@ export function formatTaka(amount: number): string {
 
 export function getStoredToken(): string | null {
   if (typeof window === "undefined") return null;
-  return localStorage.getItem("gb_auth_token");
+  return localStorage.getItem("adiswad_auth_token") || localStorage.getItem("gb_auth_token");
 }
 
 export async function apiRequest<T>(

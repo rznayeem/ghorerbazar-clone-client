@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import CatalogView from "@/components/storefront/CatalogView";
 import { apiRequest } from "@/lib/api";
+import { normalizeBrandRecord } from "@/lib/brand";
 import type { Brand } from "@/types/store";
 
 export default function BrandPage() {
@@ -14,7 +15,7 @@ export default function BrandPage() {
   useEffect(() => {
     if (!slug) return;
     apiRequest<{ success: boolean; brand: Brand }>(`/api/brands/${encodeURIComponent(slug)}`)
-      .then((res) => setBrand(res.brand))
+      .then((res) => setBrand(res.brand ? normalizeBrandRecord(res.brand) : null))
       .catch(() => {});
   }, [slug]);
 

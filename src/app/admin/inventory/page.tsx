@@ -350,7 +350,7 @@ export default function AdminInventoryPage() {
                 <div className="flex items-center gap-3">
                   <SafeImage src={p.thumbnail} alt="" className="w-9 h-9 rounded-lg border object-cover shrink-0" />
                   <div>
-                    <div className="font-bold text-[#222831]">{p.name}</div>
+                    <div className="font-bold text-[#1e1e1e]">{p.name}</div>
                     <div className="text-[10px] font-mono text-gray-400">
                       {p.sku || `#${p.id}`} • EAN {p.barcode || "—"}
                     </div>
@@ -392,7 +392,7 @@ export default function AdminInventoryPage() {
               align: "right",
               sortValue: (p) => (p.costPrice || Math.round(p.price * 0.72)) * Math.max(0, p.stock),
               cell: (p) => (
-                <span className="font-extrabold text-[#222831]">
+                <span className="font-extrabold text-[#1e1e1e]">
                   {formatTaka((p.costPrice || Math.round(p.price * 0.72)) * Math.max(0, p.stock))}
                 </span>
               ),
@@ -453,7 +453,7 @@ export default function AdminInventoryPage() {
               sortValue: (m) => m.product?.name || "",
               cell: (m) => (
                 <div>
-                  <div className="font-bold text-[#222831]">{m.product?.name || `Product #${m.productId}`}</div>
+                  <div className="font-bold text-[#1e1e1e]">{m.product?.name || `Product #${m.productId}`}</div>
                   <div className="text-[10px] font-mono text-gray-400">{m.product?.sku || ""}</div>
                 </div>
               ),
@@ -486,7 +486,7 @@ export default function AdminInventoryPage() {
               align: "center",
               cell: (m) => (
                 <span className="font-mono text-[11px]">
-                  {m.stockBefore} → <strong className="text-[#222831]">{m.stockAfter}</strong>
+                  {m.stockBefore} → <strong className="text-[#1e1e1e]">{m.stockAfter}</strong>
                 </span>
               ),
             },
@@ -525,7 +525,7 @@ export default function AdminInventoryPage() {
             p.name.toLowerCase().includes(q) || (p.batchNo || "").toLowerCase().includes(q) || (p.barcode || "").includes(q)
           }
           columns={[
-            { key: "name", header: "Product", sortValue: (p) => p.name, cell: (p) => <span className="font-bold text-[#222831]">{p.name}</span> },
+            { key: "name", header: "Product", sortValue: (p) => p.name, cell: (p) => <span className="font-bold text-[#1e1e1e]">{p.name}</span> },
             { key: "barcode", header: "EAN-13 Barcode", cell: (p) => <span className="font-mono text-[11px]">{p.barcode || "—"}</span> },
             { key: "batch", header: "Batch #", sortValue: (p) => p.batchNo || "", cell: (p) => <Badge tone="gray">{p.batchNo || "—"}</Badge> },
             { key: "stock", header: "Units", align: "center", sortValue: (p) => p.stock, cell: (p) => <span className="font-extrabold">{p.stock}</span> },
@@ -563,7 +563,7 @@ export default function AdminInventoryPage() {
           onRowClick={(po) => setSelectedPo(po)}
           searchFn={(po, q) => po.poNumber.toLowerCase().includes(q) || (po.supplier?.name || "").toLowerCase().includes(q)}
           columns={[
-            { key: "po", header: "PO Number", sortValue: (po) => po.poNumber, cell: (po) => <span className="font-mono font-extrabold text-[#041f1e]">{po.poNumber}</span> },
+            { key: "po", header: "PO Number", sortValue: (po) => po.poNumber, cell: (po) => <span className="font-mono font-extrabold text-[#1e1e1e]">{po.poNumber}</span> },
             { key: "supplier", header: "Supplier", sortValue: (po) => po.supplier?.name || "", cell: (po) => <span className="font-bold">{po.supplier?.name}</span> },
             { key: "lines", header: "Lines / Units", align: "center", cell: (po) => <span>{po.items.length} SKUs ({po.items.reduce((s, i) => s + i.quantity, 0)} pcs)</span> },
             { key: "cost", header: "Total Cost", align: "right", sortValue: (po) => po.totalCost, cell: (po) => <span className="font-extrabold">{formatTaka(po.totalCost)}</span> },
@@ -603,7 +603,7 @@ export default function AdminInventoryPage() {
           }
           searchFn={(s, q) => s.name.toLowerCase().includes(q) || (s.address || "").toLowerCase().includes(q)}
           columns={[
-            { key: "name", header: "Supplier / Cooperative", sortValue: (s) => s.name, cell: (s) => <span className="font-bold text-[#222831]">{s.name}</span> },
+            { key: "name", header: "Supplier / Cooperative", sortValue: (s) => s.name, cell: (s) => <span className="font-bold text-[#1e1e1e]">{s.name}</span> },
             { key: "contact", header: "Contact Person", cell: (s) => <span>{s.contactName || "—"}</span> },
             { key: "phone", header: "Phone & Email", cell: (s) => <div><div>{s.phone || "—"}</div><div className="text-[10px] text-gray-400">{s.email || ""}</div></div> },
             { key: "origin", header: "Origin / Hub", cell: (s) => <span>{s.address || "—"}</span> },
@@ -816,12 +816,12 @@ export default function AdminInventoryPage() {
               <Badge tone={statusTone(selectedPo.status)} dot>
                 {selectedPo.status}
               </Badge>
-              <span className="text-base font-extrabold text-[#222831]">{formatTaka(selectedPo.totalCost)}</span>
+              <span className="text-base font-extrabold text-[#1e1e1e]">{formatTaka(selectedPo.totalCost)}</span>
             </div>
             {selectedPo.items.map((it) => (
               <div key={it.id} className="p-3 rounded-xl border flex justify-between items-center">
                 <div>
-                  <div className="font-bold text-[#222831]">{it.productName}</div>
+                  <div className="font-bold text-[#1e1e1e]">{it.productName}</div>
                   <div className="text-gray-500">
                     {it.quantity} units × {formatTaka(it.unitCost)}
                   </div>

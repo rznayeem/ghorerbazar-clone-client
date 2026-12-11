@@ -108,7 +108,7 @@ export default function ProductDetailPage() {
   if (!product) {
     return (
       <div className="gb-container py-16 text-center">
-        <h1 className="text-2xl font-bold text-[#222831]">Product Not Found</h1>
+        <h1 className="text-2xl font-bold text-[#1e1e1e]">Product Not Found</h1>
         <Link
           href="/shop"
           className="inline-block mt-5 px-6 py-2.5 rounded-lg text-white text-sm font-bold"
@@ -193,7 +193,7 @@ export default function ProductDetailPage() {
             <span>/</span>
           </>
         ) : null}
-        <span className="font-semibold text-[#222831]">{product.name}</span>
+        <span className="font-semibold text-[#1e1e1e]">{product.name}</span>
       </div>
 
       {/* Main Product Box */}
@@ -255,7 +255,7 @@ export default function ProductDetailPage() {
               {product.brand ? (
                 <Link
                   href={`/brand/${product.brand.slug}`}
-                  className="text-xs font-bold text-[var(--primary-color)] bg-[#FFF2EA] px-2.5 py-1 rounded-full"
+                  className="text-xs font-bold text-[var(--primary-color)] bg-[#FFF4EB] px-2.5 py-1 rounded-full"
                 >
                   {product.brand.name}
                 </Link>
@@ -280,14 +280,14 @@ export default function ProductDetailPage() {
               ) : null}
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#222831] leading-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1e1e1e] leading-tight">
               {product.name}
             </h1>
 
             <div className="flex items-center gap-3 text-xs">
               <div className="flex items-center gap-1 text-[#f8b400] font-bold">
                 <Star className="w-4 h-4 fill-current" />
-                <span className="text-[#222831]">{avgRating}</span>
+                <span className="text-[#1e1e1e]">{avgRating}</span>
               </div>
               <span className="text-gray-400">|</span>
               <button type="button" onClick={() => setTab("reviews")} className="text-gray-600 hover:underline">
@@ -299,7 +299,7 @@ export default function ProductDetailPage() {
               </span>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#FBF9F5] border border-gray-200 flex flex-wrap items-center justify-between gap-4">
+            <div className="p-4 rounded-xl bg-[#FDF6EE] border border-gray-200 flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-baseline gap-3">
                 <span className="text-3xl font-extrabold text-[var(--primary-color)]">
                   {formatTaka(effectivePrice)}
@@ -320,7 +320,7 @@ export default function ProductDetailPage() {
             {/* Combo Bundle Components Breakdown */}
             {product.comboComponents && product.comboComponents.length > 0 ? (
               <div className="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-2">
-                <div className="text-xs font-extrabold text-[#041f1e] flex items-center gap-1.5">
+                <div className="text-xs font-extrabold text-[#1e1e1e] flex items-center gap-1.5">
                   <Package className="w-4 h-4 text-[#168755]" />
                   What&apos;s Included in This Combo Bundle
                 </div>
@@ -337,7 +337,7 @@ export default function ProductDetailPage() {
                           alt=""
                           className="w-8 h-8 rounded object-cover border shrink-0"
                         />
-                        <span className="font-semibold text-[#222831] truncate">{cc.componentProduct.name}</span>
+                        <span className="font-semibold text-[#1e1e1e] truncate">{cc.componentProduct.name}</span>
                       </div>
                       <span className="font-extrabold text-[#168755] shrink-0">
                         Qty ×{cc.quantity} (Reg. {formatTaka(cc.componentProduct.price * cc.quantity)})
@@ -363,8 +363,8 @@ export default function ProductDetailPage() {
                         onClick={() => setSelectedVariant(v)}
                         className={`px-3.5 py-2 rounded-lg border-2 text-xs font-bold transition-all inline-flex items-center gap-2 ${
                           active
-                            ? "border-[var(--primary-color)] bg-[#FFF2EA] text-[var(--primary-color)]"
-                            : "border-gray-200 hover:border-gray-400 text-[#222831]"
+                            ? "border-[var(--primary-color)] bg-[#FFF4EB] text-[var(--primary-color)]"
+                            : "border-gray-200 hover:border-gray-400 text-[#1e1e1e]"
                         }`}
                       >
                         {v.colorHex ? (
@@ -406,7 +406,7 @@ export default function ProductDetailPage() {
                 type="button"
                 disabled={effectiveStock <= 0}
                 onClick={() => addToCart(productForCart, qty, variantKey, variantLabel)}
-                className="flex-1 min-w-[150px] h-12 px-5 rounded-lg border-2 font-bold text-sm flex items-center justify-center gap-2 transition-colors hover:bg-[#FFF2EA] disabled:opacity-50"
+                className="flex-1 min-w-[150px] h-12 px-5 rounded-lg border-2 font-bold text-sm flex items-center justify-center gap-2 transition-colors hover:bg-[#FFF4EB] disabled:opacity-50"
                 style={{ borderColor: "var(--primary-color)", color: "var(--primary-color)" }}
               >
                 <ShoppingCart className="w-4 h-4" />
@@ -459,7 +459,7 @@ export default function ProductDetailPage() {
       {/* Embedded Product Video Player (mirrors GetCommerce PDP iframe support) */}
       {videoEmbed ? (
         <div className="bg-white border border-gray-200 rounded-2xl p-6 space-y-3">
-          <h2 className="font-extrabold text-base text-[#222831] flex items-center gap-2">
+          <h2 className="font-extrabold text-base text-[#1e1e1e] flex items-center gap-2">
             <PlayCircle className="w-5 h-5 text-[var(--primary-color)]" />
             Product Video Showcase
           </h2>
@@ -477,7 +477,7 @@ export default function ProductDetailPage() {
 
       {/* Tabs */}
       <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden">
-        <div className="flex border-b border-gray-200 bg-[#FBF9F5] overflow-x-auto">
+        <div className="flex border-b border-gray-200 bg-[#FDF6EE] overflow-x-auto">
           {[
             { id: "desc", label: "Description" },
             { id: "specs", label: "Specifications" },
@@ -490,7 +490,7 @@ export default function ProductDetailPage() {
               className={`px-6 py-3.5 text-sm font-bold whitespace-nowrap border-b-2 transition-colors ${
                 tab === t.id
                   ? "border-[var(--primary-color)] text-[var(--primary-color)] bg-white"
-                  : "border-transparent text-gray-600 hover:text-[#222831]"
+                  : "border-transparent text-gray-600 hover:text-[#1e1e1e]"
               }`}
             >
               {t.label}
@@ -513,7 +513,7 @@ export default function ProductDetailPage() {
               <div className="divide-y border rounded-lg overflow-hidden max-w-2xl">
                 {product.specs.map((row, idx) => (
                   <div key={idx} className="grid grid-cols-3 text-sm">
-                    <div className="bg-[#FBF9F5] px-4 py-2.5 font-bold text-[#222831]">{row.label}</div>
+                    <div className="bg-[#FDF6EE] px-4 py-2.5 font-bold text-[#1e1e1e]">{row.label}</div>
                     <div className="col-span-2 px-4 py-2.5 text-gray-700">{row.value}</div>
                   </div>
                 ))}
@@ -521,11 +521,11 @@ export default function ProductDetailPage() {
             ) : (
               <div className="divide-y border rounded-lg overflow-hidden max-w-2xl text-sm">
                 <div className="grid grid-cols-3">
-                  <div className="bg-[#FBF9F5] px-4 py-2.5 font-bold">Brand</div>
+                  <div className="bg-[#FDF6EE] px-4 py-2.5 font-bold">Brand</div>
                   <div className="col-span-2 px-4 py-2.5">{product.brand?.name || "GhorerBazar"}</div>
                 </div>
                 <div className="grid grid-cols-3">
-                  <div className="bg-[#FBF9F5] px-4 py-2.5 font-bold">Category</div>
+                  <div className="bg-[#FDF6EE] px-4 py-2.5 font-bold">Category</div>
                   <div className="col-span-2 px-4 py-2.5">{product.category?.name || "Groceries"}</div>
                 </div>
               </div>
@@ -537,10 +537,10 @@ export default function ProductDetailPage() {
                   <p className="text-sm text-gray-500">No reviews yet. Be the first to review this product!</p>
                 ) : (
                   reviews.map((r) => (
-                    <div key={r.id} className="p-4 rounded-xl bg-[#FBF9F5] border border-gray-200/80">
+                    <div key={r.id} className="p-4 rounded-xl bg-[#FDF6EE] border border-gray-200/80">
                       <div className="flex items-center justify-between mb-1.5">
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-sm text-[#222831]">{r.authorName}</span>
+                          <span className="font-bold text-sm text-[#1e1e1e]">{r.authorName}</span>
                           <CheckCircle2 className="w-3.5 h-3.5 text-[#34be82]" />
                         </div>
                         <span className="text-[11px] text-gray-400">
@@ -558,8 +558,8 @@ export default function ProductDetailPage() {
                 )}
               </div>
 
-              <form onSubmit={handleSubmitReview} className="lg:col-span-5 bg-[#FBF9F5] p-5 rounded-xl border space-y-3 h-fit">
-                <h3 className="font-bold text-sm text-[#222831]">Write a Customer Review</h3>
+              <form onSubmit={handleSubmitReview} className="lg:col-span-5 bg-[#FDF6EE] p-5 rounded-xl border space-y-3 h-fit">
+                <h3 className="font-bold text-sm text-[#1e1e1e]">Write a Customer Review</h3>
                 {!user ? (
                   <input
                     type="text"
@@ -605,7 +605,7 @@ export default function ProductDetailPage() {
       {related.length > 0 ? (
         <section>
           <div className="gb-section-bar">
-            <h2 className="gb-section-head text-xl font-extrabold text-[#222831]">Related Products</h2>
+            <h2 className="gb-section-head text-xl font-extrabold text-[#1e1e1e]">Related Products</h2>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             {related.map((p) => (

@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
 import type { BootstrapData, CartItem, Product, StoreSettings, UserProfile } from "@/types/store";
 import { apiRequest } from "@/lib/api";
+import { ADI_SWAD_PURITY_SECTION, BRAND, normalizeBootstrapBrandData } from "@/lib/brand";
 import { attachGlobalTrackingManager, trackEcommerceEvent } from "@/lib/tracking";
 
 export interface ToastItem {
@@ -12,46 +13,45 @@ export interface ToastItem {
 }
 
 const FALLBACK_SETTINGS: StoreSettings = {
-  storeName: "GhorerBazar",
-  tagline: "Safe & Organic Food Across Bangladesh",
-  aboutText:
-    "Ghorer Bazar is an e-commerce platform dedicated to providing safe and reliable food to every home.",
+  storeName: BRAND.name,
+  tagline: BRAND.tagline,
+  aboutText: BRAND.aboutText,
   address: "Rampura, Dhaka, Bangladesh",
   hotline: "+8809642922922",
   whatsapp: "8801321208940",
-  email: "contact@ghorerbazar.com",
-  copyright: "Copyright © 2026 GhorerBazar",
-  logoUrl: "/media/logos/qJaKf1768887846.png",
-  faviconUrl: "/media/logos/MjzG16661781331601.png",
+  email: BRAND.email,
+  copyright: BRAND.copyright,
+  logoUrl: BRAND.logos.enLight,
+  faviconUrl: BRAND.logos.favicon,
   paymentBannerUrl: "/media/logos/faysy1756641916.png",
-  facebookUrl: "https://www.facebook.com/Ghorerbazarbd.comm",
-  instagramUrl: "https://www.instagram.com/ghorerbazar.com.bd",
+  facebookUrl: "https://www.facebook.com/adiswadbd",
+  instagramUrl: "https://www.instagram.com/adiswad.bd",
   twitterUrl: "https://x.com",
-  playStoreUrl: "https://play.google.com/store/apps/details?id=com.ghorerbazar.official",
-  appStoreUrl: "https://apps.apple.com/app/ghorer-bazar/id6764511612",
-  primaryColor: "#f48721",
-  secondaryColor: "#041f1e",
-  canvasColor: "#FBF9F5",
-  titleColor: "#222831",
-  successColor: "#34be82",
-  alertColor: "#ff1818",
-  warningColor: "#f8b400",
+  playStoreUrl: "https://play.google.com/store/apps/details?id=com.adiswad.official",
+  appStoreUrl: "https://apps.apple.com/app/adi-swad",
+  primaryColor: BRAND.colors.primary,
+  secondaryColor: BRAND.colors.secondary,
+  canvasColor: BRAND.colors.canvas,
+  titleColor: BRAND.colors.title,
+  successColor: BRAND.colors.success,
+  alertColor: BRAND.colors.alert,
+  warningColor: BRAND.colors.warning,
   headerStyle: "style-7",
   cardStyle: "style-6",
-  footerStyle: "style-3",
+  footerStyle: "style-1",
   homepageSections: [
     { id: "hero", type: "HERO", title: "Hero Banner Slider", enabled: true },
-    { id: "categories", type: "CATEGORIES", title: "Featured Categories", enabled: true },
-    { id: "top-selling", type: "TOP_SELLING", title: "Top Selling Products", enabled: true, viewAllHref: "/shop?flag=best-selling", limit: 4 },
-    { id: "brands", type: "BRANDS", title: "Our Brands", enabled: true, viewAllHref: "/all-brands" },
-    { id: "all-natural-honey", type: "PRODUCT_SLIDER", title: "All Natural Honey", enabled: true, sectionKey: "all-natural-honey", viewAllHref: "/collections/honey-2", limit: 10 },
+    { id: "categories", type: "CATEGORIES", title: "Shop by Category", enabled: true },
+    { id: "top-selling", type: "TOP_SELLING", title: "Signature Bestsellers", enabled: true, viewAllHref: "/shop?flag=best-selling", limit: 4 },
+    ADI_SWAD_PURITY_SECTION,
+    { id: "all-natural-honey", type: "PRODUCT_SLIDER", title: "Pure Natural Honey", enabled: true, sectionKey: "all-natural-honey", viewAllHref: "/collections/honey-2", limit: 10 },
     { id: "premium-dates", type: "PRODUCT_SLIDER", title: "Premium Dates", enabled: true, sectionKey: "premium-dates", viewAllHref: "/collections/dates", limit: 10 },
-    { id: "mid-banner", type: "MID_BANNER", title: "Mid-Page Brand Banner", enabled: true },
-    { id: "cooking-essentials", type: "PRODUCT_SLIDER", title: "Cooking Essentials", enabled: true, sectionKey: "cooking-essentials", viewAllHref: "/collections/cooking-essentials", limit: 10 },
-    { id: "organic-certified", type: "PRODUCT_SLIDER", title: "Organic Certified", enabled: true, sectionKey: "organic-certified", viewAllHref: "/collections/organic-certified", limit: 10 },
-    { id: "combo-deals", type: "COMBO_DEALS", title: "Special Combo & Bundle Packs", enabled: true, viewAllHref: "/shop?flag=combo", limit: 6 },
-    { id: "just-for-you", type: "JUST_FOR_YOU", title: "Just For You", enabled: true, viewAllHref: "/shop", limit: 10 },
-    { id: "testimonials", type: "TESTIMONIALS", title: "Customer Testimonials", enabled: true },
+    { id: "mid-banner", type: "MID_BANNER", title: "Adi Swad Heritage Manifesto", enabled: true },
+    { id: "cooking-essentials", type: "PRODUCT_SLIDER", title: "Pure Oils, Ghee & Spices", enabled: true, sectionKey: "cooking-essentials", viewAllHref: "/collections/cooking-essentials", limit: 10 },
+    { id: "organic-certified", type: "PRODUCT_SLIDER", title: "Organic Pantry", enabled: true, sectionKey: "organic-certified", viewAllHref: "/collections/organic-certified", limit: 10 },
+    { id: "combo-deals", type: "COMBO_DEALS", title: "Family Kitchen Bundles", enabled: true, viewAllHref: "/shop?flag=combo", limit: 6 },
+    { id: "just-for-you", type: "JUST_FOR_YOU", title: "Handpicked For Your Kitchen", enabled: true, viewAllHref: "/shop", limit: 10 },
+    { id: "testimonials", type: "TESTIMONIALS", title: "Loved by Bangladeshi Families", enabled: true },
   ],
   insideDhakaShipping: 60,
   outsideDhakaShipping: 120,
@@ -67,7 +67,7 @@ const FALLBACK_SETTINGS: StoreSettings = {
   ageVerificationText: "Please confirm you are 18 years or older to continue browsing this storefront.",
   signupPopupEnabled: false,
   signupPopupTitle: "Welcome Gift: 10% OFF!",
-  signupPopupText: "Enjoy 10% off your first order at GhorerBazar.",
+  signupPopupText: "Enjoy 10% off your first order at Adi Swad.",
   signupCouponCode: "WELCOME10",
   codEnabled: true,
   bkashEnabled: true,
@@ -144,7 +144,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const refreshBootstrap = useCallback(async () => {
     try {
       const data = await apiRequest<{ success: boolean } & BootstrapData>("/api/storefront/bootstrap");
-      setBootstrap(data);
+      setBootstrap(normalizeBootstrapBrandData(data));
     } catch {
       // keep fallback theme if offline
     }
@@ -153,21 +153,21 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   // Apply dynamic CSS custom properties & attach window.TrackingManager
   useEffect(() => {
     const root = document.documentElement;
-    root.style.setProperty("--primary-color", settings.primaryColor || "#f48721");
-    root.style.setProperty("--secondary-color", settings.secondaryColor || "#041f1e");
-    root.style.setProperty("--canvas-color", settings.canvasColor || "#FBF9F5");
-    root.style.setProperty("--title-color", settings.titleColor || "#222831");
-    root.style.setProperty("--success-color", settings.successColor || "#34be82");
-    root.style.setProperty("--alert-color", settings.alertColor || "#ff1818");
-    root.style.setProperty("--warning-color", settings.warningColor || "#f8b400");
+    root.style.setProperty("--primary-color", settings.primaryColor || BRAND.colors.primary);
+    root.style.setProperty("--secondary-color", settings.secondaryColor || BRAND.colors.secondary);
+    root.style.setProperty("--canvas-color", settings.canvasColor || BRAND.colors.canvas);
+    root.style.setProperty("--title-color", settings.titleColor || BRAND.colors.title);
+    root.style.setProperty("--success-color", settings.successColor || BRAND.colors.success);
+    root.style.setProperty("--alert-color", settings.alertColor || BRAND.colors.alert);
+    root.style.setProperty("--warning-color", settings.warningColor || BRAND.colors.warning);
     attachGlobalTrackingManager(settings.capiEnabled !== false);
 
     // Live-inject custom CSS from Visual Studio / Settings
-    let styleEl = document.getElementById("gb-custom-css") as HTMLStyleElement | null;
+    let styleEl = document.getElementById("adiswad-custom-css") as HTMLStyleElement | null;
     if (settings.customCss?.trim()) {
       if (!styleEl) {
         styleEl = document.createElement("style");
-        styleEl.id = "gb-custom-css";
+        styleEl.id = "adiswad-custom-css";
         document.head.appendChild(styleEl);
       }
       styleEl.textContent = settings.customCss;
@@ -179,12 +179,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   // Dynamically mount REVE Chat widget if explicitly enabled in Admin Settings
   useEffect(() => {
     if (!settings.reveChatEnabled || !settings.reveChatAccountId) return;
-    if (document.getElementById("gb-revechat-script")) return;
+    if (document.getElementById("adiswad-revechat-script")) return;
     const w = window as unknown as Record<string, unknown>;
     w.__revechat_account = settings.reveChatAccountId;
     w.__revechat_version = 2;
     const rc = document.createElement("script");
-    rc.id = "gb-revechat-script";
+    rc.id = "adiswad-revechat-script";
     rc.type = "text/javascript";
     rc.async = true;
     rc.src = `https://static.revechat.com/widget/scripts/new-livechat.js?${Date.now()}`;
@@ -193,12 +193,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
-      const savedCart = localStorage.getItem("gb_cart_v1");
+      const savedCart = localStorage.getItem("adiswad_cart_v1") || localStorage.getItem("gb_cart_v1");
       if (savedCart) setCart(JSON.parse(savedCart));
-      const savedWish = localStorage.getItem("gb_wishlist_local");
+      const savedWish = localStorage.getItem("adiswad_wishlist_local") || localStorage.getItem("gb_wishlist_local");
       if (savedWish) setWishlistIds(JSON.parse(savedWish));
-      const savedToken = localStorage.getItem("gb_auth_token");
-      const savedUser = localStorage.getItem("gb_auth_user");
+      const savedToken = localStorage.getItem("adiswad_auth_token") || localStorage.getItem("gb_auth_token");
+      const savedUser = localStorage.getItem("adiswad_auth_user") || localStorage.getItem("gb_auth_user");
       if (savedToken && savedUser) {
         setToken(savedToken);
         setUser(JSON.parse(savedUser));
@@ -213,7 +213,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!hydrated) return;
     try {
-      localStorage.setItem("gb_cart_v1", JSON.stringify(cart));
+      localStorage.setItem("adiswad_cart_v1", JSON.stringify(cart));
     } catch {}
   }, [cart, hydrated]);
 
@@ -222,7 +222,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     apiRequest<{ success: boolean; user: UserProfile }>("/api/auth/me", { token })
       .then((res) => {
         setUser(res.user);
-        localStorage.setItem("gb_auth_user", JSON.stringify(res.user));
+        localStorage.setItem("adiswad_auth_user", JSON.stringify(res.user));
         return apiRequest<{ success: boolean; items: Product[] }>("/api/wishlist", { token });
       })
       .then((w) => {
@@ -388,14 +388,16 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const setAuthSession = useCallback((newToken: string, newUser: UserProfile) => {
     setToken(newToken);
     setUser(newUser);
-    localStorage.setItem("gb_auth_token", newToken);
-    localStorage.setItem("gb_auth_user", JSON.stringify(newUser));
+    localStorage.setItem("adiswad_auth_token", newToken);
+    localStorage.setItem("adiswad_auth_user", JSON.stringify(newUser));
   }, []);
 
   const logout = useCallback(() => {
     apiRequest("/api/auth/logout", { method: "POST" }).catch(() => {});
     setToken(null);
     setUser(null);
+    localStorage.removeItem("adiswad_auth_token");
+    localStorage.removeItem("adiswad_auth_user");
     localStorage.removeItem("gb_auth_token");
     localStorage.removeItem("gb_auth_user");
     showToast("Signed out", "info");
@@ -428,7 +430,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       setWishlistIds((prev) => {
         const exists = prev.includes(productId);
         const next = exists ? prev.filter((id) => id !== productId) : [...prev, productId];
-        localStorage.setItem("gb_wishlist_local", JSON.stringify(next));
+        localStorage.setItem("adiswad_wishlist_local", JSON.stringify(next));
         showToast(exists ? "Removed from Wishlist" : "Saved to Wishlist", "info");
         return next;
       });

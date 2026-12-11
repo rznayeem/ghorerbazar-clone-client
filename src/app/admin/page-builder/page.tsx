@@ -145,12 +145,12 @@ interface PageSnapshotRecord {
 
 const COLOR_SWATCHES = [
   "#ffffff",
-  "#FBF9F5",
-  "#FFF2EA",
-  "#fde3cc",
-  "#041f1e",
-  "#222831",
-  "#f48721",
+  "#FDF6EE",
+  "#FFF4EB",
+  "#FFD9BD",
+  "#1e1e1e",
+  "#2a2725",
+  "#ff9149",
   "#168755",
   "#0f172a",
   "#fef3c7",
@@ -158,37 +158,39 @@ const COLOR_SWATCHES = [
 
 const GRADIENT_PRESETS: { label: string; value: string }[] = [
   { label: "None", value: "" },
-  { label: "Emerald Royal", value: "linear-gradient(135deg, #041f1e 0%, #065f46 100%)" },
-  { label: "Saffron Harvest", value: "linear-gradient(135deg, #f48721 0%, #ea580c 100%)" },
-  { label: "Warm Honey Cream", value: "linear-gradient(135deg, #FFF2EA 0%, #fde3cc 100%)" },
+  { label: "Adi Swad Obsidian", value: "linear-gradient(135deg, #1e1e1e 0%, #2d2b29 100%)" },
+  { label: "Adi Swad Saffron", value: "linear-gradient(135deg, #ff9149 0%, #e6762e 100%)" },
+  { label: "Warm Honey Cream", value: "linear-gradient(135deg, #FFF4EB 0%, #FFD9BD 100%)" },
   { label: "Midnight Luxury", value: "linear-gradient(135deg, #0f172a 0%, #1e293b 100%)" },
   { label: "Soft Meadow", value: "linear-gradient(135deg, #ecfdf5 0%, #fef3c7 100%)" },
 ];
 
 const STOCK_MEDIA_LIBRARY = [
-  { label: "Organic Dark Hero", url: "/media/banners/v4WL81794205199-dark-1000x400.png" },
-  { label: "Black Seed Honey Hero", url: "/media/banners/y7Wvj1794204237-light-1000x400.png" },
-  { label: "Pure Groceries Hero", url: "/media/banners/mM4zY1791177103-light-1000x400.jpg" },
-  { label: "Honey Combo Promo", url: "/media/banners/IVSLi1794206372-500x410.jpg" },
-  { label: "Shosti Wide Banner", url: "/media/banners/KQlqd1788006502-4000x1039.jpeg" },
+  { label: "Adi Swad Mustard Oil & Ghee Hero", url: "/media/banners/adi-swad-hero-organic-1000x400.png" },
+  { label: "Adi Swad Raw Natural Honey Hero", url: "/media/banners/adi-swad-hero-honey-1000x400.png" },
+  { label: "Adi Swad Heritage Pantry Hero", url: "/media/banners/adi-swad-hero-main-1000x400.jpg" },
+  { label: "Adi Swad Family Kitchen Combo", url: "/media/banners/adi-swad-side-promo-500x410.jpg" },
+  { label: "Adi Swad Heritage Story Banner", url: "/media/banners/adi-swad-mid-showcase.jpg" },
+  { label: "Adi Swad Logo (আদি স্বাদ)", url: "/media/logos/adi-swad-logo.png" },
+  { label: "Adi Swad Dark-Surface Badge Logo", url: "/media/logos/adi-swad-logo-dark.png" },
   { label: "Mustard Oil Jar", url: "/media/products/vkVdH1767248022.jpg" },
   { label: "Gawa Ghee Jar", url: "/media/products/YPsni1793513651-light-1000x1000.jpg" },
 ];
 
 const THEME_PRESETS = [
   {
-    name: "GhorerBazar Official",
-    primary: "#f48721",
-    secondary: "#041f1e",
-    canvas: "#FBF9F5",
+    name: "Adi Swad Official (আদি স্বাদ)",
+    primary: "#ff9149",
+    secondary: "#1e1e1e",
+    canvas: "#FDF6EE",
     headerStyle: "style-7",
     cardStyle: "style-6",
-    footerStyle: "style-3",
+    footerStyle: "style-1",
   },
   {
     name: "Ramadan Royal Gold",
     primary: "#d97706",
-    secondary: "#064e3b",
+    secondary: "#1e1e1e",
     canvas: "#fffbeb",
     headerStyle: "style-7",
     cardStyle: "style-4",
@@ -197,7 +199,7 @@ const THEME_PRESETS = [
   {
     name: "Clean Modern Organic",
     primary: "#15803d",
-    secondary: "#111827",
+    secondary: "#1e1e1e",
     canvas: "#ffffff",
     headerStyle: "style-5",
     cardStyle: "style-4",
@@ -301,7 +303,7 @@ export default function AdminVisualPageBuilder() {
     subtitle: "",
     heroImage: "/media/banners/y7Wvj1794204237-light-1000x400.png",
     productId: "",
-    themeColor: "#f48721",
+    themeColor: "#ff9149",
     benefitsText: "100% Lab-Tested Organic Purity\nFast 64-District Cash on Delivery\n7-Day Happy Return Guarantee",
   });
 
@@ -405,7 +407,7 @@ export default function AdminVisualPageBuilder() {
                 title: found.title,
                 htmlContent: found.content || `<p>Welcome to ${found.title}.</p>`,
                 bgColor: "#ffffff",
-                textColor: "#222831",
+                textColor: "#1e1e1e",
                 containerWidth: "narrow",
                 borderRadius: 18,
                 enabled: true,
@@ -872,24 +874,24 @@ export default function AdminVisualPageBuilder() {
             type="button"
             onClick={() => setLeftOpen((v) => !v)}
             title={leftOpen ? "Hide Navigator" : "Show Navigator"}
-            className="p-2 rounded-lg border border-gray-200 hover:border-[#f48721] text-gray-600"
+            className="p-2 rounded-lg border border-gray-200 hover:border-[#ff9149] text-gray-600"
           >
             {leftOpen ? <PanelLeftClose className="w-4 h-4" /> : <PanelLeftOpen className="w-4 h-4" />}
           </button>
 
-          <div className="flex items-center gap-1.5 bg-[#FBF9F5] border border-gray-300 rounded-xl px-2.5 py-1.5">
+          <div className="flex items-center gap-1.5 bg-[#FDF6EE] border border-gray-300 rounded-xl px-2.5 py-1.5">
             {activeTarget === "home" ? (
-              <Home className="w-4 h-4 text-[#f48721]" />
+              <Home className="w-4 h-4 text-[#ff9149]" />
             ) : activeTarget === "campaigns" ? (
-              <Rocket className="w-4 h-4 text-[#f48721]" />
+              <Rocket className="w-4 h-4 text-[#ff9149]" />
             ) : (
-              <FileText className="w-4 h-4 text-[#f48721]" />
+              <FileText className="w-4 h-4 text-[#ff9149]" />
             )}
             <span className="text-[11px] font-bold text-gray-500">Editing:</span>
             <select
               value={activeTarget}
               onChange={(e) => selectTargetPage(e.target.value)}
-              className="bg-transparent text-xs font-extrabold text-[#222831] focus:outline-none pr-2 cursor-pointer"
+              className="bg-transparent text-xs font-extrabold text-[#1e1e1e] focus:outline-none pr-2 cursor-pointer"
             >
               <option value="home">🏠 Home Page (/)</option>
               <optgroup label="Storefront Pages (/page/...)">
@@ -931,7 +933,7 @@ export default function AdminVisualPageBuilder() {
                   type="button"
                   onClick={() => setViewport(vp)}
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-bold inline-flex items-center gap-1 transition ${
-                    viewport === vp ? "bg-white text-[#f48721] shadow-xs" : "text-gray-500 hover:text-[#222831]"
+                    viewport === vp ? "bg-white text-[#ff9149] shadow-xs" : "text-gray-500 hover:text-[#1e1e1e]"
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -946,7 +948,7 @@ export default function AdminVisualPageBuilder() {
               className={`px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition ${
                 customerPreview
                   ? "bg-emerald-600 text-white border-emerald-600"
-                  : "bg-white text-gray-700 border-gray-300 hover:border-[#f48721]"
+                  : "bg-white text-gray-700 border-gray-300 hover:border-[#ff9149]"
               }`}
             >
               <Eye className="w-3.5 h-3.5" /> {customerPreview ? "Exit Preview" : "Customer View"}
@@ -981,9 +983,9 @@ export default function AdminVisualPageBuilder() {
             href={liveUrl}
             target="_blank"
             rel="noreferrer"
-            className="px-3 py-2 rounded-lg border border-gray-300 bg-white text-xs font-bold text-[#222831] hover:border-[#f48721] inline-flex items-center gap-1.5"
+            className="px-3 py-2 rounded-lg border border-gray-300 bg-white text-xs font-bold text-[#1e1e1e] hover:border-[#ff9149] inline-flex items-center gap-1.5"
           >
-            <ExternalLink className="w-3.5 h-3.5 text-[#f48721]" /> View Live
+            <ExternalLink className="w-3.5 h-3.5 text-[#ff9149]" /> View Live
           </a>
           {activeTarget !== "campaigns" && (
             <Button variant="primary" icon={Save} disabled={saving} onClick={handlePublish}>
@@ -995,9 +997,9 @@ export default function AdminVisualPageBuilder() {
 
       {/* ==================== HELPFUL TIP STRIP ==================== */}
       {activeTarget !== "campaigns" && !customerPreview && (
-        <div className="bg-[#FFF2EA] border border-[#f48721]/30 rounded-xl px-4 py-2 text-xs text-[#222831] flex flex-wrap items-center justify-between gap-2">
+        <div className="bg-[#FFF4EB] border border-[#ff9149]/30 rounded-xl px-4 py-2 text-xs text-[#1e1e1e] flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#f48721] shrink-0" />
+            <Sparkles className="w-4 h-4 text-[#ff9149] shrink-0" />
             <span>
               <strong>Everything is Editable:</strong> Click Header, Footer, any Heading/Text (select words for Bold/Color/Link toolbar), any Product Card, Category, Brand, Testimonial, or Column Widget to edit right on the page!
             </span>
@@ -1011,7 +1013,7 @@ export default function AdminVisualPageBuilder() {
         <div className="space-y-4">
           <div className="flex items-center justify-between flex-wrap gap-2 bg-white border rounded-2xl p-4">
             <div>
-              <h2 className="text-sm font-extrabold text-[#222831]">1-Step COD Ad Landing Pages (`/campaign/[slug]`)</h2>
+              <h2 className="text-sm font-extrabold text-[#1e1e1e]">1-Step COD Ad Landing Pages (`/campaign/[slug]`)</h2>
               <p className="text-xs text-gray-500">
                 Dedicated single-product Facebook / YouTube ad funnels with embedded 1-step Cash on Delivery checkout.
               </p>
@@ -1035,8 +1037,8 @@ export default function AdminVisualPageBuilder() {
                   </div>
                   <div className="p-4 space-y-3">
                     <div>
-                      <div className="font-extrabold text-sm text-[#222831]">{lp.title}</div>
-                      <div className="font-mono text-[11px] text-[#f48721]">/campaign/{lp.slug}</div>
+                      <div className="font-extrabold text-sm text-[#1e1e1e]">{lp.title}</div>
+                      <div className="font-mono text-[11px] text-[#ff9149]">/campaign/{lp.slug}</div>
                     </div>
                     <div className="grid grid-cols-3 gap-2 text-center">
                       <div className="bg-gray-50 rounded-lg p-2">
@@ -1049,7 +1051,7 @@ export default function AdminVisualPageBuilder() {
                       </div>
                       <div className="bg-gray-50 rounded-lg p-2">
                         <div className="text-[10px] text-gray-500">CVR</div>
-                        <div className="font-extrabold text-sm text-[#f48721]">{cvr}%</div>
+                        <div className="font-extrabold text-sm text-[#ff9149]">{cvr}%</div>
                       </div>
                     </div>
                     <div className="flex justify-between items-center pt-1">
@@ -1057,7 +1059,7 @@ export default function AdminVisualPageBuilder() {
                         href={`/campaign/${lp.slug}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="px-3 py-1.5 rounded-lg bg-[#041f1e] text-white font-bold inline-flex items-center gap-1"
+                        className="px-3 py-1.5 rounded-lg bg-[#1e1e1e] text-white font-bold inline-flex items-center gap-1"
                       >
                         <ExternalLink className="w-3.5 h-3.5" /> Open Funnel
                       </a>
@@ -1085,13 +1087,13 @@ export default function AdminVisualPageBuilder() {
           {leftOpen && !customerPreview && (
             <div className="xl:col-span-2 bg-white border border-gray-200 rounded-2xl p-3 space-y-2.5 text-xs sticky top-20 shadow-xs">
               <div className="flex items-center justify-between pb-2 border-b">
-                <span className="font-extrabold text-[#222831] flex items-center gap-1.5">
-                  <Layers className="w-3.5 h-3.5 text-[#f48721]" /> Navigator
+                <span className="font-extrabold text-[#1e1e1e] flex items-center gap-1.5">
+                  <Layers className="w-3.5 h-3.5 text-[#ff9149]" /> Navigator
                 </span>
                 <button
                   type="button"
                   onClick={() => setAddModalAt(sections.length)}
-                  className="text-[11px] font-extrabold text-[#f48721] hover:underline"
+                  className="text-[11px] font-extrabold text-[#ff9149] hover:underline"
                 >
                   + Add
                 </button>
@@ -1108,10 +1110,10 @@ export default function AdminVisualPageBuilder() {
                 className={`w-full p-2 rounded-xl border text-left flex items-center gap-2 transition ${
                   selectedChrome === "header"
                     ? "border-[#0d99ff] bg-blue-50/70 text-blue-950 font-extrabold"
-                    : "border-gray-200 bg-gray-50/80 hover:border-[#f48721] font-bold text-[#222831]"
+                    : "border-gray-200 bg-gray-50/80 hover:border-[#ff9149] font-bold text-[#1e1e1e]"
                 }`}
               >
-                <PanelTop className="w-3.5 h-3.5 text-[#f48721] shrink-0" />
+                <PanelTop className="w-3.5 h-3.5 text-[#ff9149] shrink-0" />
                 <span className="truncate text-[11px]">Global Header &amp; Menu</span>
               </button>
 
@@ -1141,7 +1143,7 @@ export default function AdminVisualPageBuilder() {
                         }}
                         className={`p-2 rounded-xl border cursor-pointer flex items-center gap-1.5 transition ${
                           isSecActive
-                            ? "border-[#f48721] bg-[#FFF2EA] shadow-xs"
+                            ? "border-[#ff9149] bg-[#FFF4EB] shadow-xs"
                             : sec.enabled
                               ? "border-gray-200 bg-white hover:border-gray-300"
                               : "border-dashed border-gray-300 bg-gray-50 opacity-55"
@@ -1149,7 +1151,7 @@ export default function AdminVisualPageBuilder() {
                       >
                         <GripVertical className="w-3.5 h-3.5 text-gray-400 cursor-grab shrink-0" />
                         <div className="flex-1 min-w-0">
-                          <div className="font-bold text-[#222831] truncate text-[11px]">{sec.title || sec.type}</div>
+                          <div className="font-bold text-[#1e1e1e] truncate text-[11px]">{sec.title || sec.type}</div>
                           <div className="text-[9px] font-mono text-gray-400 truncate">{sec.type}</div>
                         </div>
                         <button
@@ -1158,7 +1160,7 @@ export default function AdminVisualPageBuilder() {
                             e.stopPropagation();
                             updateSectionById(sec.id, { enabled: !sec.enabled });
                           }}
-                          className="p-1 text-gray-400 hover:text-[#f48721]"
+                          className="p-1 text-gray-400 hover:text-[#ff9149]"
                         >
                           {sec.enabled ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
                         </button>
@@ -1166,7 +1168,7 @@ export default function AdminVisualPageBuilder() {
 
                       {/* Nested Figma Layer Stack when a FREEFORM_CANVAS is selected */}
                       {isSecActive && sec.type === "FREEFORM_CANVAS" && canvasElements.length > 0 && (
-                        <div className="ml-3 pl-2 border-l-2 border-[#f48721]/40 space-y-1">
+                        <div className="ml-3 pl-2 border-l-2 border-[#ff9149]/40 space-y-1">
                           {[...canvasElements].reverse().map((el) => (
                             <div
                               key={el.id}
@@ -1226,10 +1228,10 @@ export default function AdminVisualPageBuilder() {
                 className={`w-full p-2 rounded-xl border text-left flex items-center gap-2 transition ${
                   selectedChrome === "footer"
                     ? "border-[#0d99ff] bg-blue-50/70 text-blue-950 font-extrabold"
-                    : "border-gray-200 bg-gray-50/80 hover:border-[#f48721] font-bold text-[#222831]"
+                    : "border-gray-200 bg-gray-50/80 hover:border-[#ff9149] font-bold text-[#1e1e1e]"
                 }`}
               >
-                <LayoutTemplate className="w-3.5 h-3.5 text-[#f48721] shrink-0" />
+                <LayoutTemplate className="w-3.5 h-3.5 text-[#ff9149] shrink-0" />
                 <span className="truncate text-[11px]">Global Footer &amp; Links</span>
               </button>
 
@@ -1247,8 +1249,8 @@ export default function AdminVisualPageBuilder() {
           >
             {/* Freeform Canvas Element Toolbar */}
             {!customerPreview && !selectedChrome && selectedSection?.type === "FREEFORM_CANVAS" && (
-              <div className="mb-3 bg-[#041f1e] text-white rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs shadow">
-                <span className="font-extrabold text-[#f48721] flex items-center gap-1.5">
+              <div className="mb-3 bg-[#1e1e1e] text-white rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs shadow">
+                <span className="font-extrabold text-[#ff9149] flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" /> Figma Pro Canvas — Snap guides, 8-point resize, rotate &amp; arrow nudge:
                 </span>
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -1264,7 +1266,7 @@ export default function AdminVisualPageBuilder() {
                   <button type="button" onClick={() => addCanvasElement("image")} className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 font-bold inline-flex items-center gap-1">
                     <ImageIcon className="w-3.5 h-3.5" /> + Photo
                   </button>
-                  <button type="button" onClick={() => addCanvasElement("product")} className="px-2.5 py-1 rounded-lg bg-[#f48721] hover:opacity-95 font-extrabold inline-flex items-center gap-1">
+                  <button type="button" onClick={() => addCanvasElement("product")} className="px-2.5 py-1 rounded-lg bg-[#ff9149] hover:opacity-95 font-extrabold inline-flex items-center gap-1">
                     <ShoppingBag className="w-3.5 h-3.5" /> + Live Product
                   </button>
                   <button type="button" onClick={() => addCanvasElement("rect")} className="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 font-bold inline-flex items-center gap-1" title="Add Rectangle">
@@ -1285,11 +1287,11 @@ export default function AdminVisualPageBuilder() {
               className={`${frameWidthClass} mx-auto rounded-2xl overflow-hidden shadow-2xl border border-gray-300 transition-all duration-300`}
               style={
                 {
-                  backgroundColor: settings.canvasColor || "#FBF9F5",
-                  "--primary-color": settings.primaryColor || "#f48721",
-                  "--secondary-color": settings.secondaryColor || "#041f1e",
-                  "--canvas-color": settings.canvasColor || "#FBF9F5",
-                  "--title-color": settings.titleColor || "#222831",
+                  backgroundColor: settings.canvasColor || "#FDF6EE",
+                  "--primary-color": settings.primaryColor || "#ff9149",
+                  "--secondary-color": settings.secondaryColor || "#1e1e1e",
+                  "--canvas-color": settings.canvasColor || "#FDF6EE",
+                  "--title-color": settings.titleColor || "#1e1e1e",
                 } as React.CSSProperties
               }
             >
@@ -1301,7 +1303,7 @@ export default function AdminVisualPageBuilder() {
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
                 </div>
                 <div className="px-3 py-0.5 rounded-md bg-white/10 font-mono text-[11px] text-white">
-                  ghorerbazar.com{liveUrl}
+                  adiswad.com{liveUrl}
                 </div>
                 <div className="flex items-center gap-2">
                   <button
@@ -1310,7 +1312,7 @@ export default function AdminVisualPageBuilder() {
                       setSelectedChrome("header");
                       setInspectorTab("content");
                     }}
-                    className="text-[10px] font-bold text-[#f48721] hover:underline"
+                    className="text-[10px] font-bold text-[#ff9149] hover:underline"
                   >
                     Edit Header
                   </button>
@@ -1321,7 +1323,7 @@ export default function AdminVisualPageBuilder() {
                       setSelectedChrome("footer");
                       setInspectorTab("content");
                     }}
-                    className="text-[10px] font-bold text-[#f48721] hover:underline"
+                    className="text-[10px] font-bold text-[#ff9149] hover:underline"
                   >
                     Edit Footer
                   </button>
@@ -1651,7 +1653,7 @@ export default function AdminVisualPageBuilder() {
                                 <Field label="Color">
                                   <input
                                     type="color"
-                                    value={selectedCanvasElement.color || "#222831"}
+                                    value={selectedCanvasElement.color || "#1e1e1e"}
                                     onChange={(e) => updateCanvasElement({ color: e.target.value })}
                                     className="w-full h-9 rounded border cursor-pointer"
                                   />
@@ -1717,7 +1719,7 @@ export default function AdminVisualPageBuilder() {
                                 value={
                                   selectedCanvasElement.fill && selectedCanvasElement.fill.startsWith("#")
                                     ? selectedCanvasElement.fill
-                                    : "#f48721"
+                                    : "#ff9149"
                                 }
                                 onChange={(e) => updateCanvasElement({ fill: e.target.value })}
                                 className="w-full h-8 rounded border cursor-pointer"
@@ -1883,7 +1885,7 @@ export default function AdminVisualPageBuilder() {
                                 max={520}
                                 value={selectedColumnWidgetInfo.widget.height || 220}
                                 onChange={(e) => updateSelectedColumnWidget({ height: Number(e.target.value) })}
-                                className="w-full accent-[#f48721]"
+                                className="w-full accent-[#ff9149]"
                               />
                             </Field>
                           )}
@@ -1974,7 +1976,7 @@ export default function AdminVisualPageBuilder() {
 
                           {/* CUSTOM_COLUMNS Row Layout Selector */}
                           {selectedSection.type === "CUSTOM_COLUMNS" && (
-                            <div className="space-y-3 p-3 rounded-xl bg-[#FFF2EA]/60 border border-[#f48721]/30">
+                            <div className="space-y-3 p-3 rounded-xl bg-[#FFF4EB]/60 border border-[#ff9149]/30">
                               <Field label="Column Split Layout">
                                 <select
                                   value={selectedSection.columnLayout || "50-50"}
@@ -2002,7 +2004,7 @@ export default function AdminVisualPageBuilder() {
                                   step={4}
                                   value={selectedSection.columnGap ?? 24}
                                   onChange={(e) => updateSelected({ columnGap: Number(e.target.value) })}
-                                  className="w-full accent-[#f48721]"
+                                  className="w-full accent-[#ff9149]"
                                 />
                               </Field>
                               <p className="text-[11px] text-gray-600">
@@ -2047,7 +2049,7 @@ export default function AdminVisualPageBuilder() {
                                   />
                                 </div>
                                 <div className="flex gap-1.5">
-                                  <label className="flex-1 py-2 px-3 rounded-lg bg-[#041f1e] text-white font-bold cursor-pointer inline-flex items-center justify-center gap-1.5">
+                                  <label className="flex-1 py-2 px-3 rounded-lg bg-[#1e1e1e] text-white font-bold cursor-pointer inline-flex items-center justify-center gap-1.5">
                                     <Upload className="w-3.5 h-3.5" /> Upload Photo
                                     <input
                                       type="file"
@@ -2101,13 +2103,13 @@ export default function AdminVisualPageBuilder() {
                                     step={15}
                                     value={selectedSection.heroHeight || 355}
                                     onChange={(e) => updateSelected({ heroHeight: Number(e.target.value) })}
-                                    className="w-full accent-[#f48721] mt-2"
+                                    className="w-full accent-[#ff9149] mt-2"
                                   />
                                 </Field>
                               </div>
 
                               <div className="flex items-center justify-between pt-1 border-t">
-                                <span className="font-extrabold text-[#222831]">Slider Slides</span>
+                                <span className="font-extrabold text-[#1e1e1e]">Slider Slides</span>
                                 <Button
                                   variant="secondary"
                                   size="sm"
@@ -2222,7 +2224,7 @@ export default function AdminVisualPageBuilder() {
                               {/* Side Promo Banner Manager */}
                               {selectedSection.heroLayout !== "full" && (
                                 <div className="pt-2 border-t space-y-2">
-                                  <span className="font-extrabold text-[#222831] block">Right Side Promo Card</span>
+                                  <span className="font-extrabold text-[#1e1e1e] block">Right Side Promo Card</span>
                                   <div className="flex items-center gap-2">
                                     <SafeImage
                                       src={selectedSection.sideBanner?.imageUrl || catalogSnapshot.heroSide.desktopImage}
@@ -2370,7 +2372,7 @@ export default function AdminVisualPageBuilder() {
                                     body: JSON.stringify({
                                       name: nm.trim(),
                                       slug: `${sl}-${Date.now().toString(36).slice(-3)}`,
-                                      logo: "/media/logos/qJaKf1768887846.png",
+                                      logo: "/media/logos/adi-swad-logo.png",
                                       isFeatured: true,
                                       isActive: true,
                                     }),
@@ -2604,7 +2606,7 @@ export default function AdminVisualPageBuilder() {
                               )}
 
                               <div className="flex items-center justify-between">
-                                <span className="font-extrabold text-[#222831]">
+                                <span className="font-extrabold text-[#1e1e1e]">
                                   {selectedSection.type === "FAQ_ACCORDION" ? "Questions & Answers" : "Cards / Items"} (
                                   {(selectedSection.items || []).length})
                                 </span>
@@ -2778,7 +2780,7 @@ export default function AdminVisualPageBuilder() {
                                   max={160}
                                   value={selectedSection.minHeight || 36}
                                   onChange={(e) => updateSelected({ minHeight: Number(e.target.value) })}
-                                  className="w-full accent-[#f48721]"
+                                  className="w-full accent-[#ff9149]"
                                 />
                               </Field>
                               <div className="grid grid-cols-2 gap-2">
@@ -2806,7 +2808,7 @@ export default function AdminVisualPageBuilder() {
 
                           {selectedSection.type === "FREEFORM_CANVAS" && (
                             <div className="p-3 rounded-xl bg-orange-50/70 border border-orange-200 space-y-2.5">
-                              <div className="font-extrabold text-[#222831]">Figma Artboard Settings</div>
+                              <div className="font-extrabold text-[#1e1e1e]">Figma Artboard Settings</div>
                               <div className="grid grid-cols-2 gap-2">
                                 <Field label="Desktop Height (px)">
                                   <input
@@ -2862,7 +2864,7 @@ export default function AdminVisualPageBuilder() {
                   <div className="space-y-4">
                     {/* Typography Controls */}
                     <div className="space-y-2.5 pb-3 border-b">
-                      <div className="text-[11px] font-extrabold text-[#222831]">Typography &amp; Font</div>
+                      <div className="text-[11px] font-extrabold text-[#1e1e1e]">Typography &amp; Font</div>
                       <Field label="Section Font Family">
                         <select
                           value={selectedSection.fontFamily || ""}
@@ -2885,7 +2887,7 @@ export default function AdminVisualPageBuilder() {
                             max={56}
                             value={selectedSection.headingSize || 24}
                             onChange={(e) => updateSelected({ headingSize: Number(e.target.value) })}
-                            className="w-full accent-[#f48721]"
+                            className="w-full accent-[#ff9149]"
                           />
                         </Field>
                         <Field label={`Subtitle Size: ${selectedSection.subtitleSize || "Auto"}`}>
@@ -2895,7 +2897,7 @@ export default function AdminVisualPageBuilder() {
                             max={24}
                             value={selectedSection.subtitleSize || 14}
                             onChange={(e) => updateSelected({ subtitleSize: Number(e.target.value) })}
-                            className="w-full accent-[#f48721]"
+                            className="w-full accent-[#ff9149]"
                           />
                         </Field>
                       </div>
@@ -2941,7 +2943,7 @@ export default function AdminVisualPageBuilder() {
                       <Field label="Text Color">
                         <input
                           type="color"
-                          value={selectedSection.textColor || "#222831"}
+                          value={selectedSection.textColor || "#1e1e1e"}
                           onChange={(e) => updateSelected({ textColor: e.target.value })}
                           className="w-full h-9 rounded-lg border cursor-pointer"
                         />
@@ -2986,7 +2988,7 @@ export default function AdminVisualPageBuilder() {
                             onClick={() => updateSelected({ alignment: al })}
                             className={`py-1.5 rounded-lg border font-bold inline-flex items-center justify-center gap-1 ${
                               (selectedSection.alignment || "left") === al
-                                ? "border-[#f48721] bg-[#FFF2EA] text-[#f48721]"
+                                ? "border-[#ff9149] bg-[#FFF4EB] text-[#ff9149]"
                                 : "border-gray-200 text-gray-600"
                             }`}
                           >
@@ -3005,7 +3007,7 @@ export default function AdminVisualPageBuilder() {
                           step={4}
                           value={selectedSection.paddingTop ?? selectedSection.paddingY ?? 16}
                           onChange={(e) => updateSelected({ paddingTop: Number(e.target.value) })}
-                          className="w-full accent-[#f48721]"
+                          className="w-full accent-[#ff9149]"
                         />
                       </Field>
                       <Field label={`Bottom Padding: ${selectedSection.paddingBottom ?? selectedSection.paddingY ?? 16}px`}>
@@ -3016,7 +3018,7 @@ export default function AdminVisualPageBuilder() {
                           step={4}
                           value={selectedSection.paddingBottom ?? selectedSection.paddingY ?? 16}
                           onChange={(e) => updateSelected({ paddingBottom: Number(e.target.value) })}
-                          className="w-full accent-[#f48721]"
+                          className="w-full accent-[#ff9149]"
                         />
                       </Field>
                     </div>
@@ -3030,7 +3032,7 @@ export default function AdminVisualPageBuilder() {
                           step={2}
                           value={selectedSection.borderRadius ?? 16}
                           onChange={(e) => updateSelected({ borderRadius: Number(e.target.value) })}
-                          className="w-full accent-[#f48721]"
+                          className="w-full accent-[#ff9149]"
                         />
                       </Field>
                       <Field label="Box Shadow">
@@ -3083,10 +3085,10 @@ export default function AdminVisualPageBuilder() {
               {inspectorTab === "theme" && (
                 <div className="space-y-4">
                   {activeTarget.startsWith("page:") && (
-                    <div className="p-3.5 rounded-xl bg-[#FFF2EA]/60 border border-[#f48721]/30 space-y-2.5">
-                      <div className="font-extrabold text-[#222831] flex items-center justify-between">
+                    <div className="p-3.5 rounded-xl bg-[#FFF4EB]/60 border border-[#ff9149]/30 space-y-2.5">
+                      <div className="font-extrabold text-[#1e1e1e] flex items-center justify-between">
                         <span className="inline-flex items-center gap-1">
-                          <Globe className="w-3.5 h-3.5 text-[#f48721]" /> Page Info &amp; Google SEO
+                          <Globe className="w-3.5 h-3.5 text-[#ff9149]" /> Page Info &amp; Google SEO
                         </span>
                         <Button variant="danger" size="sm" icon={Trash2} onClick={handleDeleteCurrentPage}>
                           Delete Page
@@ -3129,7 +3131,7 @@ export default function AdminVisualPageBuilder() {
                   )}
 
                   <div className="space-y-1.5">
-                    <div className="font-extrabold text-[#222831]">1-Click Website Theme Presets</div>
+                    <div className="font-extrabold text-[#1e1e1e]">1-Click Website Theme Presets</div>
                     {THEME_PRESETS.map((pr) => (
                       <button
                         key={pr.name}
@@ -3145,9 +3147,9 @@ export default function AdminVisualPageBuilder() {
                             footerStyle: pr.footerStyle,
                           }))
                         }
-                        className="w-full p-2.5 rounded-xl border hover:border-[#f48721] text-left flex items-center justify-between"
+                        className="w-full p-2.5 rounded-xl border hover:border-[#ff9149] text-left flex items-center justify-between"
                       >
-                        <span className="font-bold text-[#222831]">{pr.name}</span>
+                        <span className="font-bold text-[#1e1e1e]">{pr.name}</span>
                         <span className="flex gap-1">
                           <span className="w-4 h-4 rounded-full border" style={{ backgroundColor: pr.primary }} />
                           <span className="w-4 h-4 rounded-full border" style={{ backgroundColor: pr.secondary }} />
@@ -3185,14 +3187,14 @@ export default function AdminVisualPageBuilder() {
 
                   {/* Global Product Card Design & Button Text */}
                   <div className="space-y-2.5 pt-2 border-t">
-                    <div className="font-extrabold text-[#222831]">Global Product Card Design</div>
+                    <div className="font-extrabold text-[#1e1e1e]">Global Product Card Design</div>
                     <Field label="Product Card Frame Style">
                       <select
                         value={settings.cardStyle || "style-6"}
                         onChange={(e) => setSettings((s) => ({ ...s, cardStyle: e.target.value }))}
                         className={inputClass}
                       >
-                        <option value="style-6">GhorerBazar Signature Outlined (Style 6)</option>
+                        <option value="style-6">Adi Swad Signature Outlined (Style 6)</option>
                         <option value="style-4">Modern Elevated Soft Shadow (Style 4)</option>
                         <option value="style-2">Minimal Clean Border (Style 2)</option>
                       </select>
@@ -3223,22 +3225,22 @@ export default function AdminVisualPageBuilder() {
                     onClick={() =>
                       setSettings((s) => ({
                         ...s,
-                        primaryColor: "#f48721",
-                        secondaryColor: "#041f1e",
-                        canvasColor: "#FBF9F5",
+                        primaryColor: "#ff9149",
+                        secondaryColor: "#1e1e1e",
+                        canvasColor: "#FDF6EE",
                         headerStyle: "style-7",
                         cardStyle: "style-6",
                         footerStyle: "style-3",
                       }))
                     }
                   >
-                    Reset Official GhorerBazar Colors
+                    Reset Official Adi Swad Colors
                   </Button>
 
                   {/* Backup Snapshots */}
                   <div className="pt-3 border-t space-y-2">
-                    <div className="font-extrabold text-[#222831] flex items-center gap-1">
-                      <History className="w-3.5 h-3.5 text-[#f48721]" /> Page Version Backups
+                    <div className="font-extrabold text-[#1e1e1e] flex items-center gap-1">
+                      <History className="w-3.5 h-3.5 text-[#ff9149]" /> Page Version Backups
                     </div>
                     <div className="flex gap-1.5">
                       <input
@@ -3292,7 +3294,7 @@ export default function AdminVisualPageBuilder() {
               type="button"
               onClick={() => setAddCatFilter("all")}
               className={`px-3 py-1.5 rounded-lg font-bold ${
-                addCatFilter === "all" ? "bg-[#041f1e] text-white" : "bg-gray-100 text-gray-700"
+                addCatFilter === "all" ? "bg-[#1e1e1e] text-white" : "bg-gray-100 text-gray-700"
               }`}
             >
               All Blocks ({VISUAL_BLOCK_CATALOG.length})
@@ -3303,7 +3305,7 @@ export default function AdminVisualPageBuilder() {
                 type="button"
                 onClick={() => setAddCatFilter(c.id)}
                 className={`px-3 py-1.5 rounded-lg font-bold ${
-                  addCatFilter === c.id ? "bg-[#041f1e] text-white" : "bg-gray-100 text-gray-700"
+                  addCatFilter === c.id ? "bg-[#1e1e1e] text-white" : "bg-gray-100 text-gray-700"
                 }`}
               >
                 {c.label}
@@ -3317,12 +3319,12 @@ export default function AdminVisualPageBuilder() {
                 key={block.type}
                 type="button"
                 onClick={() => insertBlock(block.factory, addModalAt ?? undefined)}
-                className="p-4 rounded-2xl border border-gray-200 hover:border-[#f48721] hover:bg-[#FFF2EA]/60 text-left flex flex-col justify-between gap-3 transition group"
+                className="p-4 rounded-2xl border border-gray-200 hover:border-[#ff9149] hover:bg-[#FFF4EB]/60 text-left flex flex-col justify-between gap-3 transition group"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-extrabold text-sm text-[#222831] group-hover:text-[#c2410c]">{block.label}</span>
-                    <Plus className="w-4 h-4 text-[#f48721] shrink-0" />
+                    <span className="font-extrabold text-sm text-[#1e1e1e] group-hover:text-[#b84e0a]">{block.label}</span>
+                    <Plus className="w-4 h-4 text-[#ff9149] shrink-0" />
                   </div>
                   <p className="text-[11px] text-gray-500 mt-1 leading-relaxed">{block.desc}</p>
                 </div>
@@ -3403,10 +3405,10 @@ export default function AdminVisualPageBuilder() {
                       setNewPageForm((f) => ({ ...f, templateId: tpl.id, groupName: tpl.defaultGroup }))
                     }
                     className={`p-3 rounded-xl border text-left transition ${
-                      active ? "border-[#f48721] bg-[#FFF2EA] ring-1 ring-[#f48721]" : "border-gray-200 hover:border-gray-300"
+                      active ? "border-[#ff9149] bg-[#FFF4EB] ring-1 ring-[#ff9149]" : "border-gray-200 hover:border-gray-300"
                     }`}
                   >
-                    <div className="font-extrabold text-[#222831]">{tpl.name}</div>
+                    <div className="font-extrabold text-[#1e1e1e]">{tpl.name}</div>
                     <div className="text-[11px] text-gray-500 mt-0.5">{tpl.desc}</div>
                   </button>
                 );
@@ -3424,7 +3426,7 @@ export default function AdminVisualPageBuilder() {
         title="Choose Photo From Store Media Library or Upload"
       >
         <div className="space-y-4 text-xs">
-          <label className="w-full py-3 rounded-xl border-2 border-dashed border-[#f48721] bg-[#FFF2EA]/50 text-[#c2410c] font-extrabold cursor-pointer flex items-center justify-center gap-2 hover:bg-[#FFF2EA]">
+          <label className="w-full py-3 rounded-xl border-2 border-dashed border-[#ff9149] bg-[#FFF4EB]/50 text-[#b84e0a] font-extrabold cursor-pointer flex items-center justify-center gap-2 hover:bg-[#FFF4EB]">
             <Upload className="w-4 h-4" /> Upload New Image From Your Computer
             <input
               type="file"
@@ -3452,11 +3454,11 @@ export default function AdminVisualPageBuilder() {
                   mediaPickerCallback?.(m.url);
                   setMediaPickerCallback(null);
                 }}
-                className="rounded-xl border border-gray-200 hover:border-[#f48721] overflow-hidden text-left group"
+                className="rounded-xl border border-gray-200 hover:border-[#ff9149] overflow-hidden text-left group"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={resolveImageUrl(m.url)} alt={m.label} className="w-full h-24 object-cover" />
-                <div className="p-2 font-semibold truncate text-[11px] group-hover:text-[#f48721]">{m.label}</div>
+                <div className="p-2 font-semibold truncate text-[11px] group-hover:text-[#ff9149]">{m.label}</div>
               </button>
             ))}
           </div>

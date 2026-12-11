@@ -50,7 +50,7 @@ export function Drawer({
       >
         <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-gray-100">
           <div className="min-w-0">
-            <div className="text-base font-extrabold text-[#222831] truncate">{title}</div>
+            <div className="text-base font-extrabold text-[#1e1e1e] truncate">{title}</div>
             {subtitle && <div className="text-xs text-gray-500 mt-0.5">{subtitle}</div>}
           </div>
           <div className="flex items-center gap-2 shrink-0">
@@ -120,7 +120,7 @@ export function Modal({
       <div className="absolute inset-0 bg-black/45" onClick={onClose} />
       <div className={`relative w-full ${w} bg-white rounded-2xl shadow-2xl flex flex-col max-h-[90vh]`}>
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-gray-100">
-          <div className="text-sm font-extrabold text-[#222831]">{title}</div>
+          <div className="text-sm font-extrabold text-[#1e1e1e]">{title}</div>
           <button type="button" onClick={onClose} className="p-1 rounded-lg hover:bg-gray-100 text-gray-500">
             <X className="w-4 h-4" />
           </button>
@@ -185,13 +185,13 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
             <div className="flex items-start gap-3">
               <div
                 className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-                  opts.tone === "danger" ? "bg-rose-50 text-rose-600" : "bg-orange-50 text-[#f48721]"
+                  opts.tone === "danger" ? "bg-rose-50 text-rose-600" : "bg-orange-50 text-[#ff9149]"
                 }`}
               >
                 <AlertTriangle className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <div className="text-sm font-extrabold text-[#222831]">{opts.title}</div>
+                <div className="text-sm font-extrabold text-[#1e1e1e]">{opts.title}</div>
                 {opts.description && <div className="text-xs text-gray-500 mt-1 leading-relaxed">{opts.description}</div>}
               </div>
             </div>
@@ -208,7 +208,7 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
                 autoFocus
                 onClick={() => close(true)}
                 className={`px-3.5 py-2 rounded-lg text-xs font-extrabold text-white ${
-                  opts.tone === "danger" ? "bg-rose-600 hover:bg-rose-700" : "bg-[#f48721] hover:bg-[#e07614]"
+                  opts.tone === "danger" ? "bg-rose-600 hover:bg-rose-700" : "bg-[#ff9149] hover:bg-[#e6762e]"
                 }`}
               >
                 {opts.confirmText || "Confirm"}

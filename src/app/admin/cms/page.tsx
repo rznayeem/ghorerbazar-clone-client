@@ -176,14 +176,14 @@ export default function AdminCmsPage() {
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
           <div className="xl:col-span-3 bg-white border border-gray-200 rounded-2xl divide-y max-h-[700px] overflow-y-auto shadow-xs">
             <div className="p-3.5 flex items-center justify-between bg-gray-50">
-              <span className="font-extrabold text-xs text-[#222831]">Storefront Documents</span>
+              <span className="font-extrabold text-xs text-[#1e1e1e]">Storefront Documents</span>
               <button
                 type="button"
                 onClick={() => {
                   setEditingPage(null);
                   setPageForm({ title: "", slug: "", groupName: "Information", metaDesc: "", content: "" });
                 }}
-                className="text-[11px] font-extrabold text-[#f48721] hover:underline"
+                className="text-[11px] font-extrabold text-[#ff9149] hover:underline"
               >
                 + New Page
               </button>
@@ -202,12 +202,12 @@ export default function AdminCmsPage() {
                   });
                 }}
                 className={`p-3.5 flex items-center justify-between gap-2 text-xs cursor-pointer transition ${
-                  editingPage?.id === p.id ? "bg-[#FFF2EA] border-l-4 border-[#f48721]" : "hover:bg-gray-50"
+                  editingPage?.id === p.id ? "bg-[#FFF4EB] border-l-4 border-[#ff9149]" : "hover:bg-gray-50"
                 }`}
               >
                 <div className="min-w-0">
                   <Badge tone="orange">{p.groupName}</Badge>
-                  <div className="font-bold text-[#222831] truncate mt-1">{p.title}</div>
+                  <div className="font-bold text-[#1e1e1e] truncate mt-1">{p.title}</div>
                   <div className="text-[10px] font-mono text-gray-400 truncate">/page/{p.slug}</div>
                 </div>
                 <Button
@@ -262,10 +262,10 @@ export default function AdminCmsPage() {
               </Field>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#FBF9F5] border space-y-2">
+            <div className="p-3.5 rounded-xl bg-[#FDF6EE] border space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-extrabold text-[#222831] flex items-center gap-1.5">
-                  <Globe className="w-3.5 h-3.5 text-[#f48721]" /> Live Google SERP SEO Preview
+                <span className="font-extrabold text-[#1e1e1e] flex items-center gap-1.5">
+                  <Globe className="w-3.5 h-3.5 text-[#ff9149]" /> Live Google SERP SEO Preview
                 </span>
                 <span className="text-[10px] text-gray-500">{pageForm.metaDesc.length}/160 chars</span>
               </div>
@@ -278,13 +278,13 @@ export default function AdminCmsPage() {
               />
               <div className="p-3 rounded-lg bg-white border">
                 <div className="text-[11px] text-emerald-700 font-mono">
-                  https://ghorerbazar.com/page/{pageForm.slug || "your-page-slug"}
+                  https://adiswad.com/page/{pageForm.slug || "your-page-slug"}
                 </div>
                 <div className="text-sm font-bold text-blue-700 mt-0.5">
-                  {pageForm.title || "Page Title"} | GhorerBazar Bangladesh
+                  {pageForm.title || "Page Title"} | Adi Swad Bangladesh
                 </div>
                 <div className="text-[11px] text-gray-600 mt-0.5 line-clamp-2">
-                  {pageForm.metaDesc || "Pure & organic grocery items delivered nationwide from GhorerBazar."}
+                  {pageForm.metaDesc || "Pure & authentic organic food items delivered nationwide from Adi Swad (আদি স্বাদ)."}
                 </div>
               </div>
             </div>
@@ -294,8 +294,8 @@ export default function AdminCmsPage() {
                 { label: "H2 Heading", icon: Heading2, snippet: "<h2>Section Heading</h2>" },
                 { label: "Bold", icon: Bold, snippet: "<strong>Key Highlight</strong>" },
                 { label: "Bullets", icon: List, snippet: "<ul>\n  <li>100% lab-tested organic purity</li>\n  <li>Nationwide Cash on Delivery</li>\n</ul>" },
-                { label: "Callout", icon: Quote, snippet: '<div style="padding:12px;border-left:4px solid #f48721;background:#FFF2EA;border-radius:8px;"><strong>Purity Promise:</strong> 7-day instant exchange if seal intact.</div>' },
-                { label: "CTA Link", icon: Link2, snippet: '<a href="/shop" style="color:#f48721;font-weight:bold;">Browse Pure Groceries →</a>' },
+                { label: "Callout", icon: Quote, snippet: '<div style="padding:12px;border-left:4px solid #ff9149;background:#FFF4EB;border-radius:8px;"><strong>Purity Promise:</strong> 7-day instant exchange if seal intact.</div>' },
+                { label: "CTA Link", icon: Link2, snippet: '<a href="/shop" style="color:#ff9149;font-weight:bold;">Browse Pure Groceries →</a>' },
               ].map((btn) => (
                 <Button key={btn.label} variant="secondary" size="sm" icon={btn.icon} onClick={() => insertSnippet(btn.snippet)}>
                   {btn.label}
@@ -314,11 +314,11 @@ export default function AdminCmsPage() {
                 />
               )}
               {viewMode !== "edit" && (
-                <div className="border rounded-xl p-5 bg-[#FBF9F5] min-h-[300px] overflow-y-auto">
+                <div className="border rounded-xl p-5 bg-[#FDF6EE] min-h-[300px] overflow-y-auto">
                   <div className="text-[10px] font-bold uppercase text-gray-400 mb-2 flex items-center gap-1">
-                    <Sparkles className="w-3 h-3 text-[#f48721]" /> Live Storefront Preview
+                    <Sparkles className="w-3 h-3 text-[#ff9149]" /> Live Storefront Preview
                   </div>
-                  <h1 className="text-xl font-extrabold text-[#222831] mb-3">{pageForm.title || "Untitled Document"}</h1>
+                  <h1 className="text-xl font-extrabold text-[#1e1e1e] mb-3">{pageForm.title || "Untitled Document"}</h1>
                   <div
                     className="prose prose-sm max-w-none text-gray-700 space-y-2"
                     dangerouslySetInnerHTML={{ __html: pageForm.content || "<p>Start typing to preview...</p>" }}
@@ -343,7 +343,7 @@ export default function AdminCmsPage() {
           searchFn={(f, q) => f.question.toLowerCase().includes(q) || f.answer.toLowerCase().includes(q) || f.category.toLowerCase().includes(q)}
           columns={[
             { key: "cat", header: "Category", sortValue: (f) => f.category, cell: (f) => <Badge tone="orange">{f.category}</Badge> },
-            { key: "q", header: "Question", sortValue: (f) => f.question, cell: (f) => <span className="font-bold text-[#222831]">{f.question}</span> },
+            { key: "q", header: "Question", sortValue: (f) => f.question, cell: (f) => <span className="font-bold text-[#1e1e1e]">{f.question}</span> },
             { key: "a", header: "Answer", cell: (f) => <p className="text-gray-600 max-w-xl">{f.answer}</p> },
             {
               key: "del",

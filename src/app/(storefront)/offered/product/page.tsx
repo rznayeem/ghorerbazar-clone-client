@@ -7,7 +7,7 @@ export default function OfferedProductsPage() {
   return (
     <CatalogView
       title="Flash Sale & Offered Items"
-      subtitle="Exclusive discounts on GhorerBazar best-sellers, combo packs & seasonal specials."
+      subtitle="Exclusive discounts on Adi Swad best-sellers, combo packs & seasonal specials."
       initialCategory="offer-zone"
       showFlashBanner
     />

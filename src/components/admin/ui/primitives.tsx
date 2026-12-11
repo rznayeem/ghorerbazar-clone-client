@@ -11,7 +11,7 @@ export type Tone = "gray" | "orange" | "green" | "red" | "amber" | "blue" | "ind
 
 const TONES: Record<Tone, string> = {
   gray: "bg-gray-100 text-gray-700 ring-gray-200",
-  orange: "bg-orange-50 text-[#c2410c] ring-orange-200",
+  orange: "bg-orange-50 text-[#b84e0a] ring-orange-200",
   green: "bg-emerald-50 text-emerald-700 ring-emerald-200",
   red: "bg-rose-50 text-rose-700 ring-rose-200",
   amber: "bg-amber-50 text-amber-800 ring-amber-200",
@@ -19,7 +19,7 @@ const TONES: Record<Tone, string> = {
   indigo: "bg-indigo-50 text-indigo-700 ring-indigo-200",
   teal: "bg-teal-50 text-teal-800 ring-teal-200",
   purple: "bg-purple-50 text-purple-700 ring-purple-200",
-  dark: "bg-[#041f1e] text-white ring-[#041f1e]",
+  dark: "bg-[#1e1e1e] text-white ring-[#1e1e1e]",
 };
 
 export function Badge({
@@ -103,12 +103,12 @@ export function PageHeader({
       <div className="flex items-start gap-3 min-w-0">
         {Icon && (
           <div className="w-10 h-10 rounded-xl bg-white border border-gray-200 shadow-xs flex items-center justify-center shrink-0">
-            <Icon className="w-5 h-5 text-[#f48721]" />
+            <Icon className="w-5 h-5 text-[#ff9149]" />
           </div>
         )}
         <div className="min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="text-lg font-extrabold text-[#222831] tracking-tight">{title}</h1>
+            <h1 className="text-lg font-extrabold text-[#1e1e1e] tracking-tight">{title}</h1>
             {meta}
           </div>
           {description && <p className="text-xs text-gray-500 mt-0.5 max-w-3xl">{description}</p>}
@@ -124,9 +124,9 @@ export function PageHeader({
  * ------------------------------------------------------------------------- */
 type BtnVariant = "primary" | "secondary" | "dark" | "danger" | "ghost";
 const BTN: Record<BtnVariant, string> = {
-  primary: "bg-[#f48721] text-white hover:bg-[#e07614] shadow-sm",
-  secondary: "bg-white text-[#222831] border border-gray-300 hover:border-[#f48721] hover:text-[#c2410c]",
-  dark: "bg-[#041f1e] text-white hover:bg-[#0a2d2b]",
+  primary: "bg-[#ff9149] text-white hover:bg-[#e6762e] shadow-sm",
+  secondary: "bg-white text-[#1e1e1e] border border-gray-300 hover:border-[#ff9149] hover:text-[#b84e0a]",
+  dark: "bg-[#1e1e1e] text-white hover:bg-[#2d2b29]",
   danger: "bg-rose-600 text-white hover:bg-rose-700",
   ghost: "text-gray-600 hover:bg-gray-100",
 };
@@ -180,7 +180,7 @@ export function Card({
       {(title || actions) && (
         <div className="flex items-start justify-between gap-3 px-5 pt-4 pb-3 border-b border-gray-100">
           <div className="min-w-0">
-            {title && <div className="text-sm font-extrabold text-[#222831]">{title}</div>}
+            {title && <div className="text-sm font-extrabold text-[#1e1e1e]">{title}</div>}
             {description && <div className="text-[11px] text-gray-500 mt-0.5">{description}</div>}
           </div>
           {actions && <div className="flex items-center gap-2 shrink-0">{actions}</div>}
@@ -202,7 +202,7 @@ export function StatCard({
   invertDelta = false,
   icon: Icon,
   spark,
-  sparkColor = "#f48721",
+  sparkColor = "#ff9149",
   hint,
   onClick,
 }: {
@@ -223,17 +223,17 @@ export function StatCard({
     <div
       onClick={onClick}
       className={`bg-white border border-gray-200 rounded-2xl p-4 shadow-xs flex flex-col justify-between gap-2 ${
-        onClick ? "cursor-pointer hover:border-[#f48721] transition-colors" : ""
+        onClick ? "cursor-pointer hover:border-[#ff9149] transition-colors" : ""
       }`}
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="text-[11px] font-semibold text-gray-500 truncate">{label}</div>
-          <div className="text-xl font-extrabold text-[#222831] mt-0.5 tracking-tight">{value}</div>
+          <div className="text-xl font-extrabold text-[#1e1e1e] mt-0.5 tracking-tight">{value}</div>
         </div>
         {Icon && (
-          <div className="w-8 h-8 rounded-lg bg-[#FFF2EA] flex items-center justify-center shrink-0">
-            <Icon className="w-4 h-4 text-[#f48721]" />
+          <div className="w-8 h-8 rounded-lg bg-[#FFF4EB] flex items-center justify-center shrink-0">
+            <Icon className="w-4 h-4 text-[#ff9149]" />
           </div>
         )}
       </div>
@@ -278,14 +278,14 @@ export function SegmentedControl<V extends string>({
             onClick={() => onChange(o.value)}
             className={`inline-flex items-center gap-1.5 rounded-lg font-bold transition ${
               size === "sm" ? "px-2.5 py-1 text-[11px]" : "px-3 py-1.5 text-xs"
-            } ${active ? "bg-white text-[#222831] shadow-sm" : "text-gray-500 hover:text-[#222831]"}`}
+            } ${active ? "bg-white text-[#1e1e1e] shadow-sm" : "text-gray-500 hover:text-[#1e1e1e]"}`}
           >
             {o.icon && <o.icon className="w-3.5 h-3.5" />}
             {o.label}
             {typeof o.count === "number" && (
               <span
                 className={`min-w-[18px] px-1 rounded-full text-[10px] ${
-                  active ? "bg-[#f48721] text-white" : "bg-gray-200 text-gray-600"
+                  active ? "bg-[#ff9149] text-white" : "bg-gray-200 text-gray-600"
                 }`}
               >
                 {o.count}
@@ -317,7 +317,7 @@ export function EmptyState({
       <div className="w-12 h-12 rounded-2xl bg-gray-100 flex items-center justify-center mb-3">
         <Icon className="w-6 h-6 text-gray-400" />
       </div>
-      <div className="text-sm font-extrabold text-[#222831]">{title}</div>
+      <div className="text-sm font-extrabold text-[#1e1e1e]">{title}</div>
       {description && <div className="text-xs text-gray-500 mt-1 max-w-sm">{description}</div>}
       {action && <div className="mt-4">{action}</div>}
     </div>
@@ -352,7 +352,7 @@ export function Field({
 }
 
 export const inputClass =
-  "w-full border border-gray-300 rounded-lg px-3 py-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#f48721]/30 focus:border-[#f48721]";
+  "w-full border border-gray-300 rounded-lg px-3 py-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#ff9149]/30 focus:border-[#ff9149]";
 
 export function Toggle({
   checked,
@@ -370,7 +370,7 @@ export function Toggle({
       className="inline-flex items-center gap-2 text-xs font-semibold text-gray-700"
     >
       <span
-        className={`relative w-9 h-5 rounded-full transition-colors ${checked ? "bg-[#f48721]" : "bg-gray-300"}`}
+        className={`relative w-9 h-5 rounded-full transition-colors ${checked ? "bg-[#ff9149]" : "bg-gray-300"}`}
       >
         <span
           className={`absolute top-0.5 w-4 h-4 rounded-full bg-white shadow transition-all ${

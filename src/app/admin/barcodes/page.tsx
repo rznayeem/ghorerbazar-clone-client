@@ -74,7 +74,7 @@ export default function AdminBarcodesStudioPage() {
     showExpiry: true,
     showLogo: true,
     fontSize: 10,
-    accentColor: "#041f1e",
+    accentColor: "#1e1e1e",
     isDefault: true,
   });
 
@@ -268,9 +268,9 @@ export default function AdminBarcodesStudioPage() {
     name: "Sundarban Honey 1kg",
     variantLabel: "1 kg Jar",
     barcode: "8809641000017",
-    sku: "GB-SUN-1KG",
+    sku: "AS-SUN-1KG",
     price: 2300,
-    batchNo: "GB-B26-101",
+    batchNo: "AS-B26-101",
     expiryDate: new Date(Date.now() + 180 * 86400000).toISOString(),
     copies: 1,
   };
@@ -347,13 +347,13 @@ export default function AdminBarcodesStudioPage() {
   return (
     <div className="space-y-5">
       {/* Header Bar */}
-      <div className="bg-[#041f1e] text-white rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 no-print">
+      <div className="bg-[#1e1e1e] text-white rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 no-print">
         <div>
           <h1 className="text-lg font-extrabold flex items-center gap-2">
-            <Barcode className="w-5 h-5 text-[#f48721]" />
+            <Barcode className="w-5 h-5 text-[#ff9149]" />
             Enterprise Barcode Generator &amp; Thermal Label Design Studio
           </h1>
-          <p className="text-xs text-teal-200/80 mt-0.5">
+          <p className="text-xs text-orange-200/80 mt-0.5">
             Design custom thermal &amp; A4 sticker templates (ISO EAN-13 / CODE-128 / CODE-39), auto-sync SKU &amp; variant barcodes with POS and Scan-to-Pack.
           </p>
         </div>
@@ -364,14 +364,14 @@ export default function AdminBarcodesStudioPage() {
             onClick={handleBulkGenerateBarcodes}
             className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 font-bold inline-flex items-center gap-1.5"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#f48721]" />
+            <Sparkles className="w-3.5 h-3.5 text-[#ff9149]" />
             {generatingAll ? "Generating..." : "Auto-Fill Missing EAN-13"}
           </button>
           <button
             type="button"
             disabled={expandedLabels.length === 0}
             onClick={() => window.print()}
-            className="px-4 py-2 rounded-xl bg-[#f48721] text-white font-extrabold inline-flex items-center gap-1.5 shadow hover:opacity-95 disabled:opacity-40"
+            className="px-4 py-2 rounded-xl bg-[#ff9149] text-white font-extrabold inline-flex items-center gap-1.5 shadow hover:opacity-95 disabled:opacity-40"
           >
             <Printer className="w-4 h-4" /> Print {expandedLabels.length} Sticker(s)
           </button>
@@ -383,8 +383,8 @@ export default function AdminBarcodesStudioPage() {
         {/* LEFT: Saved Templates & Visual Sticker Designer */}
         <div className="xl:col-span-4 bg-white border border-gray-200 rounded-2xl p-4 space-y-4 text-xs">
           <div className="flex items-center justify-between pb-2 border-b">
-            <span className="font-extrabold text-sm text-[#222831] flex items-center gap-1.5">
-              <Layers className="w-4 h-4 text-[#f48721]" /> Label Design Templates
+            <span className="font-extrabold text-sm text-[#1e1e1e] flex items-center gap-1.5">
+              <Layers className="w-4 h-4 text-[#ff9149]" /> Label Design Templates
             </span>
             <span className="text-[10px] font-bold text-gray-400">{templates.length} saved</span>
           </div>
@@ -396,11 +396,11 @@ export default function AdminBarcodesStudioPage() {
                 type="button"
                 onClick={() => setActiveTpl(t)}
                 className={`p-2.5 rounded-xl border text-left flex items-center justify-between transition ${
-                  activeTpl.id === t.id ? "border-[#f48721] bg-[#FFF2EA]" : "border-gray-200 hover:border-gray-300"
+                  activeTpl.id === t.id ? "border-[#ff9149] bg-[#FFF4EB]" : "border-gray-200 hover:border-gray-300"
                 }`}
               >
                 <div>
-                  <div className="font-bold text-[#222831]">{t.name}</div>
+                  <div className="font-bold text-[#1e1e1e]">{t.name}</div>
                   <div className="text-[10px] text-gray-500">
                     {t.widthMm}×{t.heightMm}mm • {t.format} • {t.columns} col
                   </div>
@@ -411,7 +411,7 @@ export default function AdminBarcodesStudioPage() {
           </div>
 
           <div className="pt-2 border-t space-y-3">
-            <div className="font-extrabold text-[#222831]">Customize Active Template</div>
+            <div className="font-extrabold text-[#1e1e1e]">Customize Active Template</div>
             <div>
               <label className="block font-bold mb-1">Template Name</label>
               <input
@@ -509,7 +509,7 @@ export default function AdminBarcodesStudioPage() {
                     type="checkbox"
                     checked={Boolean(activeTpl[k])}
                     onChange={(e) => setActiveTpl((t) => ({ ...t, [k]: e.target.checked }))}
-                    className="accent-[#f48721]"
+                    className="accent-[#ff9149]"
                   />
                   {label}
                 </label>
@@ -521,7 +521,7 @@ export default function AdminBarcodesStudioPage() {
                 type="button"
                 disabled={savingTpl}
                 onClick={() => handleSaveTemplate(false)}
-                className="flex-1 py-2 rounded-xl bg-[#041f1e] text-white font-extrabold inline-flex items-center justify-center gap-1.5"
+                className="flex-1 py-2 rounded-xl bg-[#1e1e1e] text-white font-extrabold inline-flex items-center justify-center gap-1.5"
               >
                 <Save className="w-3.5 h-3.5" /> Save Template
               </button>
@@ -541,8 +541,8 @@ export default function AdminBarcodesStudioPage() {
         <div className="xl:col-span-4 space-y-4">
           <div className="bg-white border border-gray-200 rounded-2xl p-5 space-y-3">
             <div className="flex items-center justify-between text-xs border-b pb-2">
-              <span className="font-extrabold text-[#222831]">Live Thermal Sticker Preview (Scannable SVG)</span>
-              <span className="font-mono text-[10px] text-[#f48721] font-bold">
+              <span className="font-extrabold text-[#1e1e1e]">Live Thermal Sticker Preview (Scannable SVG)</span>
+              <span className="font-mono text-[10px] text-[#ff9149] font-bold">
                 {activeTpl.widthMm}×{activeTpl.heightMm}mm • {activeTpl.format}
               </span>
             </div>
@@ -553,7 +553,7 @@ export default function AdminBarcodesStudioPage() {
 
           <div className="bg-white border border-gray-200 rounded-2xl p-4 space-y-3 text-xs">
             <div className="flex items-center justify-between border-b pb-2 flex-wrap gap-2">
-              <span className="font-extrabold text-sm text-[#222831]">
+              <span className="font-extrabold text-sm text-[#1e1e1e]">
                 Print Queue ({expandedLabels.length} total labels)
               </span>
               {posList.length > 0 && (
@@ -563,7 +563,7 @@ export default function AdminBarcodesStudioPage() {
                     if (e.target.value) handleImportFromPo(e.target.value);
                     e.target.value = "";
                   }}
-                  className="border rounded-lg px-2 py-1 text-[11px] font-bold bg-[#FBF9F5]"
+                  className="border rounded-lg px-2 py-1 text-[11px] font-bold bg-[#FDF6EE]"
                 >
                   <option value="">Import from PO...</option>
                   {posList.map((po) => (
@@ -583,9 +583,9 @@ export default function AdminBarcodesStudioPage() {
             ) : (
               <div className="space-y-2 max-h-72 overflow-y-auto">
                 {queue.map((item) => (
-                  <div key={item.key} className="p-2.5 rounded-xl border bg-[#FBF9F5] flex items-center justify-between gap-2">
+                  <div key={item.key} className="p-2.5 rounded-xl border bg-[#FDF6EE] flex items-center justify-between gap-2">
                     <div className="min-w-0 flex-1">
-                      <div className="font-bold text-[#222831] truncate">
+                      <div className="font-bold text-[#1e1e1e] truncate">
                         {item.name} {item.variantLabel ? `(${item.variantLabel})` : ""}
                       </div>
                       <div className="text-[10px] font-mono text-gray-500">
@@ -621,7 +621,7 @@ export default function AdminBarcodesStudioPage() {
 
         {/* RIGHT: Product & Variant Barcode Catalog Picker */}
         <div className="xl:col-span-4 bg-white border border-gray-200 rounded-2xl p-4 space-y-3 text-xs">
-          <div className="font-extrabold text-sm text-[#222831] pb-2 border-b">
+          <div className="font-extrabold text-sm text-[#1e1e1e] pb-2 border-b">
             Product &amp; Variant Barcodes ({products.length} SKUs)
           </div>
           <div className="relative">
@@ -639,7 +639,7 @@ export default function AdminBarcodesStudioPage() {
               <div key={p.id} className="p-2.5 rounded-xl border border-gray-200 space-y-2">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <div className="font-bold text-[#222831] truncate">{p.name}</div>
+                    <div className="font-bold text-[#1e1e1e] truncate">{p.name}</div>
                     <div className="text-[10px] font-mono text-gray-500">
                       EAN: {p.barcode || "Missing"} • {formatTaka(p.price)} • Stock {p.stock}
                     </div>
@@ -649,14 +649,14 @@ export default function AdminBarcodesStudioPage() {
                       type="button"
                       onClick={() => handleRegenerateSingle(p.id, undefined)}
                       title="Generate new EAN-13"
-                      className="p-1.5 rounded-lg border text-gray-500 hover:text-[#f48721]"
+                      className="p-1.5 rounded-lg border text-gray-500 hover:text-[#ff9149]"
                     >
                       <RefreshCw className="w-3 h-3" />
                     </button>
                     <button
                       type="button"
                       onClick={() => addToQueue(p)}
-                      className="px-2.5 py-1.5 rounded-lg bg-[#f48721] text-white font-bold inline-flex items-center gap-1"
+                      className="px-2.5 py-1.5 rounded-lg bg-[#ff9149] text-white font-bold inline-flex items-center gap-1"
                     >
                       <Plus className="w-3 h-3" /> Queue
                     </button>
@@ -674,7 +674,7 @@ export default function AdminBarcodesStudioPage() {
                         <button
                           type="button"
                           onClick={() => addToQueue(p, v)}
-                          className="px-2 py-0.5 rounded bg-[#041f1e] text-white font-bold text-[10px] shrink-0"
+                          className="px-2 py-0.5 rounded bg-[#1e1e1e] text-white font-bold text-[10px] shrink-0"
                         >
                           + Pack
                         </button>

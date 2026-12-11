@@ -143,25 +143,25 @@ export function defaultElement(type: DesignElementType, box: { x: number; y: num
     locked: false,
     radius: 0,
     strokeWidth: 0,
-    stroke: "#041f1e",
+    stroke: "#1e1e1e",
     shadow: "none",
   };
   switch (type) {
     case "text":
-      return { ...base, name: "Text", text: "Type something", fontSize: 28, fontWeight: 700, color: "#222831", align: "left", lineHeight: 1.2, fill: "transparent", fontFamily: FONT_STACKS[0].value };
+      return { ...base, name: "Text", text: "Type something", fontSize: 28, fontWeight: 700, color: "#1e1e1e", align: "left", lineHeight: 1.2, fill: "transparent", fontFamily: FONT_STACKS[0].value };
     case "button":
-      return { ...base, name: "Button", text: "Shop now →", fontSize: 16, fontWeight: 800, color: "#ffffff", align: "center", fill: "#f48721", radius: 10, href: "/shop", fontFamily: FONT_STACKS[0].value };
+      return { ...base, name: "Button", text: "Shop now →", fontSize: 16, fontWeight: 800, color: "#ffffff", align: "center", fill: "#ff9149", radius: 10, href: "/shop", fontFamily: FONT_STACKS[0].value };
     case "badge":
-      return { ...base, name: "Badge", text: "NEW", fontSize: 12, fontWeight: 800, color: "#ffffff", align: "center", fill: "#041f1e", radius: 999, uppercase: true, letterSpacing: 0.06, fontFamily: FONT_STACKS[0].value };
+      return { ...base, name: "Badge", text: "NEW", fontSize: 12, fontWeight: 800, color: "#ffffff", align: "center", fill: "#1e1e1e", radius: 999, uppercase: true, letterSpacing: 0.06, fontFamily: FONT_STACKS[0].value };
     case "ellipse":
-      return { ...base, name: "Ellipse", fill: "#fde3cc" };
+      return { ...base, name: "Ellipse", fill: "#FFD9BD" };
     case "line":
-      return { ...base, name: "Line", fill: "#041f1e", h: Math.max(2, Math.min(box.h, 4)) };
+      return { ...base, name: "Line", fill: "#1e1e1e", h: Math.max(2, Math.min(box.h, 4)) };
     case "image":
       return { ...base, name: "Image", src: "/media/banners/IVSLi1794206372-500x410.jpg", fit: "cover", fill: "#f3f4f6", radius: 12 };
     case "product":
       return { ...base, name: "Product card", fill: "#ffffff", radius: 16, shadow: "md", productId: undefined };
     default:
-      return { ...base, name: "Rectangle", fill: "#f48721", radius: 8 };
+      return { ...base, name: "Rectangle", fill: "#ff9149", radius: 8 };
   }
 }

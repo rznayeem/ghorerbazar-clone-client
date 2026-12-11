@@ -195,7 +195,7 @@ export default function AdminCategoriesPage() {
           loading={loading}
           selectable={false}
           storageKey="categories_v5"
-          exportFileName="ghorerbazar-categories"
+          exportFileName="adiswad-categories"
           searchPlaceholder="Search category or slug… (/)"
           searchFn={(c, q) => c.name.toLowerCase().includes(q) || c.slug.toLowerCase().includes(q)}
           columns={[
@@ -211,7 +211,7 @@ export default function AdminCategoriesPage() {
                     <img
                       src={resolveImageUrl(c.image)}
                       alt=""
-                      className="w-9 h-9 rounded-xl object-contain bg-[#FFF2EA] p-1 border shrink-0"
+                      className="w-9 h-9 rounded-xl object-contain bg-[#FFF4EB] p-1 border shrink-0"
                     />
                   ) : (
                     <div className="w-9 h-9 rounded-xl bg-gray-100 flex items-center justify-center font-bold text-gray-500">
@@ -219,7 +219,7 @@ export default function AdminCategoriesPage() {
                     </div>
                   )}
                   <div>
-                    <div className="font-bold text-[#222831]">{c.parentId ? `↳ ${c.name}` : c.name}</div>
+                    <div className="font-bold text-[#1e1e1e]">{c.parentId ? `↳ ${c.name}` : c.name}</div>
                     <div className="text-[10.5px] font-mono text-gray-400">/collections/{c.slug}</div>
                   </div>
                 </div>
@@ -304,7 +304,7 @@ export default function AdminCategoriesPage() {
                     {kids.map((k) => (
                       <div key={k.id} className="flex items-center justify-between p-2 rounded-xl bg-gray-50 text-xs">
                         <div>
-                          <span className="font-bold text-[#222831]">↳ {k.name}</span>
+                          <span className="font-bold text-[#1e1e1e]">↳ {k.name}</span>
                           <span className="text-gray-400 font-mono ml-2">({k._count?.products ?? 0} SKUs)</span>
                         </div>
                         <div className="flex gap-1">
@@ -394,7 +394,7 @@ export default function AdminCategoriesPage() {
                 onChange={(e) => setForm((f) => ({ ...f, image: e.target.value }))}
                 className={inputClass}
               />
-              <label className="px-3 py-2 rounded-lg bg-[#041f1e] text-white font-bold cursor-pointer inline-flex items-center gap-1 shrink-0">
+              <label className="px-3 py-2 rounded-lg bg-[#1e1e1e] text-white font-bold cursor-pointer inline-flex items-center gap-1 shrink-0">
                 <Upload className="w-3.5 h-3.5" /> Upload
                 <input
                   type="file"

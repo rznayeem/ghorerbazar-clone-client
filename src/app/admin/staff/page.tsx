@@ -212,7 +212,7 @@ export default function AdminStaffPage() {
               sortValue: (m) => m.name,
               cell: (m) => (
                 <div>
-                  <div className="font-bold text-[#222831] flex items-center gap-1.5">
+                  <div className="font-bold text-[#1e1e1e] flex items-center gap-1.5">
                     {m.name}
                     <Badge tone={m.role === "ADMIN" ? "dark" : "orange"}>{m.role}</Badge>
                   </div>
@@ -309,7 +309,7 @@ export default function AdminStaffPage() {
               sortValue: (l) => l.actorName || "",
               cell: (l) => (
                 <div>
-                  <div className="font-bold text-[#222831]">{l.actorName || "System"}</div>
+                  <div className="font-bold text-[#1e1e1e]">{l.actorName || "System"}</div>
                   <div className="text-[10px] text-gray-400">{l.actorRole || ""}</div>
                 </div>
               ),
@@ -380,7 +380,7 @@ export default function AdminStaffPage() {
           {form.role === "STAFF" && (
             <div className="space-y-3 pt-2 border-t">
               <div className="text-[10.5px] font-extrabold uppercase text-gray-400 flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5 text-[#f48721]" /> 1-Click Role Templates
+                <Sparkles className="w-3.5 h-3.5 text-[#ff9149]" /> 1-Click Role Templates
               </div>
               <div className="grid grid-cols-2 gap-2">
                 {ROLE_PRESETS.map((pr) => (
@@ -388,9 +388,9 @@ export default function AdminStaffPage() {
                     key={pr.label}
                     type="button"
                     onClick={() => setForm((f) => ({ ...f, staffTitle: pr.title, permissions: pr.perms }))}
-                    className="p-2 rounded-xl border hover:border-[#f48721] text-left"
+                    className="p-2 rounded-xl border hover:border-[#ff9149] text-left"
                   >
-                    <div className="font-bold text-[#222831]">{pr.label}</div>
+                    <div className="font-bold text-[#1e1e1e]">{pr.label}</div>
                     <div className="text-[10px] text-gray-400">{pr.perms.length} scopes</div>
                   </button>
                 ))}
@@ -401,7 +401,7 @@ export default function AdminStaffPage() {
                   <label key={perm} className="inline-flex items-center gap-2 p-2 rounded-lg border cursor-pointer">
                     <input
                       type="checkbox"
-                      className="accent-[#f48721]"
+                      className="accent-[#ff9149]"
                       checked={form.permissions.includes(perm)}
                       onChange={() => setForm((f) => ({ ...f, permissions: togglePerm(f.permissions, perm) }))}
                     />
@@ -460,7 +460,7 @@ export default function AdminStaffPage() {
                   onClick={() =>
                     setEditingStaff((s) => (s ? { ...s, staffTitle: pr.title, permissions: pr.perms } : null))
                   }
-                  className="p-2 rounded-xl border hover:border-[#f48721] text-left"
+                  className="p-2 rounded-xl border hover:border-[#ff9149] text-left"
                 >
                   <div className="font-bold">{pr.label}</div>
                   <div className="text-[10px] text-gray-400">Apply {pr.perms.length} scopes</div>
@@ -472,7 +472,7 @@ export default function AdminStaffPage() {
                 <label key={perm} className="inline-flex items-center gap-2 p-2 rounded-lg border cursor-pointer">
                   <input
                     type="checkbox"
-                    className="accent-[#f48721]"
+                    className="accent-[#ff9149]"
                     checked={editingStaff.permissions.includes(perm) || editingStaff.permissions.includes("*")}
                     onChange={() =>
                       setEditingStaff((s) =>
@@ -505,8 +505,8 @@ export default function AdminStaffPage() {
       >
         {selectedLog && (
           <div className="space-y-4 text-xs">
-            <div className="p-3.5 rounded-xl bg-[#FBF9F5] border space-y-1">
-              <div className="font-extrabold text-[#222831]">{selectedLog.summary}</div>
+            <div className="p-3.5 rounded-xl bg-[#FDF6EE] border space-y-1">
+              <div className="font-extrabold text-[#1e1e1e]">{selectedLog.summary}</div>
               <div className="text-gray-500">
                 Actor: <strong>{selectedLog.actorName || "System"}</strong> ({selectedLog.actorRole || "—"}) • IP:{" "}
                 {selectedLog.ipAddress || "local"}

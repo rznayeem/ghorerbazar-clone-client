@@ -60,7 +60,7 @@ export default function AccountPage() {
     return (
       <div className="gb-container py-16 text-center space-y-4">
         <UserIcon className="w-12 h-12 text-[var(--primary-color)] mx-auto" />
-        <h1 className="text-2xl font-extrabold text-[#222831]">Sign in to view your account</h1>
+        <h1 className="text-2xl font-extrabold text-[#1e1e1e]">Sign in to view your account</h1>
         <Link
           href="/login"
           className="inline-block px-6 py-3 rounded-xl text-white font-bold text-sm"
@@ -113,9 +113,9 @@ export default function AccountPage() {
         {/* Sidebar */}
         <aside className="lg:col-span-3 bg-white border border-gray-200 rounded-2xl p-5 h-fit space-y-4">
           <div className="pb-4 border-b">
-            <div className="text-base font-extrabold text-[#222831]">{user.name}</div>
+            <div className="text-base font-extrabold text-[#1e1e1e]">{user.name}</div>
             <div className="text-xs text-gray-500">{user.email || user.phone}</div>
-            <span className="inline-block mt-1.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-[#FFF2EA] text-[var(--primary-color)]">
+            <span className="inline-block mt-1.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-[#FFF4EB] text-[var(--primary-color)]">
               {user.role}
             </span>
           </div>
@@ -125,7 +125,7 @@ export default function AccountPage() {
               type="button"
               onClick={() => setTab("orders")}
               className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg ${
-                tab === "orders" ? "bg-[#FFF2EA] text-[var(--primary-color)]" : "text-gray-700 hover:bg-gray-50"
+                tab === "orders" ? "bg-[#FFF4EB] text-[var(--primary-color)]" : "text-gray-700 hover:bg-gray-50"
               }`}
             >
               <Package className="w-4 h-4" /> My Orders ({orders.length})
@@ -134,7 +134,7 @@ export default function AccountPage() {
               type="button"
               onClick={() => setTab("loyalty")}
               className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg ${
-                tab === "loyalty" ? "bg-[#FFF2EA] text-[var(--primary-color)]" : "text-gray-700 hover:bg-gray-50"
+                tab === "loyalty" ? "bg-[#FFF4EB] text-[var(--primary-color)]" : "text-gray-700 hover:bg-gray-50"
               }`}
             >
               <span className="flex items-center gap-2.5"><Award className="w-4 h-4" /> Loyalty Wallet</span>
@@ -144,7 +144,7 @@ export default function AccountPage() {
               type="button"
               onClick={() => setTab("profile")}
               className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg ${
-                tab === "profile" ? "bg-[#FFF2EA] text-[var(--primary-color)]" : "text-gray-700 hover:bg-gray-50"
+                tab === "profile" ? "bg-[#FFF4EB] text-[var(--primary-color)]" : "text-gray-700 hover:bg-gray-50"
               }`}
             >
               <UserIcon className="w-4 h-4" /> Profile &amp; Address
@@ -153,7 +153,7 @@ export default function AccountPage() {
               type="button"
               onClick={() => setTab("password")}
               className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg ${
-                tab === "password" ? "bg-[#FFF2EA] text-[var(--primary-color)]" : "text-gray-700 hover:bg-gray-50"
+                tab === "password" ? "bg-[#FFF4EB] text-[var(--primary-color)]" : "text-gray-700 hover:bg-gray-50"
               }`}
             >
               <Lock className="w-4 h-4" /> Change Password
@@ -161,9 +161,9 @@ export default function AccountPage() {
             {user.role === "ADMIN" || user.role === "STAFF" ? (
               <Link
                 href="/admin"
-                className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-[#041f1e] text-white"
+                className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-[#1e1e1e] text-white"
               >
-                <LayoutDashboard className="w-4 h-4 text-[#f48721]" /> Open Admin Dashboard
+                <LayoutDashboard className="w-4 h-4 text-[#ff9149]" /> Open Admin Dashboard
               </Link>
             ) : null}
             <button
@@ -183,7 +183,7 @@ export default function AccountPage() {
         <div className="lg:col-span-9 bg-white border border-gray-200 rounded-2xl p-6">
           {tab === "orders" ? (
             <div className="space-y-4">
-              <h1 className="text-xl font-extrabold text-[#222831]">Order History</h1>
+              <h1 className="text-xl font-extrabold text-[#1e1e1e]">Order History</h1>
               {loadingOrders ? (
                 <p className="text-sm text-gray-500">Loading your orders...</p>
               ) : orders.length === 0 ? (
@@ -196,9 +196,9 @@ export default function AccountPage() {
               ) : (
                 <div className="space-y-3">
                   {orders.map((o) => (
-                    <div key={o.id} className="p-4 rounded-xl border border-gray-200 bg-[#FBF9F5] flex flex-wrap items-center justify-between gap-4">
+                    <div key={o.id} className="p-4 rounded-xl border border-gray-200 bg-[#FDF6EE] flex flex-wrap items-center justify-between gap-4">
                       <div>
-                        <div className="font-extrabold text-sm text-[#222831]">{o.orderNo}</div>
+                        <div className="font-extrabold text-sm text-[#1e1e1e]">{o.orderNo}</div>
                         <div className="text-xs text-gray-500">
                           {new Date(o.createdAt).toLocaleDateString()} • {o.items.length} item(s) • {o.paymentMethod} ({o.paymentStatus})
                         </div>
@@ -214,9 +214,9 @@ export default function AccountPage() {
                           <button
                             type="button"
                             onClick={() => openPayNowModal(o.orderNo)}
-                            className="px-3 py-1.5 rounded-lg bg-[#041f1e] text-white text-xs font-bold inline-flex items-center gap-1"
+                            className="px-3 py-1.5 rounded-lg bg-[#1e1e1e] text-white text-xs font-bold inline-flex items-center gap-1"
                           >
-                            <CreditCard className="w-3.5 h-3.5 text-[#f48721]" /> Pay
+                            <CreditCard className="w-3.5 h-3.5 text-[#ff9149]" /> Pay
                           </button>
                         ) : null}
                         <button
@@ -255,7 +255,7 @@ export default function AccountPage() {
                             });
                             showToast(`Added ${o.items.length} item(s) from ${o.orderNo} to cart`, "success");
                           }}
-                          className="px-2.5 py-1 rounded-lg border text-xs font-bold text-[#222831] hover:border-[#f48721] inline-flex items-center gap-1"
+                          className="px-2.5 py-1 rounded-lg border text-xs font-bold text-[#1e1e1e] hover:border-[#ff9149] inline-flex items-center gap-1"
                         >
                           <RefreshCw className="w-3 h-3" /> Reorder
                         </button>
@@ -273,25 +273,25 @@ export default function AccountPage() {
             </div>
           ) : tab === "loyalty" ? (
             <div className="space-y-5">
-              <div className="rounded-2xl bg-[#041f1e] text-white p-6 flex flex-wrap items-center justify-between gap-4">
+              <div className="rounded-2xl bg-[#1e1e1e] text-white p-6 flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <div className="text-xs uppercase tracking-wider text-teal-200/80 font-bold">GhorerBazar Organic Rewards</div>
-                  <div className="text-3xl font-extrabold text-[#f48721] mt-1">{loyalty.points} Points</div>
+                  <div className="text-xs uppercase tracking-wider text-orange-200/80 font-bold">Adi Swad Organic Rewards</div>
+                  <div className="text-3xl font-extrabold text-[#ff9149] mt-1">{loyalty.points} Points</div>
                   <div className="text-xs text-gray-300 mt-1">Redeemable at Checkout or Flagship POS Counter (1 pt = ৳1)</div>
                 </div>
-                <span className="px-4 py-2 rounded-xl bg-[#f48721] text-white font-extrabold text-sm inline-flex items-center gap-1.5">
+                <span className="px-4 py-2 rounded-xl bg-[#ff9149] text-white font-extrabold text-sm inline-flex items-center gap-1.5">
                   <Award className="w-4 h-4" /> {loyalty.tier} TIER
                 </span>
               </div>
               <div className="space-y-2">
-                <h2 className="font-extrabold text-sm text-[#222831]">Points Activity Ledger</h2>
+                <h2 className="font-extrabold text-sm text-[#1e1e1e]">Points Activity Ledger</h2>
                 {loyalty.transactions.length === 0 ? (
                   <p className="text-xs text-gray-500">Earn 1 loyalty point for every ৳10 spent on delivered &amp; POS orders.</p>
                 ) : (
                   loyalty.transactions.map((tx) => (
-                    <div key={tx.id} className="p-3 rounded-xl border bg-[#FBF9F5] flex justify-between items-center text-xs">
+                    <div key={tx.id} className="p-3 rounded-xl border bg-[#FDF6EE] flex justify-between items-center text-xs">
                       <div>
-                        <div className="font-bold text-[#222831]">{tx.note || tx.type}</div>
+                        <div className="font-bold text-[#1e1e1e]">{tx.note || tx.type}</div>
                         <div className="text-[11px] text-gray-500">{new Date(tx.createdAt).toLocaleString()}</div>
                       </div>
                       <div className="text-right">
@@ -307,7 +307,7 @@ export default function AccountPage() {
             </div>
           ) : tab === "profile" ? (
             <form onSubmit={handleSaveProfile} className="space-y-4 max-w-lg">
-              <h1 className="text-xl font-extrabold text-[#222831]">Profile &amp; Delivery Address</h1>
+              <h1 className="text-xl font-extrabold text-[#1e1e1e]">Profile &amp; Delivery Address</h1>
               <div>
                 <label className="block text-xs font-bold mb-1">Full Name</label>
                 <input
@@ -356,7 +356,7 @@ export default function AccountPage() {
             </form>
           ) : (
             <form onSubmit={handleChangePassword} className="space-y-4 max-w-md">
-              <h1 className="text-xl font-extrabold text-[#222831]">Change Password</h1>
+              <h1 className="text-xl font-extrabold text-[#1e1e1e]">Change Password</h1>
               <div>
                 <label className="block text-xs font-bold mb-1">Current Password</label>
                 <input

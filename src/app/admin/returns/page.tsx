@@ -174,7 +174,7 @@ export default function AdminReturnsPage() {
         loading={loading}
         selectable={false}
         storageKey="returns_v5"
-        exportFileName="ghorerbazar-rmas"
+        exportFileName="adiswad-rmas"
         onRowClick={(r) => setSelectedRma(r)}
         searchPlaceholder="Search RMA #, Order #, customer, phone… (/)"
         searchFn={(r, q) =>
@@ -190,7 +190,7 @@ export default function AdminReturnsPage() {
             sortValue: (r) => r.rmaNo,
             cell: (r) => (
               <div>
-                <div className="font-mono font-extrabold text-[#041f1e]">{r.rmaNo}</div>
+                <div className="font-mono font-extrabold text-[#1e1e1e]">{r.rmaNo}</div>
                 <div className="text-[11px] font-mono text-gray-500">Order {r.orderNo}</div>
               </div>
             ),
@@ -201,7 +201,7 @@ export default function AdminReturnsPage() {
             sortValue: (r) => r.customerName,
             cell: (r) => (
               <div>
-                <div className="font-bold text-[#222831]">{r.customerName}</div>
+                <div className="font-bold text-[#1e1e1e]">{r.customerName}</div>
                 <div className="text-[11px] text-gray-500">{r.customerPhone}</div>
               </div>
             ),
@@ -272,7 +272,7 @@ export default function AdminReturnsPage() {
       >
         {selectedRma && (
           <div className="space-y-4 text-xs">
-            <div className="p-4 rounded-xl bg-[#FBF9F5] border space-y-2">
+            <div className="p-4 rounded-xl bg-[#FDF6EE] border space-y-2">
               <div className="text-[10px] font-extrabold uppercase text-gray-400">RMA Lifecycle Transitions</div>
               <div className="grid grid-cols-3 gap-1.5">
                 {RMA_STEPS.map((st) => (
@@ -282,11 +282,11 @@ export default function AdminReturnsPage() {
                     onClick={() => updateStatus(selectedRma, st)}
                     className={`py-2 px-2.5 rounded-lg border font-extrabold text-[11px] inline-flex items-center justify-center gap-1 transition ${
                       selectedRma.status === st
-                        ? "bg-[#041f1e] text-white border-[#041f1e]"
-                        : "bg-white hover:border-[#f48721]"
+                        ? "bg-[#1e1e1e] text-white border-[#1e1e1e]"
+                        : "bg-white hover:border-[#ff9149]"
                     }`}
                   >
-                    {selectedRma.status === st && <CheckCircle2 className="w-3.5 h-3.5 text-[#f48721]" />}
+                    {selectedRma.status === st && <CheckCircle2 className="w-3.5 h-3.5 text-[#ff9149]" />}
                     {st}
                   </button>
                 ))}
@@ -294,11 +294,11 @@ export default function AdminReturnsPage() {
             </div>
 
             <div className="p-3.5 rounded-xl border space-y-1.5">
-              <div className="font-extrabold text-[#222831]">Customer Claim Reason</div>
+              <div className="font-extrabold text-[#1e1e1e]">Customer Claim Reason</div>
               <p className="text-gray-700 leading-relaxed">{selectedRma.reason}</p>
               <div className="pt-2 border-t flex justify-between">
                 <span>Refund Amount:</span>
-                <span className="font-extrabold text-[#f48721]">{formatTaka(selectedRma.refundAmount)}</span>
+                <span className="font-extrabold text-[#ff9149]">{formatTaka(selectedRma.refundAmount)}</span>
               </div>
             </div>
           </div>
@@ -326,7 +326,7 @@ export default function AdminReturnsPage() {
             <Field label="Order Number *">
               <input
                 required
-                placeholder="GB-2026-1001"
+                placeholder="AS-2026-1001"
                 value={form.orderNo}
                 onChange={(e) => setForm((f) => ({ ...f, orderNo: e.target.value }))}
                 className={`${inputClass} font-mono`}

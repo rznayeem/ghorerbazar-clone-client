@@ -58,8 +58,8 @@ export default function CampaignLandingPage() {
   if (!page) {
     return (
       <div className="gb-container py-20 text-center space-y-4">
-        <h1 className="text-2xl font-extrabold text-[#222831]">Campaign Offer Not Found</h1>
-        <Link href="/shop" className="inline-block px-6 py-2.5 rounded-lg bg-[#f48721] text-white font-bold text-sm">
+        <h1 className="text-2xl font-extrabold text-[#1e1e1e]">Campaign Offer Not Found</h1>
+        <Link href="/shop" className="inline-block px-6 py-2.5 rounded-lg bg-[#ff9149] text-white font-bold text-sm">
           Explore Storefront
         </Link>
       </div>
@@ -108,7 +108,7 @@ export default function CampaignLandingPage() {
   return (
     <div className="pb-16">
       {/* High-Impact Funnel Hero */}
-      <section className="py-10 text-white" style={{ backgroundColor: page.themeColor || "#041f1e" }}>
+      <section className="py-10 text-white" style={{ backgroundColor: page.themeColor || "#1e1e1e" }}>
         <div className="gb-container grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-extrabold uppercase">
@@ -119,7 +119,7 @@ export default function CampaignLandingPage() {
             <div className="flex flex-wrap gap-3 pt-2">
               <a
                 href="#direct-checkout"
-                className="px-6 py-3 rounded-xl bg-white text-[#222831] font-extrabold text-sm shadow-lg hover:opacity-95"
+                className="px-6 py-3 rounded-xl bg-white text-[#1e1e1e] font-extrabold text-sm shadow-lg hover:opacity-95"
               >
                 Order Now — Cash on Delivery ↓
               </a>
@@ -143,13 +143,13 @@ export default function CampaignLandingPage() {
       <div className="gb-container py-10 space-y-8">
         {(page.blocks || []).map((blk) => (
           <div key={blk.id} className="bg-white border border-gray-200 rounded-2xl p-6 space-y-4">
-            <h2 className="text-xl font-extrabold text-[#222831]">{blk.heading}</h2>
+            <h2 className="text-xl font-extrabold text-[#1e1e1e]">{blk.heading}</h2>
             {blk.type === "BENEFITS" && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {(blk.items as string[]).map((line, i) => (
-                  <div key={i} className="flex items-start gap-2.5 p-3 rounded-xl bg-[#FBF9F5] border">
+                  <div key={i} className="flex items-start gap-2.5 p-3 rounded-xl bg-[#FDF6EE] border">
                     <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                    <span className="text-sm font-semibold text-[#222831]">{line}</span>
+                    <span className="text-sm font-semibold text-[#1e1e1e]">{line}</span>
                   </div>
                 ))}
               </div>
@@ -157,14 +157,14 @@ export default function CampaignLandingPage() {
             {blk.type === "TESTIMONIAL_STRIP" && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {(blk.items as { name: string; city: string; text: string }[]).map((r, i) => (
-                  <div key={i} className="p-4 rounded-xl bg-[#FBF9F5] border space-y-2">
+                  <div key={i} className="p-4 rounded-xl bg-[#FDF6EE] border space-y-2">
                     <div className="flex gap-0.5 text-[#f8b400]">
                       {Array.from({ length: 5 }).map((_, s) => (
                         <Star key={s} className="w-3.5 h-3.5 fill-current" />
                       ))}
                     </div>
                     <p className="text-sm text-gray-700">&ldquo;{r.text}&rdquo;</p>
-                    <div className="text-xs font-extrabold text-[#222831]">
+                    <div className="text-xs font-extrabold text-[#1e1e1e]">
                       {r.name} <span className="text-gray-400 font-normal">• {r.city}</span>
                     </div>
                   </div>
@@ -176,17 +176,17 @@ export default function CampaignLandingPage() {
 
         {/* Embedded 1-Step COD Direct Checkout */}
         {product && (
-          <section id="direct-checkout" className="bg-white border-2 border-[#f48721] rounded-2xl p-6 sm:p-8 shadow-xl">
+          <section id="direct-checkout" className="bg-white border-2 border-[#ff9149] rounded-2xl p-6 sm:p-8 shadow-xl">
             {order ? (
               <div className="text-center py-8 space-y-4">
                 <CheckCircle2 className="w-14 h-14 text-emerald-600 mx-auto" />
-                <h2 className="text-2xl font-extrabold text-[#222831]">Order Confirmed — {order.orderNo}!</h2>
+                <h2 className="text-2xl font-extrabold text-[#1e1e1e]">Order Confirmed — {order.orderNo}!</h2>
                 <p className="text-sm text-gray-600">
-                  Total Payable on Delivery: <strong className="text-[#f48721]">{formatTaka(order.totalAmount)}</strong>
+                  Total Payable on Delivery: <strong className="text-[#ff9149]">{formatTaka(order.totalAmount)}</strong>
                 </p>
                 <Link
                   href={`/track/order?q=${encodeURIComponent(order.orderNo)}`}
-                  className="inline-block px-6 py-3 rounded-xl bg-[#041f1e] text-white font-bold text-sm"
+                  className="inline-block px-6 py-3 rounded-xl bg-[#1e1e1e] text-white font-bold text-sm"
                 >
                   Track Your Delivery →
                 </Link>
@@ -194,11 +194,11 @@ export default function CampaignLandingPage() {
             ) : (
               <form onSubmit={handleOrder} className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 <div className="lg:col-span-5 space-y-4">
-                  <div className="flex gap-4 items-center p-4 rounded-xl bg-[#FBF9F5] border">
+                  <div className="flex gap-4 items-center p-4 rounded-xl bg-[#FDF6EE] border">
                     <SafeImage src={product.thumbnail} alt={product.name} className="w-24 h-24 rounded-xl object-cover border shrink-0" />
                     <div>
-                      <div className="text-base font-extrabold text-[#222831]">{product.name}</div>
-                      <div className="text-xl font-extrabold text-[#f48721] mt-1">{formatTaka(unitPrice)}</div>
+                      <div className="text-base font-extrabold text-[#1e1e1e]">{product.name}</div>
+                      <div className="text-xl font-extrabold text-[#ff9149] mt-1">{formatTaka(unitPrice)}</div>
                     </div>
                   </div>
 
@@ -214,7 +214,7 @@ export default function CampaignLandingPage() {
                               type="button"
                               onClick={() => setVariantKey(vk)}
                               className={`px-3 py-2 rounded-lg border text-xs font-bold ${
-                                variantKey === vk ? "border-[#f48721] bg-[#FFF2EA] text-[#f48721]" : "border-gray-200"
+                                variantKey === vk ? "border-[#ff9149] bg-[#FFF4EB] text-[#ff9149]" : "border-gray-200"
                               }`}
                             >
                               {v.sizeName || v.colorName} — {formatTaka(v.price)}
@@ -234,19 +234,19 @@ export default function CampaignLandingPage() {
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-[#041f1e] text-white space-y-1.5 text-xs">
+                  <div className="p-4 rounded-xl bg-[#1e1e1e] text-white space-y-1.5 text-xs">
                     <div className="flex justify-between"><span>Subtotal:</span><span>{formatTaka(subtotal)}</span></div>
                     <div className="flex justify-between"><span>Delivery:</span><span>{shippingFee === 0 ? "FREE" : formatTaka(shippingFee)}</span></div>
                     <div className="flex justify-between text-base font-extrabold border-t border-white/20 pt-2">
                       <span>Total COD Payable:</span>
-                      <span className="text-[#f48721]">{formatTaka(total)}</span>
+                      <span className="text-[#ff9149]">{formatTaka(total)}</span>
                     </div>
                   </div>
                 </div>
 
                 <div className="lg:col-span-7 space-y-4">
-                  <h2 className="text-lg font-extrabold text-[#222831] flex items-center gap-2">
-                    <Truck className="w-5 h-5 text-[#f48721]" /> Instant 1-Step Order Form (Cash on Delivery)
+                  <h2 className="text-lg font-extrabold text-[#1e1e1e] flex items-center gap-2">
+                    <Truck className="w-5 h-5 text-[#ff9149]" /> Instant 1-Step Order Form (Cash on Delivery)
                   </h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <input required placeholder="Your Full Name *" value={customerName} onChange={(e) => setCustomerName(e.target.value)} className="border rounded-xl px-3.5 py-2.5 text-sm" />
@@ -255,8 +255,8 @@ export default function CampaignLandingPage() {
                   <textarea required rows={2} placeholder="Full Delivery Address (House, Road, Area, District) *" value={shippingAddress} onChange={(e) => setShippingAddress(e.target.value)} className="w-full border rounded-xl px-3.5 py-2.5 text-sm" />
                   <div className="grid grid-cols-2 gap-3 text-xs">
                     {(["INSIDE_DHAKA", "OUTSIDE_DHAKA"] as const).map((z) => (
-                      <label key={z} className={`p-3 rounded-xl border-2 cursor-pointer font-bold flex items-center gap-2 ${deliveryZone === z ? "border-[#f48721] bg-[#FFF2EA]" : "border-gray-200"}`}>
-                        <input type="radio" checked={deliveryZone === z} onChange={() => setDeliveryZone(z)} className="accent-[#f48721]" />
+                      <label key={z} className={`p-3 rounded-xl border-2 cursor-pointer font-bold flex items-center gap-2 ${deliveryZone === z ? "border-[#ff9149] bg-[#FFF4EB]" : "border-gray-200"}`}>
+                        <input type="radio" checked={deliveryZone === z} onChange={() => setDeliveryZone(z)} className="accent-[#ff9149]" />
                         {z === "INSIDE_DHAKA" ? `Inside Dhaka (${formatTaka(settings.insideDhakaShipping)})` : `Outside Dhaka (${formatTaka(settings.outsideDhakaShipping)})`}
                       </label>
                     ))}
@@ -264,7 +264,7 @@ export default function CampaignLandingPage() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full py-3.5 rounded-xl bg-[#f48721] text-white font-extrabold text-sm shadow-lg hover:opacity-95 disabled:opacity-60"
+                    className="w-full py-3.5 rounded-xl bg-[#ff9149] text-white font-extrabold text-sm shadow-lg hover:opacity-95 disabled:opacity-60"
                   >
                     {submitting ? "Confirming Order..." : `Confirm COD Order — ${formatTaka(total)}`}
                   </button>

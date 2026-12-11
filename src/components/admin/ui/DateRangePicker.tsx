@@ -75,9 +75,9 @@ export function DateRangePicker({
           setTo(value.to);
           setOpen((v) => !v);
         }}
-        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-xs font-bold text-[#222831] hover:border-[#f48721]"
+        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-xs font-bold text-[#1e1e1e] hover:border-[#ff9149]"
       >
-        <CalendarDays className="w-3.5 h-3.5 text-[#f48721]" />
+        <CalendarDays className="w-3.5 h-3.5 text-[#ff9149]" />
         {label}
         <ChevronDown className="w-3.5 h-3.5 text-gray-400" />
       </button>
@@ -98,7 +98,7 @@ export function DateRangePicker({
                   setOpen(false);
                 }}
                 className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold ${
-                  value.preset === p ? "bg-[#FFF2EA] text-[#c2410c]" : "hover:bg-gray-50 text-gray-700"
+                  value.preset === p ? "bg-[#FFF4EB] text-[#b84e0a]" : "hover:bg-gray-50 text-gray-700"
                 }`}
               >
                 {PRESET_LABEL[p]}
@@ -129,7 +129,7 @@ export function DateRangePicker({
                   onChange({ from, to, preset: "custom" });
                   setOpen(false);
                 }}
-                className="w-full py-1.5 rounded-lg bg-[#041f1e] text-white text-[11px] font-bold disabled:opacity-40"
+                className="w-full py-1.5 rounded-lg bg-[#1e1e1e] text-white text-[11px] font-bold disabled:opacity-40"
               >
                 Apply range
               </button>
