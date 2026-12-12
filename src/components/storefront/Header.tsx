@@ -330,6 +330,7 @@ export default function Header({
                     <div key={cat.id} className="relative group">
                       <Link
                         href={href}
+                        prefetch={!editable && href.startsWith("/collections/")}
                         onClick={(e) => editable && e.preventDefault()}
                         className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[13.5px] font-semibold text-[#1e1e1e] hover:bg-white hover:text-[#b84e0a] hover:shadow-xs transition-all whitespace-nowrap"
                       >
@@ -350,6 +351,7 @@ export default function Header({
                               <Link
                                 key={sub.id}
                                 href={`/collections/${sub.slug}`}
+                                prefetch
                                 className="block px-4 py-2 text-[13.5px] font-medium hover:bg-[#FFF4EB] hover:text-[#b84e0a]"
                               >
                                 {sub.name}

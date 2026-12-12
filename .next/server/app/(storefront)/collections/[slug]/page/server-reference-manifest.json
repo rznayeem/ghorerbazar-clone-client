@@ -3,7 +3,7 @@
     "6039e9c566758b7e9049d55d5743e39a4a77dff286": {
       "workers": {
         "app/(storefront)/collections/[slug]/page": {
-          "moduleId": 58893,
+          "moduleId": 15931,
           "async": false
         }
       },
@@ -13,16 +13,16 @@
     "8035bb4569a2c57c4e6187f4a5cd3bf5464407506c": {
       "workers": {
         "app/(storefront)/collections/[slug]/page": {
-          "moduleId": 58893,
+          "moduleId": 15931,
           "async": false,
-          "durability": "6575738b49d3537b2ba33f43d1849d91"
+          "durability": "ed7cf3c5d36bef6525a6d35fd2811e2d"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_8",
       "filename": "src/lib/data/storefront.ts",
       "durability": {
-        "6575738b49d3537b2ba33f43d1849d91": {
-          "codeHash": "d66607466df7a2ef7f40618264869190",
+        "ed7cf3c5d36bef6525a6d35fd2811e2d": {
+          "codeHash": "77f428b688c323b0adc2382851d75b17",
           "runtimeEnvVarsRead": [
             "INTERNAL_API_URL",
             "NEXT_OTEL_FETCH_DISABLED",
@@ -45,16 +45,16 @@
     "804981b1f62ecac419440fbba45415765c878c27b4": {
       "workers": {
         "app/(storefront)/collections/[slug]/page": {
-          "moduleId": 58893,
+          "moduleId": 15931,
           "async": false,
-          "durability": "6575738b49d3537b2ba33f43d1849d91"
+          "durability": "ed7cf3c5d36bef6525a6d35fd2811e2d"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_5",
       "filename": "src/lib/data/storefront.ts",
       "durability": {
-        "6575738b49d3537b2ba33f43d1849d91": {
-          "codeHash": "d66607466df7a2ef7f40618264869190",
+        "ed7cf3c5d36bef6525a6d35fd2811e2d": {
+          "codeHash": "77f428b688c323b0adc2382851d75b17",
           "runtimeEnvVarsRead": [
             "INTERNAL_API_URL",
             "NEXT_OTEL_FETCH_DISABLED",
@@ -77,16 +77,16 @@
     "8049af02b7906ec1e26726290e9463bbebf3ea0c32": {
       "workers": {
         "app/(storefront)/collections/[slug]/page": {
-          "moduleId": 58893,
+          "moduleId": 15931,
           "async": false,
-          "durability": "6575738b49d3537b2ba33f43d1849d91"
+          "durability": "ed7cf3c5d36bef6525a6d35fd2811e2d"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_11",
       "filename": "src/lib/data/storefront.ts",
       "durability": {
-        "6575738b49d3537b2ba33f43d1849d91": {
-          "codeHash": "d66607466df7a2ef7f40618264869190",
+        "ed7cf3c5d36bef6525a6d35fd2811e2d": {
+          "codeHash": "77f428b688c323b0adc2382851d75b17",
           "runtimeEnvVarsRead": [
             "INTERNAL_API_URL",
             "NEXT_OTEL_FETCH_DISABLED",
@@ -109,16 +109,16 @@
     "8074287df79c5905e4fbd3c4227f2e7b05330587d1": {
       "workers": {
         "app/(storefront)/collections/[slug]/page": {
-          "moduleId": 58893,
+          "moduleId": 15931,
           "async": false,
-          "durability": "6575738b49d3537b2ba33f43d1849d91"
+          "durability": "ed7cf3c5d36bef6525a6d35fd2811e2d"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_3",
       "filename": "src/lib/data/storefront.ts",
       "durability": {
-        "6575738b49d3537b2ba33f43d1849d91": {
-          "codeHash": "d66607466df7a2ef7f40618264869190",
+        "ed7cf3c5d36bef6525a6d35fd2811e2d": {
+          "codeHash": "77f428b688c323b0adc2382851d75b17",
           "runtimeEnvVarsRead": [
             "INTERNAL_API_URL",
             "NEXT_OTEL_FETCH_DISABLED",
@@ -141,16 +141,16 @@
     "807b8f4e11d0791820718f5e1c686935225ebcb3c9": {
       "workers": {
         "app/(storefront)/collections/[slug]/page": {
-          "moduleId": 58893,
+          "moduleId": 15931,
           "async": false,
-          "durability": "6575738b49d3537b2ba33f43d1849d91"
+          "durability": "ed7cf3c5d36bef6525a6d35fd2811e2d"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_13",
       "filename": "src/lib/data/storefront.ts",
       "durability": {
-        "6575738b49d3537b2ba33f43d1849d91": {
-          "codeHash": "d66607466df7a2ef7f40618264869190",
+        "ed7cf3c5d36bef6525a6d35fd2811e2d": {
+          "codeHash": "77f428b688c323b0adc2382851d75b17",
           "runtimeEnvVarsRead": [
             "INTERNAL_API_URL",
             "NEXT_OTEL_FETCH_DISABLED",
@@ -173,16 +173,16 @@
     "8099104194d96aa7034e6808b699fafb7ec05a8698": {
       "workers": {
         "app/(storefront)/collections/[slug]/page": {
-          "moduleId": 58893,
+          "moduleId": 15931,
           "async": false,
-          "durability": "6575738b49d3537b2ba33f43d1849d91"
+          "durability": "ed7cf3c5d36bef6525a6d35fd2811e2d"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_6",
       "filename": "src/lib/data/storefront.ts",
       "durability": {
-        "6575738b49d3537b2ba33f43d1849d91": {
-          "codeHash": "d66607466df7a2ef7f40618264869190",
+        "ed7cf3c5d36bef6525a6d35fd2811e2d": {
+          "codeHash": "77f428b688c323b0adc2382851d75b17",
           "runtimeEnvVarsRead": [
             "INTERNAL_API_URL",
             "NEXT_OTEL_FETCH_DISABLED",
@@ -205,16 +205,16 @@
     "809cfcc89740d9268683879bd7bc8389c7e2bc07e6": {
       "workers": {
         "app/(storefront)/collections/[slug]/page": {
-          "moduleId": 58893,
+          "moduleId": 15931,
           "async": false,
-          "durability": "6575738b49d3537b2ba33f43d1849d91"
+          "durability": "ed7cf3c5d36bef6525a6d35fd2811e2d"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_1",
       "filename": "src/lib/data/storefront.ts",
       "durability": {
-        "6575738b49d3537b2ba33f43d1849d91": {
-          "codeHash": "d66607466df7a2ef7f40618264869190",
+        "ed7cf3c5d36bef6525a6d35fd2811e2d": {
+          "codeHash": "77f428b688c323b0adc2382851d75b17",
           "runtimeEnvVarsRead": [
             "INTERNAL_API_URL",
             "NEXT_OTEL_FETCH_DISABLED",
@@ -237,16 +237,16 @@
     "80d81a40506991a17e48607df37c64b8fd0a8d2c59": {
       "workers": {
         "app/(storefront)/collections/[slug]/page": {
-          "moduleId": 58893,
+          "moduleId": 15931,
           "async": false,
-          "durability": "6575738b49d3537b2ba33f43d1849d91"
+          "durability": "ed7cf3c5d36bef6525a6d35fd2811e2d"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_0",
       "filename": "src/lib/data/storefront.ts",
       "durability": {
-        "6575738b49d3537b2ba33f43d1849d91": {
-          "codeHash": "d66607466df7a2ef7f40618264869190",
+        "ed7cf3c5d36bef6525a6d35fd2811e2d": {
+          "codeHash": "77f428b688c323b0adc2382851d75b17",
           "runtimeEnvVarsRead": [
             "INTERNAL_API_URL",
             "NEXT_OTEL_FETCH_DISABLED",
@@ -269,16 +269,16 @@
     "80fd223e5d705772d7a81c1ea6ac29654e904347dc": {
       "workers": {
         "app/(storefront)/collections/[slug]/page": {
-          "moduleId": 58893,
+          "moduleId": 15931,
           "async": false,
-          "durability": "6575738b49d3537b2ba33f43d1849d91"
+          "durability": "ed7cf3c5d36bef6525a6d35fd2811e2d"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_10",
       "filename": "src/lib/data/storefront.ts",
       "durability": {
-        "6575738b49d3537b2ba33f43d1849d91": {
-          "codeHash": "d66607466df7a2ef7f40618264869190",
+        "ed7cf3c5d36bef6525a6d35fd2811e2d": {
+          "codeHash": "77f428b688c323b0adc2382851d75b17",
           "runtimeEnvVarsRead": [
             "INTERNAL_API_URL",
             "NEXT_OTEL_FETCH_DISABLED",
@@ -301,16 +301,16 @@
     "c0105942414ae0986ea93cbf334a907de417ab080f": {
       "workers": {
         "app/(storefront)/collections/[slug]/page": {
-          "moduleId": 58893,
+          "moduleId": 15931,
           "async": false,
-          "durability": "6575738b49d3537b2ba33f43d1849d91"
+          "durability": "ed7cf3c5d36bef6525a6d35fd2811e2d"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_9",
       "filename": "src/lib/data/storefront.ts",
       "durability": {
-        "6575738b49d3537b2ba33f43d1849d91": {
-          "codeHash": "d66607466df7a2ef7f40618264869190",
+        "ed7cf3c5d36bef6525a6d35fd2811e2d": {
+          "codeHash": "77f428b688c323b0adc2382851d75b17",
           "runtimeEnvVarsRead": [
             "INTERNAL_API_URL",
             "NEXT_OTEL_FETCH_DISABLED",
@@ -333,16 +333,16 @@
     "c03918a9b8af3e4c0f85041339a44c9374c55e6f53": {
       "workers": {
         "app/(storefront)/collections/[slug]/page": {
-          "moduleId": 58893,
+          "moduleId": 15931,
           "async": false,
-          "durability": "6575738b49d3537b2ba33f43d1849d91"
+          "durability": "ed7cf3c5d36bef6525a6d35fd2811e2d"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_7",
       "filename": "src/lib/data/storefront.ts",
       "durability": {
-        "6575738b49d3537b2ba33f43d1849d91": {
-          "codeHash": "d66607466df7a2ef7f40618264869190",
+        "ed7cf3c5d36bef6525a6d35fd2811e2d": {
+          "codeHash": "77f428b688c323b0adc2382851d75b17",
           "runtimeEnvVarsRead": [
             "INTERNAL_API_URL",
             "NEXT_OTEL_FETCH_DISABLED",
@@ -365,16 +365,16 @@
     "c0544bb179e23f6df24edfd8da400c3bfc98f23dda": {
       "workers": {
         "app/(storefront)/collections/[slug]/page": {
-          "moduleId": 58893,
+          "moduleId": 15931,
           "async": false,
-          "durability": "6575738b49d3537b2ba33f43d1849d91"
+          "durability": "ed7cf3c5d36bef6525a6d35fd2811e2d"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_2",
       "filename": "src/lib/data/storefront.ts",
       "durability": {
-        "6575738b49d3537b2ba33f43d1849d91": {
-          "codeHash": "d66607466df7a2ef7f40618264869190",
+        "ed7cf3c5d36bef6525a6d35fd2811e2d": {
+          "codeHash": "77f428b688c323b0adc2382851d75b17",
           "runtimeEnvVarsRead": [
             "INTERNAL_API_URL",
             "NEXT_OTEL_FETCH_DISABLED",
@@ -397,16 +397,16 @@
     "c08608daf7875c197b672a4b58bd3329f481451afc": {
       "workers": {
         "app/(storefront)/collections/[slug]/page": {
-          "moduleId": 58893,
+          "moduleId": 15931,
           "async": false,
-          "durability": "6575738b49d3537b2ba33f43d1849d91"
+          "durability": "ed7cf3c5d36bef6525a6d35fd2811e2d"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_14",
       "filename": "src/lib/data/storefront.ts",
       "durability": {
-        "6575738b49d3537b2ba33f43d1849d91": {
-          "codeHash": "d66607466df7a2ef7f40618264869190",
+        "ed7cf3c5d36bef6525a6d35fd2811e2d": {
+          "codeHash": "77f428b688c323b0adc2382851d75b17",
           "runtimeEnvVarsRead": [
             "INTERNAL_API_URL",
             "NEXT_OTEL_FETCH_DISABLED",
@@ -429,16 +429,16 @@
     "c0be563e44c7c982a46b436ef5c9f60c92a82f7838": {
       "workers": {
         "app/(storefront)/collections/[slug]/page": {
-          "moduleId": 58893,
+          "moduleId": 15931,
           "async": false,
-          "durability": "6575738b49d3537b2ba33f43d1849d91"
+          "durability": "ed7cf3c5d36bef6525a6d35fd2811e2d"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_4",
       "filename": "src/lib/data/storefront.ts",
       "durability": {
-        "6575738b49d3537b2ba33f43d1849d91": {
-          "codeHash": "d66607466df7a2ef7f40618264869190",
+        "ed7cf3c5d36bef6525a6d35fd2811e2d": {
+          "codeHash": "77f428b688c323b0adc2382851d75b17",
           "runtimeEnvVarsRead": [
             "INTERNAL_API_URL",
             "NEXT_OTEL_FETCH_DISABLED",
@@ -461,16 +461,48 @@
     "c0c75ca7ef5970148af681b4d3cd47c12e28bd117e": {
       "workers": {
         "app/(storefront)/collections/[slug]/page": {
-          "moduleId": 58893,
+          "moduleId": 15931,
           "async": false,
-          "durability": "6575738b49d3537b2ba33f43d1849d91"
+          "durability": "ed7cf3c5d36bef6525a6d35fd2811e2d"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_12",
       "filename": "src/lib/data/storefront.ts",
       "durability": {
-        "6575738b49d3537b2ba33f43d1849d91": {
-          "codeHash": "d66607466df7a2ef7f40618264869190",
+        "ed7cf3c5d36bef6525a6d35fd2811e2d": {
+          "codeHash": "77f428b688c323b0adc2382851d75b17",
+          "runtimeEnvVarsRead": [
+            "INTERNAL_API_URL",
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_PUBLIC_APP_URL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
+    },
+    "c050f278246c10b51fa7f4f1804d1c5915549fbdd8": {
+      "workers": {
+        "app/(storefront)/collections/[slug]/page": {
+          "moduleId": 15931,
+          "async": false,
+          "durability": "b62f24d1001fccf1df905c5054188102"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/app/(storefront)/collections/layout.tsx",
+      "durability": {
+        "b62f24d1001fccf1df905c5054188102": {
+          "codeHash": "69b2d90ded363da7166ab9641eef0b97",
           "runtimeEnvVarsRead": [
             "INTERNAL_API_URL",
             "NEXT_OTEL_FETCH_DISABLED",
@@ -493,16 +525,16 @@
     "c0147ed07aa1bf1ba3656930baa0ea8fcfd21bc03e": {
       "workers": {
         "app/(storefront)/collections/[slug]/page": {
-          "moduleId": 58893,
+          "moduleId": 15931,
           "async": false,
-          "durability": "19eb390b1ec93b1891042949209906d7"
+          "durability": "6d47d3f3c18a897606958e57f6ce2e61"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_0",
       "filename": "src/app/(storefront)/collections/[slug]/page.tsx",
       "durability": {
-        "19eb390b1ec93b1891042949209906d7": {
-          "codeHash": "8a900faa228b444da750127e980af210",
+        "6d47d3f3c18a897606958e57f6ce2e61": {
+          "codeHash": "5d495b7a6dd9a96876396f9310f0b433",
           "runtimeEnvVarsRead": [
             "INTERNAL_API_URL",
             "NEXT_OTEL_FETCH_DISABLED",

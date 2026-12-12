@@ -5,6 +5,7 @@
   "/(storefront)/campaign/[slug]/page": "app/(storefront)/campaign/[slug]/page.js",
   "/(storefront)/checkout/page": "app/(storefront)/checkout/page.js",
   "/(storefront)/collections/[slug]/page": "app/(storefront)/collections/[slug]/page.js",
+  "/(storefront)/collections/page": "app/(storefront)/collections/page.js",
   "/(storefront)/faq/page": "app/(storefront)/faq/page.js",
   "/(storefront)/login/page": "app/(storefront)/login/page.js",
   "/(storefront)/my/wishlists/page": "app/(storefront)/my/wishlists/page.js",

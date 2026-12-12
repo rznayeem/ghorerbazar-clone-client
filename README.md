@@ -1,6 +1,6 @@
 # Adi Swad (আদি স্বাদ) Client — Next.js App Router
 
-Full-featured **Adi Swad (আদি স্বাদ)** storefront + Business Admin Dashboard built with Next.js 15, TypeScript, Tailwind CSS, and Lucide icons.
+Full-featured **Adi Swad (আদি স্বাদ)** storefront + Business Admin Dashboard built with Next.js 16 (Cache Components + Partial Prerendering), React 19, TypeScript, Tailwind CSS, shadcn/ui, and Lucide icons.
 
 ## Brand Theme (Extracted from Logo)
 - **Primary Apricot-Orange:** `#FF9149`

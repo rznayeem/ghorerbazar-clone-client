@@ -4130,6 +4130,8 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                 }
             case "BRANDS":
                 {
+                    // Adi Swad is a single heritage brand (zero sub-brands) — skip legacy multi-brand grids on live storefront
+                    if (!editable) return null;
                     const displayBrands = sec.brandIds && sec.brandIds.length > 0 ? sec.brandIds.map((id)=>catalog.brands.find((b)=>b.id === id)).filter((b)=>Boolean(b)) : catalog.brands;
                     if (!displayBrands.length && !editable) return null;
                     const cols = sec.columns || 5;
@@ -4150,7 +4152,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                         className: "gb-section-head text-[18px] sm:text-[20px] font-bold text-[var(--title-color)]"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 1196,
+                                        lineNumber: 1198,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SmartLink, {
@@ -4165,18 +4167,18 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                 })
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1209,
+                                            lineNumber: 1211,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 1204,
+                                        lineNumber: 1206,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                lineNumber: 1195,
+                                lineNumber: 1197,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4202,12 +4204,12 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                     className: "h-[64px] w-auto max-w-[124px] object-contain transition-transform group-hover:scale-105"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1238,
+                                                    lineNumber: 1240,
                                                     columnNumber: 23
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 1236,
+                                                lineNumber: 1238,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -4219,7 +4221,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                 className: "text-xs font-semibold text-gray-700 group-hover:text-[var(--primary-color)]"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 1244,
+                                                lineNumber: 1246,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(ImageUploadOverlay, {
@@ -4232,25 +4234,25 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                     })
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 1250,
+                                                lineNumber: 1252,
                                                 columnNumber: 21
                                             }, this)
                                         ]
                                     }, brand.id, true, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 1220,
+                                        lineNumber: 1222,
                                         columnNumber: 19
                                     }, this);
                                 })
                             }, void 0, false, {
                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                lineNumber: 1216,
+                                lineNumber: 1218,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                        lineNumber: 1194,
+                        lineNumber: 1196,
                         columnNumber: 11
                     }, this);
                 }
@@ -4265,7 +4267,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                     onUpdate: patchSection
                 }, void 0, false, {
                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                    lineNumber: 1267,
+                    lineNumber: 1269,
                     columnNumber: 11
                 }, this);
             case "PRODUCT_GRID":
@@ -4291,7 +4293,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                 className: "gb-section-head text-[18px] sm:text-[22px] font-bold text-[var(--title-color)]"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 1295,
+                                                lineNumber: 1297,
                                                 columnNumber: 17
                                             }, this),
                                             sec.subtitle ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -4305,13 +4307,13 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                 className: "text-xs text-gray-500 mt-1 pb-2"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 1304,
+                                                lineNumber: 1306,
                                                 columnNumber: 19
                                             }, this) : null
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 1294,
+                                        lineNumber: 1296,
                                         columnNumber: 15
                                     }, this),
                                     sec.viewAllHref || isEditorInteractive ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SmartLink, {
@@ -4326,18 +4328,18 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                 })
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1320,
+                                            lineNumber: 1322,
                                             columnNumber: 19
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 1315,
+                                        lineNumber: 1317,
                                         columnNumber: 17
                                     }, this) : null
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                lineNumber: 1293,
+                                lineNumber: 1295,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4353,18 +4355,18 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                         }
                                     }, p.id, false, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 1330,
+                                        lineNumber: 1332,
                                         columnNumber: 17
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                lineNumber: 1328,
+                                lineNumber: 1330,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                        lineNumber: 1292,
+                        lineNumber: 1294,
                         columnNumber: 11
                     }, this);
                 }
@@ -4392,12 +4394,12 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                     className: "w-full h-auto max-h-[420px] object-cover"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1354,
+                                    lineNumber: 1356,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                lineNumber: 1352,
+                                lineNumber: 1354,
                                 columnNumber: 13
                             }, this),
                             (sec.subtitle || sec.ctaText) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4413,7 +4415,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                         className: "text-xl sm:text-3xl font-extrabold"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 1363,
+                                        lineNumber: 1365,
                                         columnNumber: 17
                                     }, this),
                                     sec.subtitle && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -4426,7 +4428,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                         className: "text-xs sm:text-sm opacity-90 mt-1"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 1371,
+                                        lineNumber: 1373,
                                         columnNumber: 19
                                     }, this),
                                     sec.ctaText && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SmartLink, {
@@ -4444,18 +4446,18 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                 })
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1386,
+                                            lineNumber: 1388,
                                             columnNumber: 21
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 1380,
+                                        lineNumber: 1382,
                                         columnNumber: 19
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                lineNumber: 1362,
+                                lineNumber: 1364,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(ImageUploadOverlay, {
@@ -4466,13 +4468,13 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                     })
                             }, void 0, false, {
                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                lineNumber: 1391,
+                                lineNumber: 1393,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                        lineNumber: 1351,
+                        lineNumber: 1353,
                         columnNumber: 11
                     }, this);
                 }
@@ -4495,7 +4497,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                 className: "text-lg sm:text-xl font-extrabold text-[var(--title-color)]"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                lineNumber: 1410,
+                                lineNumber: 1412,
                                 columnNumber: 15
                             }, this) : null,
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4514,14 +4516,14 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                 className: "absolute inset-0 w-full h-full object-cover opacity-85 group-hover/img:scale-[1.02] transition-transform duration-300"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 1428,
+                                                lineNumber: 1430,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent pointer-events-none"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 1434,
+                                                lineNumber: 1436,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(ImageUploadOverlay, {
@@ -4541,7 +4543,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                 }
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 1435,
+                                                lineNumber: 1437,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4566,7 +4568,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                         className: "text-lg font-extrabold"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1445,
+                                                        lineNumber: 1447,
                                                         columnNumber: 21
                                                     }, this),
                                                     (it.subtitle || isEditorInteractive) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -4589,7 +4591,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                         className: "text-xs text-gray-200"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1457,
+                                                        lineNumber: 1459,
                                                         columnNumber: 23
                                                     }, this),
                                                     it.ctaText ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SmartLink, {
@@ -4613,35 +4615,35 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                             }
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                            lineNumber: 1476,
+                                                            lineNumber: 1478,
                                                             columnNumber: 25
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1471,
+                                                        lineNumber: 1473,
                                                         columnNumber: 23
                                                     }, this) : null
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 1444,
+                                                lineNumber: 1446,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, it.id || idx, true, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 1421,
+                                        lineNumber: 1423,
                                         columnNumber: 17
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                lineNumber: 1419,
+                                lineNumber: 1421,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                        lineNumber: 1408,
+                        lineNumber: 1410,
                         columnNumber: 11
                     }, this);
                 }
@@ -4673,20 +4675,20 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                             }
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1509,
+                                            lineNumber: 1511,
                                             columnNumber: 19
                                         }, this) : null,
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(CountdownBadge, {
                                             endsAt: sec.countdownEndsAt
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1517,
+                                            lineNumber: 1519,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1507,
+                                    lineNumber: 1509,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -4700,7 +4702,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                     className: "text-xl sm:text-3xl font-extrabold leading-tight"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1519,
+                                    lineNumber: 1521,
                                     columnNumber: 15
                                 }, this),
                                 (sec.subtitle || isEditorInteractive) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -4714,7 +4716,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                     className: "text-xs sm:text-sm opacity-90 max-w-2xl"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1528,
+                                    lineNumber: 1530,
                                     columnNumber: 17
                                 }, this),
                                 sec.ctaText ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SmartLink, {
@@ -4733,20 +4735,20 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                 })
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1544,
+                                            lineNumber: 1546,
                                             columnNumber: 19
                                         }, this),
                                         " →"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1538,
+                                    lineNumber: 1540,
                                     columnNumber: 17
                                 }, this) : null
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                            lineNumber: 1506,
+                            lineNumber: 1508,
                             columnNumber: 13
                         }, this),
                         sec.imageUrl ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4758,7 +4760,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                     className: "w-full h-48 object-cover"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1550,
+                                    lineNumber: 1552,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(ImageUploadOverlay, {
@@ -4769,19 +4771,19 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                         })
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1551,
+                                    lineNumber: 1553,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                            lineNumber: 1549,
+                            lineNumber: 1551,
                             columnNumber: 15
                         }, this) : null
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                    lineNumber: 1497,
+                    lineNumber: 1499,
                     columnNumber: 11
                 }, this);
             case "SPLIT_STORY":
@@ -4805,7 +4807,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                         className: "w-full h-64 object-cover"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 1571,
+                                        lineNumber: 1573,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(ImageUploadOverlay, {
@@ -4816,13 +4818,13 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                             })
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 1572,
+                                        lineNumber: 1574,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                lineNumber: 1570,
+                                lineNumber: 1572,
                                 columnNumber: 15
                             }, this) : null,
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4841,7 +4843,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                         }
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 1577,
+                                        lineNumber: 1579,
                                         columnNumber: 17
                                     }, this) : null,
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -4855,7 +4857,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                         className: "text-xl sm:text-2xl font-extrabold leading-snug"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 1586,
+                                        lineNumber: 1588,
                                         columnNumber: 15
                                     }, this),
                                     (sec.subtitle || isEditorInteractive) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -4869,7 +4871,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                         className: "text-xs sm:text-sm opacity-85 leading-relaxed"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 1595,
+                                        lineNumber: 1597,
                                         columnNumber: 17
                                     }, this),
                                     sec.ctaText ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SmartLink, {
@@ -4888,26 +4890,26 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                     })
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 1611,
+                                                lineNumber: 1613,
                                                 columnNumber: 19
                                             }, this),
                                             " →"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 1605,
+                                        lineNumber: 1607,
                                         columnNumber: 17
                                     }, this) : null
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                lineNumber: 1575,
+                                lineNumber: 1577,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                        lineNumber: 1560,
+                        lineNumber: 1562,
                         columnNumber: 11
                     }, this);
                 }
@@ -4939,7 +4941,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                         className: "text-xl sm:text-2xl font-extrabold"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 1639,
+                                        lineNumber: 1641,
                                         columnNumber: 15
                                     }, this),
                                     sec.subtitle ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -4953,13 +4955,13 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                         className: "text-xs sm:text-sm text-gray-500 mt-1 max-w-2xl"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 1648,
+                                        lineNumber: 1650,
                                         columnNumber: 17
                                     }, this) : null
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                lineNumber: 1638,
+                                lineNumber: 1640,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4976,7 +4978,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                         className: "w-full h-full object-cover"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1666,
+                                                        lineNumber: 1668,
                                                         columnNumber: 23
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(ImageUploadOverlay, {
@@ -4996,13 +4998,13 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                         }
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1667,
+                                                        lineNumber: 1669,
                                                         columnNumber: 23
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 1665,
+                                                lineNumber: 1667,
                                                 columnNumber: 21
                                             }, this) : null,
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5029,7 +5031,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                                 className: "inline-block px-2.5 py-0.5 rounded-full bg-[#FFF4EB] text-[#ff9149] text-[10px] font-extrabold uppercase"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 1681,
+                                                                lineNumber: 1683,
                                                                 columnNumber: 25
                                                             }, this) : null,
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -5051,7 +5053,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                                 className: "text-base font-extrabold text-[#1e1e1e]"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 1692,
+                                                                lineNumber: 1694,
                                                                 columnNumber: 23
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -5073,13 +5075,13 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                                 className: "text-xs text-gray-600 leading-relaxed"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 1703,
+                                                                lineNumber: 1705,
                                                                 columnNumber: 23
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1679,
+                                                        lineNumber: 1681,
                                                         columnNumber: 21
                                                     }, this),
                                                     it.ctaText ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SmartLink, {
@@ -5104,7 +5106,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                                 }
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 1721,
+                                                                lineNumber: 1723,
                                                                 columnNumber: 25
                                                             }, this),
                                                             " ",
@@ -5112,30 +5114,30 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1716,
+                                                        lineNumber: 1718,
                                                         columnNumber: 23
                                                     }, this) : null
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 1678,
+                                                lineNumber: 1680,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, it.id || idx, true, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 1660,
+                                        lineNumber: 1662,
                                         columnNumber: 17
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                lineNumber: 1658,
+                                lineNumber: 1660,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                        lineNumber: 1629,
+                        lineNumber: 1631,
                         columnNumber: 11
                     }, this);
                 }
@@ -5154,7 +5156,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                     onUpdateSection: patchSection
                 }, void 0, false, {
                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                    lineNumber: 1743,
+                    lineNumber: 1745,
                     columnNumber: 11
                 }, this);
             case "RICH_TEXT":
@@ -5178,7 +5180,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                             className: "gb-section-head text-xl sm:text-2xl font-extrabold mb-4"
                         }, void 0, false, {
                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                            lineNumber: 1770,
+                            lineNumber: 1772,
                             columnNumber: 15
                         }, this) : null,
                         isEditorInteractive ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5194,7 +5196,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                             className: "gb-rich-html text-sm leading-relaxed outline-none rounded-lg p-2 -m-2 focus:ring-2 focus:ring-[#ff9149]"
                         }, void 0, false, {
                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                            lineNumber: 1780,
+                            lineNumber: 1782,
                             columnNumber: 15
                         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "gb-rich-html text-sm leading-relaxed",
@@ -5203,13 +5205,13 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                             }
                         }, void 0, false, {
                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                            lineNumber: 1791,
+                            lineNumber: 1793,
                             columnNumber: 15
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                    lineNumber: 1760,
+                    lineNumber: 1762,
                     columnNumber: 11
                 }, this);
             case "FAQ_ACCORDION":
@@ -5233,7 +5235,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                     className: "text-xl sm:text-2xl font-extrabold text-[#1e1e1e]"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1806,
+                                    lineNumber: 1808,
                                     columnNumber: 15
                                 }, this),
                                 sec.subtitle ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -5247,13 +5249,13 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                     className: "text-xs text-gray-500 mt-1"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1815,
+                                    lineNumber: 1817,
                                     columnNumber: 17
                                 }, this) : null
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                            lineNumber: 1805,
+                            lineNumber: 1807,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5291,20 +5293,20 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                     className: "text-sm font-extrabold text-[#1e1e1e]"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1839,
+                                                    lineNumber: 1841,
                                                     columnNumber: 23
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$511$2e$0_react$40$19$2e$3$2e$1$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$down$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronDown$3e$__["ChevronDown"], {
                                                     className: `w-4 h-4 text-[#ff9149] shrink-0 transition-transform ${open ? "rotate-180" : ""}`
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1850,
+                                                    lineNumber: 1852,
                                                     columnNumber: 23
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1831,
+                                            lineNumber: 1833,
                                             columnNumber: 21
                                         }, this),
                                         open && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -5326,25 +5328,25 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                             className: "text-xs text-gray-600 leading-relaxed mt-2"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1853,
+                                            lineNumber: 1855,
                                             columnNumber: 23
                                         }, this)
                                     ]
                                 }, q.id || idx, true, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1830,
+                                    lineNumber: 1832,
                                     columnNumber: 19
                                 }, this);
                             })
                         }, void 0, false, {
                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                            lineNumber: 1825,
+                            lineNumber: 1827,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                    lineNumber: 1801,
+                    lineNumber: 1803,
                     columnNumber: 11
                 }, this);
             case "VIDEO_SPOTLIGHT":
@@ -5365,12 +5367,12 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                 allowFullScreen: true
                             }, void 0, false, {
                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                lineNumber: 1880,
+                                lineNumber: 1882,
                                 columnNumber: 17
                             }, this) : null
                         }, void 0, false, {
                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                            lineNumber: 1878,
+                            lineNumber: 1880,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5387,7 +5389,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                     className: "text-xl font-extrabold text-[var(--title-color)]"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1890,
+                                    lineNumber: 1892,
                                     columnNumber: 15
                                 }, this),
                                 (sec.subtitle || isEditorInteractive) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -5401,7 +5403,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                     className: "text-sm text-gray-600 leading-relaxed"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1899,
+                                    lineNumber: 1901,
                                     columnNumber: 17
                                 }, this),
                                 sec.ctaText ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SmartLink, {
@@ -5420,26 +5422,26 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                 })
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1915,
+                                            lineNumber: 1917,
                                             columnNumber: 19
                                         }, this),
                                         " →"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1909,
+                                    lineNumber: 1911,
                                     columnNumber: 17
                                 }, this) : null
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                            lineNumber: 1889,
+                            lineNumber: 1891,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                    lineNumber: 1874,
+                    lineNumber: 1876,
                     columnNumber: 11
                 }, this);
             case "COMBO_DEALS":
@@ -5465,7 +5467,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                         className: "gb-section-head text-[18px] sm:text-[20px] font-bold text-[var(--title-color)]"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 1931,
+                                        lineNumber: 1933,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SmartLink, {
@@ -5480,18 +5482,18 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                 })
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1944,
+                                            lineNumber: 1946,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 1939,
+                                        lineNumber: 1941,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                lineNumber: 1930,
+                                lineNumber: 1932,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5515,14 +5517,14 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                         className: "w-2.5 h-2.5"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1974,
+                                                        lineNumber: 1976,
                                                         columnNumber: 25
                                                     }, this),
                                                     " Edit Combo"
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 1969,
+                                                lineNumber: 1971,
                                                 columnNumber: 23
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5541,12 +5543,12 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                                     className: "w-full h-full object-cover"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                    lineNumber: 1980,
+                                                                    lineNumber: 1982,
                                                                     columnNumber: 27
                                                                 }, this)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 1979,
+                                                                lineNumber: 1981,
                                                                 columnNumber: 25
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(ImageUploadOverlay, {
@@ -5559,13 +5561,13 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                                     })
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 1982,
+                                                                lineNumber: 1984,
                                                                 columnNumber: 25
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1978,
+                                                        lineNumber: 1980,
                                                         columnNumber: 23
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5578,14 +5580,14 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                                         className: "w-3 h-3"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                        lineNumber: 1992,
+                                                                        lineNumber: 1994,
                                                                         columnNumber: 27
                                                                     }, this),
                                                                     " Bundle Pack"
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 1991,
+                                                                lineNumber: 1993,
                                                                 columnNumber: 25
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -5598,7 +5600,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                                 className: "font-bold text-sm text-[var(--title-color)] line-clamp-2"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 1994,
+                                                                lineNumber: 1996,
                                                                 columnNumber: 25
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5609,7 +5611,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                                         children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$formatters$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatTaka"])(combo.price)
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                        lineNumber: 2002,
+                                                                        lineNumber: 2004,
                                                                         columnNumber: 27
                                                                     }, this),
                                                                     save > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -5620,25 +5622,25 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                        lineNumber: 2004,
+                                                                        lineNumber: 2006,
                                                                         columnNumber: 29
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 2001,
+                                                                lineNumber: 2003,
                                                                 columnNumber: 25
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1990,
+                                                        lineNumber: 1992,
                                                         columnNumber: 23
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 1977,
+                                                lineNumber: 1979,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5664,35 +5666,35 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                             })
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 2024,
+                                                        lineNumber: 2026,
                                                         columnNumber: 25
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 2012,
+                                                    lineNumber: 2014,
                                                     columnNumber: 23
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 2011,
+                                                lineNumber: 2013,
                                                 columnNumber: 21
                                             }, this)
                                         ]
                                     }, combo.id, true, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 1956,
+                                        lineNumber: 1958,
                                         columnNumber: 19
                                     }, this);
                                 })
                             }, void 0, false, {
                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                lineNumber: 1951,
+                                lineNumber: 1953,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                        lineNumber: 1929,
+                        lineNumber: 1931,
                         columnNumber: 11
                     }, this);
                 }
@@ -5716,7 +5718,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                         className: "gb-section-head text-[18px] sm:text-[20px] font-bold text-[var(--title-color)]"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 2048,
+                                        lineNumber: 2050,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SmartLink, {
@@ -5731,18 +5733,18 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                 })
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 2061,
+                                            lineNumber: 2063,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 2056,
+                                        lineNumber: 2058,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                lineNumber: 2047,
+                                lineNumber: 2049,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5758,12 +5760,12 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                         }
                                     }, p.id, false, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 2070,
+                                        lineNumber: 2072,
                                         columnNumber: 17
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                lineNumber: 2068,
+                                lineNumber: 2070,
                                 columnNumber: 13
                             }, this),
                             hasMoreJustForYou && onLoadMoreJustForYou && !editable && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5779,18 +5781,18 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                     children: loadingMoreJustForYou ? "Loading..." : "Load More"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 2085,
+                                    lineNumber: 2087,
                                     columnNumber: 17
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                lineNumber: 2084,
+                                lineNumber: 2086,
                                 columnNumber: 15
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                        lineNumber: 2046,
+                        lineNumber: 2048,
                         columnNumber: 11
                     }, this);
                 }
@@ -5813,12 +5815,12 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                     className: "gb-section-head text-[18px] sm:text-[20px] font-bold text-[var(--title-color)]"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 2107,
+                                    lineNumber: 2109,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                lineNumber: 2106,
+                                lineNumber: 2108,
                                 columnNumber: 13
                             }, this),
                             useCustomItems ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5857,17 +5859,17 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                                     className: `w-4 h-4 ${star <= (it.rating || 5) ? "fill-current" : "text-gray-300"}`
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                    lineNumber: 2139,
+                                                                    lineNumber: 2141,
                                                                     columnNumber: 29
                                                                 }, this)
                                                             }, star, false, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 2127,
+                                                                lineNumber: 2129,
                                                                 columnNumber: 27
                                                             }, this))
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 2125,
+                                                        lineNumber: 2127,
                                                         columnNumber: 23
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -5889,13 +5891,13 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                         className: "text-[14px] text-[#2a2725] leading-relaxed"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 2143,
+                                                        lineNumber: 2145,
                                                         columnNumber: 23
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 2124,
+                                                lineNumber: 2126,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5910,7 +5912,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                                 className: "w-full h-full object-cover"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 2157,
+                                                                lineNumber: 2159,
                                                                 columnNumber: 25
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(ImageUploadOverlay, {
@@ -5932,13 +5934,13 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                                 }
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 2158,
+                                                                lineNumber: 2160,
                                                                 columnNumber: 25
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 2156,
+                                                        lineNumber: 2158,
                                                         columnNumber: 23
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5962,7 +5964,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                                 className: "font-bold text-sm text-[#1e1e1e]"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 2171,
+                                                                lineNumber: 2173,
                                                                 columnNumber: 25
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -5984,30 +5986,30 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                                 className: "text-xs text-gray-500"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 2182,
+                                                                lineNumber: 2184,
                                                                 columnNumber: 25
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 2170,
+                                                        lineNumber: 2172,
                                                         columnNumber: 23
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 2155,
+                                                lineNumber: 2157,
                                                 columnNumber: 21
                                             }, this)
                                         ]
                                     }, it.id || idx, true, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 2120,
+                                        lineNumber: 2122,
                                         columnNumber: 19
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                lineNumber: 2118,
+                                lineNumber: 2120,
                                 columnNumber: 15
                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "grid grid-cols-1 md:grid-cols-3 gap-5",
@@ -6046,17 +6048,17 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                                     className: `w-4 h-4 ${star <= (t.rating || 5) ? "fill-current" : "text-gray-300"}`
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                    lineNumber: 2232,
+                                                                    lineNumber: 2234,
                                                                     columnNumber: 31
                                                                 }, this)
                                                             }, star, false, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 2222,
+                                                                lineNumber: 2224,
                                                                 columnNumber: 29
                                                             }, this))
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 2220,
+                                                        lineNumber: 2222,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -6069,13 +6071,13 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                         className: "text-[14px] text-[#2a2725] leading-relaxed"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 2236,
+                                                        lineNumber: 2238,
                                                         columnNumber: 25
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 2219,
+                                                lineNumber: 2221,
                                                 columnNumber: 23
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6090,7 +6092,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                                 className: "w-12 h-12 object-cover"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 2246,
+                                                                lineNumber: 2248,
                                                                 columnNumber: 27
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(ImageUploadOverlay, {
@@ -6103,13 +6105,13 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                                     })
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 2247,
+                                                                lineNumber: 2249,
                                                                 columnNumber: 27
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 2245,
+                                                        lineNumber: 2247,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6124,7 +6126,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                                 className: "font-bold text-sm text-[#1e1e1e]"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 2256,
+                                                                lineNumber: 2258,
                                                                 columnNumber: 27
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -6137,37 +6139,37 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                                 className: "text-xs text-gray-500"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 2263,
+                                                                lineNumber: 2265,
                                                                 columnNumber: 27
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 2255,
+                                                        lineNumber: 2257,
                                                         columnNumber: 25
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 2244,
+                                                lineNumber: 2246,
                                                 columnNumber: 23
                                             }, this)
                                         ]
                                     }, t.id, true, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 2203,
+                                        lineNumber: 2205,
                                         columnNumber: 21
                                     }, this);
                                 })
                             }, void 0, false, {
                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                lineNumber: 2199,
+                                lineNumber: 2201,
                                 columnNumber: 15
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                        lineNumber: 2105,
+                        lineNumber: 2107,
                         columnNumber: 11
                     }, this);
                 }
@@ -6196,7 +6198,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                     }
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 2294,
+                                    lineNumber: 2296,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -6210,7 +6212,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                     className: "text-xl sm:text-3xl font-extrabold"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 2302,
+                                    lineNumber: 2304,
                                     columnNumber: 15
                                 }, this),
                                 sec.subtitle && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -6224,7 +6226,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                     className: "text-xs sm:text-sm opacity-85"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 2311,
+                                    lineNumber: 2313,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6237,7 +6239,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                     className: "w-4 h-4 text-[#ff9149]"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 2322,
+                                                    lineNumber: 2324,
                                                     columnNumber: 19
                                                 }, this),
                                                 " ",
@@ -6245,7 +6247,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 2321,
+                                            lineNumber: 2323,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -6255,7 +6257,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                     className: "w-4 h-4 text-[#ff9149]"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 2325,
+                                                    lineNumber: 2327,
                                                     columnNumber: 19
                                                 }, this),
                                                 " ",
@@ -6263,19 +6265,19 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 2324,
+                                            lineNumber: 2326,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 2320,
+                                    lineNumber: 2322,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                            lineNumber: 2292,
+                            lineNumber: 2294,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6290,7 +6292,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                             className: "w-4 h-4 text-[#ff9149]"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 2335,
+                                            lineNumber: 2337,
                                             columnNumber: 17
                                         }, this),
                                         " Call ",
@@ -6298,7 +6300,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 2330,
+                                    lineNumber: 2332,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -6312,7 +6314,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                             className: "w-4 h-4"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 2344,
+                                            lineNumber: 2346,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -6323,25 +6325,25 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                 })
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 2345,
+                                            lineNumber: 2347,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 2337,
+                                    lineNumber: 2339,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                            lineNumber: 2329,
+                            lineNumber: 2331,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                    lineNumber: 2283,
+                    lineNumber: 2285,
                     columnNumber: 11
                 }, this);
             case "NEWSLETTER_BANNER":
@@ -6369,7 +6371,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                     }
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 2368,
+                                    lineNumber: 2370,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -6383,7 +6385,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                     className: "text-xl sm:text-2xl font-extrabold"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 2376,
+                                    lineNumber: 2378,
                                     columnNumber: 15
                                 }, this),
                                 (sec.subtitle || isEditorInteractive) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -6397,13 +6399,13 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                     className: "text-xs sm:text-sm opacity-80"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 2385,
+                                    lineNumber: 2387,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                            lineNumber: 2366,
+                            lineNumber: 2368,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
@@ -6425,7 +6427,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                     className: "flex-1 px-4 py-3 rounded-xl bg-white border border-gray-300 text-xs focus:outline-none focus:border-[#ff9149]"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 2406,
+                                    lineNumber: 2408,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -6439,7 +6441,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                             className: "w-3.5 h-3.5"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 2418,
+                                            lineNumber: 2420,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -6450,25 +6452,25 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                 })
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 2419,
+                                            lineNumber: 2421,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 2413,
+                                    lineNumber: 2415,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                            lineNumber: 2395,
+                            lineNumber: 2397,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                    lineNumber: 2357,
+                    lineNumber: 2359,
                     columnNumber: 11
                 }, this);
             case "SPACER_DIVIDER":
@@ -6485,12 +6487,12 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                         className: "w-full"
                     }, void 0, false, {
                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                        lineNumber: 2429,
+                        lineNumber: 2431,
                         columnNumber: 15
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                    lineNumber: 2427,
+                    lineNumber: 2429,
                     columnNumber: 11
                 }, this);
             case "FREEFORM_CANVAS":
@@ -6504,7 +6506,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                     onUpdateSection: patchSection
                 }, void 0, false, {
                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                    lineNumber: 2442,
+                    lineNumber: 2444,
                     columnNumber: 11
                 }, this);
             case "DESIGN_FRAME":
@@ -6517,7 +6519,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                             children: "Select a saved Design Artboard in the right sidebar."
                         }, void 0, false, {
                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                            lineNumber: 2458,
+                            lineNumber: 2460,
                             columnNumber: 13
                         }, this) : null;
                     }
@@ -6531,12 +6533,12 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                             products: catalog.designProducts || catalog.allProducts
                         }, void 0, false, {
                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                            lineNumber: 2465,
+                            lineNumber: 2467,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                        lineNumber: 2464,
+                        lineNumber: 2466,
                         columnNumber: 11
                     }, this);
                 }
@@ -6555,7 +6557,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                         children: "This Page Has No Sections Yet"
                     }, void 0, false, {
                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                        lineNumber: 2479,
+                        lineNumber: 2481,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -6563,7 +6565,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                         children: "Click below to add a Hero Banner, Custom Columns Row, Product Grid, Story Section, FAQ, or Freeform Figma Canvas!"
                     }, void 0, false, {
                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                        lineNumber: 2480,
+                        lineNumber: 2482,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -6575,25 +6577,25 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                 className: "w-4 h-4"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                lineNumber: 2488,
+                                lineNumber: 2490,
                                 columnNumber: 13
                             }, this),
                             " Add First Section"
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                        lineNumber: 2483,
+                        lineNumber: 2485,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                lineNumber: 2478,
+                lineNumber: 2480,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-            lineNumber: 2477,
+            lineNumber: 2479,
             columnNumber: 7
         }, this);
     }
@@ -6603,7 +6605,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                 active: isEditorInteractive
             }, void 0, false, {
                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                lineNumber: 2498,
+                lineNumber: 2500,
                 columnNumber: 7
             }, this),
             sections.map((sec, idx)=>{
@@ -6642,7 +6644,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                     className: `pointer-events-none absolute inset-x-2 inset-y-1 rounded-2xl border-2 transition z-20 ${isSelected ? "border-[#0d99ff] ring-2 ring-[#0d99ff]/20" : "border-transparent group-hover/sec:border-[#ff9149]/75"}`
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 2548,
+                                    lineNumber: 2550,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6654,7 +6656,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                             children: sec.title || sec.type
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 2563,
+                                            lineNumber: 2565,
                                             columnNumber: 19
                                         }, this),
                                         !sec.enabled && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -6662,7 +6664,7 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                             children: "HIDDEN"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 2564,
+                                            lineNumber: 2566,
                                             columnNumber: 36
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -6674,12 +6676,12 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                 className: "w-3.5 h-3.5"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 2571,
+                                                lineNumber: 2573,
                                                 columnNumber: 21
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 2565,
+                                            lineNumber: 2567,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -6691,12 +6693,12 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                 className: "w-3.5 h-3.5"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 2579,
+                                                lineNumber: 2581,
                                                 columnNumber: 21
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 2573,
+                                            lineNumber: 2575,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -6708,12 +6710,12 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                 className: "w-3.5 h-3.5"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 2587,
+                                                lineNumber: 2589,
                                                 columnNumber: 21
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 2581,
+                                            lineNumber: 2583,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -6727,18 +6729,18 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                 className: "w-3.5 h-3.5"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 2595,
+                                                lineNumber: 2597,
                                                 columnNumber: 36
                                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$511$2e$0_react$40$19$2e$3$2e$1$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$eye$2d$off$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__EyeOff$3e$__["EyeOff"], {
                                                 className: "w-3.5 h-3.5 text-amber-300"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 2595,
+                                                lineNumber: 2597,
                                                 columnNumber: 70
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 2589,
+                                            lineNumber: 2591,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -6750,18 +6752,18 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                 className: "w-3.5 h-3.5"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 2603,
+                                                lineNumber: 2605,
                                                 columnNumber: 21
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 2597,
+                                            lineNumber: 2599,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 2557,
+                                    lineNumber: 2559,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6776,25 +6778,25 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                                                 className: "w-3.5 h-3.5"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 2619,
+                                                lineNumber: 2621,
                                                 columnNumber: 21
                                             }, this),
                                             " Add Section Here"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 2614,
+                                        lineNumber: 2616,
                                         columnNumber: 19
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 2608,
+                                    lineNumber: 2610,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                            lineNumber: 2547,
+                            lineNumber: 2549,
                             columnNumber: 15
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6802,20 +6804,20 @@ function StorefrontPageRenderer({ sections, catalog, settingsOverride, editable 
                             children: body
                         }, void 0, false, {
                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                            lineNumber: 2625,
+                            lineNumber: 2627,
                             columnNumber: 13
                         }, this)
                     ]
                 }, sec.id, true, {
                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                    lineNumber: 2521,
+                    lineNumber: 2523,
                     columnNumber: 11
                 }, this);
             })
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-        lineNumber: 2496,
+        lineNumber: 2498,
         columnNumber: 5
     }, this);
 }

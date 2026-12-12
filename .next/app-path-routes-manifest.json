@@ -5,6 +5,7 @@
   "/(storefront)/campaign/[slug]/page": "/campaign/[slug]",
   "/(storefront)/checkout/page": "/checkout",
   "/(storefront)/collections/[slug]/page": "/collections/[slug]",
+  "/(storefront)/collections/page": "/collections",
   "/(storefront)/faq/page": "/faq",
   "/(storefront)/login/page": "/login",
   "/(storefront)/my/wishlists/page": "/my/wishlists",

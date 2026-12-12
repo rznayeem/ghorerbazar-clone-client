@@ -11,6 +11,8 @@ import {
   normalizeBootstrapBrandData,
   normalizeBrandRecord,
   replaceLegacyBrandText,
+  sanitizeProduct,
+  sanitizeTestimonial,
 } from "@/lib/brand";
 import {
   FALLBACK_BOOTSTRAP,
@@ -90,13 +92,6 @@ export interface CampaignPageRecord {
 }
 
 const API_ORIGIN = getServerApiBaseUrl();
-
-function sanitizeProductBrand(product: Product): Product {
-  return {
-    ...product,
-    brand: product.brand ? normalizeBrandRecord(product.brand) : product.brand,
-  };
-}
 
 /**
  * Cached global storefront bootstrap (settings, nav/footer categories, banners, popups, CMS links).
@@ -178,20 +173,26 @@ export async function getHomeData(): Promise<HomeDataPayload> {
   return {
     offline: false,
     sections: {
-      topSelling: (s.topSelling || []).map(sanitizeProductBrand),
-      allNaturalHoney: (s.allNaturalHoney || []).map(sanitizeProductBrand),
-      premiumDates: (s.premiumDates || []).map(sanitizeProductBrand),
-      cookingEssentials: (s.cookingEssentials || []).map(sanitizeProductBrand),
-      organicCertified: (s.organicCertified || []).map(sanitizeProductBrand),
-      comboDeals: (s.comboDeals || []).map(sanitizeProductBrand),
-      justForYou: (s.justForYou || []).map(sanitizeProductBrand),
-      allProducts: (s.allProducts || s.justForYou || []).map(sanitizeProductBrand),
+      topSelling: (s.topSelling || []).map(sanitizeProduct),
+      allNaturalHoney: (s.allNaturalHoney || []).map(sanitizeProduct),
+      premiumDates: (s.premiumDates || []).map(sanitizeProduct),
+      cookingEssentials: (s.cookingEssentials || []).map(sanitizeProduct),
+      organicCertified: (s.organicCertified || []).map(sanitizeProduct),
+      comboDeals: (s.comboDeals || []).map(sanitizeProduct),
+      justForYou: (s.justForYou || []).map(sanitizeProduct),
+      allProducts: (s.allProducts || s.justForYou || []).map(sanitizeProduct),
       totalProductsCount: s.totalProductsCount || 0,
     },
-    testimonials: homeRes.testimonials || [],
-    recentPurchases: homeRes.recentPurchases || [],
+    testimonials: (homeRes.testimonials || []).map(sanitizeTestimonial),
+    recentPurchases: (homeRes.recentPurchases || []).map((rp) => ({
+      ...rp,
+      productName: replaceLegacyBrandText(rp.productName),
+    })),
     designFrames,
-    designProducts,
+    designProducts: designProducts.map((dp) => ({
+      ...dp,
+      name: replaceLegacyBrandText(dp.name),
+    })),
   };
 }
 
@@ -209,7 +210,7 @@ export async function getProductsCatalog(query: CatalogQueryParams = {}): Promis
   if (query.brand) cacheTag(CACHE_TAGS.brand(query.brand));
 
   const qs = new URLSearchParams();
-  if (query.category) qs.set("category", query.category);
+  if (query.category && query.category !== "all") qs.set("category", query.category);
   if (query.brand) qs.set("brand", query.brand);
   if (query.keyword) qs.set("keyword", query.keyword);
   if (query.flag) qs.set("flag", query.flag);
@@ -225,7 +226,7 @@ export async function getProductsCatalog(query: CatalogQueryParams = {}): Promis
     total?: number;
   }>(`${API_ORIGIN}/api/products?${qs.toString()}`);
 
-  const products = (res?.products || []).map(sanitizeProductBrand);
+  const products = (res?.products || []).map(sanitizeProduct);
   return {
     products,
     total: res?.total ?? products.length,
@@ -282,8 +283,8 @@ export async function getProductBySlug(slug: string): Promise<{
   }
 
   return {
-    product: sanitizeProductBrand(res.product),
-    related: (res.related || []).map(sanitizeProductBrand),
+    product: sanitizeProduct(res.product),
+    related: (res.related || []).map(sanitizeProduct),
   };
 }
 
@@ -331,7 +332,7 @@ export async function getCategoryBySlug(slug: string): Promise<Category | null> 
   cacheLife("catalog");
   cacheTag(CACHE_TAGS.categories, CACHE_TAGS.category(slug));
 
-  if (slug === "offer-zone" || slug === "organic-certified") {
+  if (slug === "all" || slug === "offer-zone" || slug === "organic-certified") {
     return null;
   }
   const res = await safeFetchJson<{ success?: boolean; category?: Category }>(
@@ -463,7 +464,26 @@ export async function getCampaignBySlug(slug: string): Promise<{
       ...res.page,
       title: replaceLegacyBrandText(res.page.title),
       subtitle: res.page.subtitle ? replaceLegacyBrandText(res.page.subtitle) : res.page.subtitle,
+      blocks: (res.page.blocks || []).map((blk) => ({
+        ...blk,
+        heading: replaceLegacyBrandText(blk.heading),
+        items: Array.isArray(blk.items)
+          ? blk.items.map((item) => {
+              if (typeof item === "string") return replaceLegacyBrandText(item);
+              if (item && typeof item === "object") {
+                const obj = item as Record<string, unknown>;
+                return Object.fromEntries(
+                  Object.entries(obj).map(([k, v]) => [
+                    k,
+                    typeof v === "string" ? replaceLegacyBrandText(v) : v,
+                  ])
+                );
+              }
+              return item;
+            })
+          : [],
+      })),
     },
-    product: res.product ? sanitizeProductBrand(res.product) : null,
+    product: res.product ? sanitizeProduct(res.product) : null,
   };
 }

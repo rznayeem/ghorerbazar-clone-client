@@ -22,10 +22,7 @@ export default function StorefrontPopups() {
       setAgeGateOpen(false);
       return;
     }
-    if (
-      localStorage.getItem("adiswad_age_verified") !== "1" &&
-      localStorage.getItem("gb_age_verified") !== "1"
-    ) {
+    if (localStorage.getItem("adiswad_age_verified") !== "1") {
       setAgeGateOpen(true);
     }
   }, [settings.ageVerificationEnabled]);
@@ -33,10 +30,7 @@ export default function StorefrontPopups() {
   // Signup Campaign Coupon Popup
   useEffect(() => {
     if (!settings.signupPopupEnabled) return;
-    if (
-      localStorage.getItem("adiswad_signup_popup_dismissed") === "1" ||
-      localStorage.getItem("gb_signup_popup_dismissed") === "1"
-    ) {
+    if (localStorage.getItem("adiswad_signup_popup_dismissed") === "1") {
       return;
     }
     const t = setTimeout(() => setSignupPopupOpen(true), 5000);

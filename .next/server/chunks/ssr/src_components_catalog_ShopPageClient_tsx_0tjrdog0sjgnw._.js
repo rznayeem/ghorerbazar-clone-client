@@ -1,3 +1,0 @@
-module.exports=[13281,a=>{"use strict";var b=a.i(30747),c=a.i(500),d=a.i(47650);a.s(["default",0,function({initialProducts:a,initialTotal:e,initialCategories:f,initialBrands:g}){let h=(0,c.useSearchParams)().get("flag")||"";return(0,b.jsx)(d.default,{title:"All Products",subtitle:"Explore our full range of wood-pressed mustard oil, raw natural honey, pure cow ghee, dates, organic spices & daily staples.",initialFlag:h,initialProducts:h?void 0:a,initialTotal:h?void 0:e,initialCategories:f,initialBrands:g})}])}];
-
-//# sourceMappingURL=src_components_catalog_ShopPageClient_tsx_0tjrdog0sjgnw._.js.map

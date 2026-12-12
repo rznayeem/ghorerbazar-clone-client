@@ -16,7 +16,7 @@ export function resolveImageUrl(url?: string | null): string {
 
 export function getStoredToken(): string | null {
   if (typeof window === "undefined") return null;
-  return localStorage.getItem("adiswad_auth_token") || localStorage.getItem("gb_auth_token");
+  return localStorage.getItem("adiswad_auth_token");
 }
 
 const MUTATION_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);

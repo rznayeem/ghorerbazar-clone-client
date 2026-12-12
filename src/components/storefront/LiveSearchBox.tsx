@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
 import { apiRequest } from "@/lib/api";
+import { replaceLegacyBrandText } from "@/lib/brand";
 import { formatTaka } from "@/lib/formatters";
 import SafeImage from "./SafeImage";
 
@@ -64,7 +65,10 @@ export default function LiveSearchBox({
           `/api/products/live-search?keyword=${encodeURIComponent(trimmed)}`,
           { signal: controller.signal }
         );
-        const hits = res.results || [];
+        const hits = (res.results || []).map((h) => ({
+          ...h,
+          name: replaceLegacyBrandText(h.name),
+        }));
         resultsCountRef.current = hits.length;
         setResults(hits);
         setShowDropdown(true);

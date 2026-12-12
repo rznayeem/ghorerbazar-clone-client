@@ -151,6 +151,25 @@
       }
     }
   },
+  "/collections": {
+    "hints": 114688,
+    "slots": {
+      "children": {
+        "hints": 114752,
+        "slots": {
+          "children": {
+            "hints": 114784,
+            "slots": {
+              "children": {
+                "hints": 114848,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
   "/faq": {
     "hints": 114688,
     "slots": {

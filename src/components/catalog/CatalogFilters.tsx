@@ -136,40 +136,6 @@ export default function CatalogFilters({
         </div>
       </div>
 
-      {brands.length > 1 ? (
-        <div>
-          <h3 className="text-xs font-bold uppercase tracking-wider text-[#78716c] mb-2.5">
-            Brands
-          </h3>
-          <div className="space-y-1">
-            <button
-              type="button"
-              onClick={() => onBrandChange("")}
-              className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-                !brand ? "bg-[#fff4eb] text-[#b84e0a]" : "text-[#5a5550] hover:bg-[#fdf6ee]"
-              }`}
-            >
-              All Brands
-            </button>
-            {brands.map((b) => (
-              <button
-                key={b.id}
-                type="button"
-                onClick={() => onBrandChange(b.slug)}
-                className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold flex justify-between transition-colors ${
-                  brand === b.slug
-                    ? "bg-[#fff4eb] text-[#b84e0a]"
-                    : "text-[#5a5550] hover:bg-[#fdf6ee]"
-                }`}
-              >
-                <span>{b.name}</span>
-                {b._count?.products ? <span className="text-[#8c8279]">({b._count.products})</span> : null}
-              </button>
-            ))}
-          </div>
-        </div>
-      ) : null}
-
       <Button type="button" variant="outline" size="sm" onClick={onReset} className="w-full">
         Reset Filters
       </Button>

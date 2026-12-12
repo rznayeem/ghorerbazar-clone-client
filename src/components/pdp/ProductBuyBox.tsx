@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import type { Product, ProductVariant, StoreSettings } from "@/types/store";
 import { formatTaka } from "@/lib/formatters";
+import { BRAND } from "@/lib/brand";
 import SafeImage from "@/components/storefront/SafeImage";
 import CountdownTimer from "@/components/storefront/CountdownTimer";
 import { Badge } from "@/components/ui/badge";
@@ -64,11 +65,9 @@ export default function ProductBuyBox({
     <div className="lg:col-span-7 flex flex-col justify-between space-y-5">
       <div className="space-y-4">
         <div className="flex flex-wrap items-center gap-2">
-          {product.brand ? (
-            <Link href={`/brand/${product.brand.slug}`}>
-              <Badge variant="warm">{product.brand.name}</Badge>
-            </Link>
-          ) : null}
+          <Link href="/all-brands">
+            <Badge variant="warm">{BRAND.name} Official</Badge>
+          </Link>
           {product.isOrganicCertified ? <Badge variant="success">Organic Certified</Badge> : null}
           {product.isCombo ? <Badge variant="indigo">Combo Bundle</Badge> : null}
           {product.preOrderExclusive ? <Badge variant="purple">Pre-Order Exclusive</Badge> : null}

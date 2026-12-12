@@ -147,12 +147,12 @@ export function StoreProvider({
   // Hydrate browser-only cart, wishlist & auth session (no redundant bootstrap fetch when SSR provided it!)
   useEffect(() => {
     try {
-      const savedCart = localStorage.getItem("adiswad_cart_v1") || localStorage.getItem("gb_cart_v1");
+      const savedCart = localStorage.getItem("adiswad_cart_v1");
       if (savedCart) setCart(JSON.parse(savedCart));
-      const savedWish = localStorage.getItem("adiswad_wishlist_local") || localStorage.getItem("gb_wishlist_local");
+      const savedWish = localStorage.getItem("adiswad_wishlist_local");
       if (savedWish) setWishlistIds(JSON.parse(savedWish));
-      const savedToken = localStorage.getItem("adiswad_auth_token") || localStorage.getItem("gb_auth_token");
-      const savedUser = localStorage.getItem("adiswad_auth_user") || localStorage.getItem("gb_auth_user");
+      const savedToken = localStorage.getItem("adiswad_auth_token");
+      const savedUser = localStorage.getItem("adiswad_auth_user");
       if (savedToken && savedUser) {
         setToken(savedToken);
         setUser(JSON.parse(savedUser));
@@ -375,8 +375,6 @@ export function StoreProvider({
     setUser(null);
     localStorage.removeItem("adiswad_auth_token");
     localStorage.removeItem("adiswad_auth_user");
-    localStorage.removeItem("gb_auth_token");
-    localStorage.removeItem("gb_auth_user");
     showToast("Signed out", "info");
   }, [showToast]);
 

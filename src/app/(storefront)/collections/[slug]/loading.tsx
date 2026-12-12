@@ -1,5 +1,9 @@
-import { CatalogPageSkeleton } from "@/components/storefront/StorefrontSkeletons";
+import { CollectionGridSkeleton } from "@/components/storefront/StorefrontSkeletons";
 
-export default function CollectionLoading() {
-  return <CatalogPageSkeleton />;
+/**
+ * Right-column-only skeleton so the persistent Collection Sidebar & Sort Toolbar
+ * in `collections/layout.tsx` remain rock-solid during cold dynamic streaming.
+ */
+export default function CollectionDataLoading() {
+  return <CollectionGridSkeleton />;
 }

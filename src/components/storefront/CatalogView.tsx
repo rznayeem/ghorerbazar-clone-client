@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Filter, SlidersHorizontal } from "lucide-react";
 import type { Brand, Category, Product } from "@/types/store";
 import { apiRequest } from "@/lib/api";
+import { sanitizeProduct } from "@/lib/brand";
 import ProductCard from "./ProductCard";
 import CountdownTimer from "./CountdownTimer";
 import CatalogFilters from "@/components/catalog/CatalogFilters";
@@ -108,7 +109,7 @@ export default function CatalogView({
       { signal: controller.signal }
     )
       .then((res) => {
-        setProducts(res.products || []);
+        setProducts((res.products || []).map(sanitizeProduct));
         setTotal(res.total || 0);
       })
       .catch((err) => {

@@ -1,3 +1,0 @@
-module.exports=[16429,a=>{"use strict";var b=a.i(30747),c=a.i(500),d=a.i(47650);a.s(["default",0,function({initialCategories:a,initialBrands:e}){let f=(0,c.useSearchParams)(),g=f.get("keyword")||f.get("q")||"";return(0,b.jsx)(d.default,{title:g?`Search Results: "${g}"`:"Search Products",subtitle:g?`Showing matching products across Adi Swad for "${g}"`:"Type a keyword to search our organic food catalog.",initialSearch:g,initialCategories:a,initialBrands:e})}])}];
-
-//# sourceMappingURL=src_components_catalog_SearchPageClient_tsx_1l6zy594g4osa._.js.map

@@ -576,7 +576,13 @@ __turbopack_context__.s([
     "normalizeBrandSettings",
     ()=>normalizeBrandSettings,
     "replaceLegacyBrandText",
-    ()=>replaceLegacyBrandText
+    ()=>replaceLegacyBrandText,
+    "sanitizeLegacyUrl",
+    ()=>sanitizeLegacyUrl,
+    "sanitizeProduct",
+    ()=>sanitizeProduct,
+    "sanitizeTestimonial",
+    ()=>sanitizeTestimonial
 ]);
 const BRAND = {
     name: "Adi Swad",
@@ -651,12 +657,24 @@ const ADI_SWAD_PURITY_SECTION = {
         }
     ]
 };
+// Runtime safeguard regexes (scrubs any un-migrated third-party/legacy DB rows before rendering)
 const LEGACY_BRAND_RE = /ghorer\s*bazar/gi;
+const LEGACY_BENGALI_POSSESSIVE_RE = /ঘরের\s*বাজারের/g;
 const LEGACY_BENGALI_RE = /ঘরের\s*বাজার/g;
-const LEGACY_SUBBRAND_SLUG_RE = /honeyraj|shosti|khejuri|glarvest/i;
+const LEGACY_SUBBRAND_SLUG_RE = /honey\s*raj|shosti|sosti|khejuri|glarvest/i;
 function replaceLegacyBrandText(text) {
     if (!text) return "";
-    return text.replace(LEGACY_BRAND_RE, BRAND.name).replace(LEGACY_BENGALI_RE, BRAND.bengaliName).replace(/shosti\s*food/gi, BRAND.name).replace(/স্বস্তি\s*ফুড/g, BRAND.bengaliName).replace(/honey\s*raj/gi, BRAND.name).replace(/হানিরাজ/g, BRAND.bengaliName).replace(/\bkhejuri\b/gi, BRAND.name).replace(/\bglarvest\b/gi, BRAND.name);
+    return text.replace(/contact@ghorerbazar\.com/gi, BRAND.email).replace(LEGACY_BRAND_RE, BRAND.name).replace(LEGACY_BENGALI_POSSESSIVE_RE, `${BRAND.bengaliName}ের`).replace(LEGACY_BENGALI_RE, BRAND.bengaliName).replace(/shosti\s*food/gi, BRAND.name).replace(/\bshosti\b|\bsosti\b/gi, BRAND.name).replace(/স্বস্তি\s*ফুড|স্বস্তি/g, BRAND.bengaliName).replace(/honey\s*raj/gi, BRAND.name).replace(/হানিরাজ/g, BRAND.bengaliName).replace(/\bkhejuri\b/gi, BRAND.name).replace(/\bglarvest\b/gi, BRAND.name).replace(/\bGB-(\d{4}-\d+)/g, "AS-$1");
+}
+function sanitizeLegacyUrl(url) {
+    if (!url) return "/collections/all";
+    const lower = url.trim().toLowerCase();
+    if (lower.includes("/brand/honeyraj")) return "/collections/honey-2";
+    if (lower.includes("/brand/shosti")) return "/collections/cooking-essentials";
+    if (lower.includes("/brand/khejuri")) return "/collections/dates";
+    if (lower.includes("/brand/glarvest")) return "/collections/organic-certified";
+    if (lower.includes("/brand/ghorer")) return "/collections/all";
+    return url;
 }
 function isLegacySubBrand(b) {
     const s = (b.slug || "").toLowerCase();
@@ -669,11 +687,44 @@ function normalizeBrandRecord(b) {
         return {
             ...b,
             name: BRAND.name,
+            slug: "adi-swad",
             logo: BRAND.logos.main,
             description: replaceLegacyBrandText(b.description) || "Pure, authentic traditional food crafted directly under the Adi Swad (আদি স্বাদ) brand."
         };
     }
     return b;
+}
+function sanitizeProduct(product) {
+    return {
+        ...product,
+        name: replaceLegacyBrandText(product.name),
+        shortDesc: product.shortDesc ? replaceLegacyBrandText(product.shortDesc) : product.shortDesc,
+        description: product.description ? replaceLegacyBrandText(product.description) : product.description,
+        brand: product.brand ? normalizeBrandRecord(product.brand) : product.brand,
+        specs: Array.isArray(product.specs) ? product.specs.map((row)=>({
+                label: replaceLegacyBrandText(row.label),
+                value: row.label.toLowerCase() === "brand" ? BRAND.name : replaceLegacyBrandText(row.value)
+            })) : product.specs,
+        reviews: Array.isArray(product.reviews) ? product.reviews.map((rev)=>({
+                ...rev,
+                comment: replaceLegacyBrandText(rev.comment)
+            })) : product.reviews,
+        comboComponents: Array.isArray(product.comboComponents) ? product.comboComponents.map((cc)=>({
+                ...cc,
+                componentProduct: {
+                    ...cc.componentProduct,
+                    name: replaceLegacyBrandText(cc.componentProduct.name)
+                }
+            })) : product.comboComponents
+    };
+}
+function sanitizeTestimonial(t) {
+    return {
+        ...t,
+        quote: replaceLegacyBrandText(t.quote),
+        authorName: replaceLegacyBrandText(t.authorName),
+        designation: replaceLegacyBrandText(t.designation)
+    };
 }
 function isDefaultBrandLogo(logoUrl) {
     if (!logoUrl) return true;
@@ -691,14 +742,16 @@ function normalizeBrandSettings(incoming) {
         const val = (a || "").trim().toLowerCase();
         return candidates.some((c)=>c.toLowerCase() === val);
     };
-    // Replace any legacy GhorerBazar multi-sub-brand BRANDS strip with Adi Swad's Purity Promise
+    // Replace any legacy multi-sub-brand BRANDS strip with Adi Swad's Purity Promise
     const normalizedSections = Array.isArray(incoming.homepageSections) ? incoming.homepageSections.map((sec)=>{
-        if (sec.type === "BRANDS" && (sec.id === "brands" || /our\s*brands/i.test(sec.title || ""))) {
+        if (sec.type === "BRANDS") {
             return ADI_SWAD_PURITY_SECTION;
         }
         return {
             ...sec,
-            title: replaceLegacyBrandText(sec.title)
+            title: replaceLegacyBrandText(sec.title),
+            subtitle: sec.subtitle ? replaceLegacyBrandText(sec.subtitle) : sec.subtitle,
+            viewAllHref: sec.viewAllHref ? sanitizeLegacyUrl(sec.viewAllHref) : sec.viewAllHref
         };
     }) : incoming.homepageSections;
     return {
@@ -739,28 +792,31 @@ function normalizeBrandSettings(incoming) {
     };
 }
 function normalizeBootstrapBrandData(data) {
-    // Adi Swad is a single heritage brand — filter out legacy GhorerBazar sub-brands (Honeyraj, Shosti, Khejuri, Glarvest)
+    // Adi Swad is a single heritage brand — filter out any legacy sub-brands completely
     const cleanedBrands = (data.brands || []).filter((b)=>!isLegacySubBrand(b)).map((b)=>normalizeBrandRecord(b));
+    const scrubBanner = (bn)=>({
+            ...bn,
+            title: replaceLegacyBrandText(bn.title),
+            altText: bn.altText ? replaceLegacyBrandText(bn.altText) : bn.altText,
+            linkUrl: bn.linkUrl ? sanitizeLegacyUrl(bn.linkUrl) : bn.linkUrl
+        });
     return {
         ...data,
         settings: normalizeBrandSettings(data.settings),
         brands: cleanedBrands,
+        cmsPages: (data.cmsPages || []).map((p)=>({
+                ...p,
+                title: replaceLegacyBrandText(p.title)
+            })),
+        popups: (data.popups || []).map((p)=>({
+                ...p,
+                name: replaceLegacyBrandText(p.name),
+                link: p.link ? sanitizeLegacyUrl(p.link) : p.link
+            })),
         banners: data.banners ? {
-            heroMain: (data.banners.heroMain || []).map((bn)=>({
-                    ...bn,
-                    title: replaceLegacyBrandText(bn.title),
-                    altText: replaceLegacyBrandText(bn.altText)
-                })),
-            heroSide: (data.banners.heroSide || []).map((bn)=>({
-                    ...bn,
-                    title: replaceLegacyBrandText(bn.title),
-                    altText: replaceLegacyBrandText(bn.altText)
-                })),
-            midFull: (data.banners.midFull || []).map((bn)=>({
-                    ...bn,
-                    title: replaceLegacyBrandText(bn.title),
-                    altText: replaceLegacyBrandText(bn.altText)
-                }))
+            heroMain: (data.banners.heroMain || []).map(scrubBanner),
+            heroSide: (data.banners.heroSide || []).map(scrubBanner),
+            midFull: (data.banners.midFull || []).map(scrubBanner)
         } : data.banners
     };
 }
@@ -803,18 +859,42 @@ const CACHE_TAGS = {
     sitemap: "sitemap"
 };
 const STATIC_COLLECTION_SLUGS = [
+    "all",
     "offer-zone",
     "organic-certified",
     "honey-2",
-    "cooking-essentials",
+    "oil-ghee",
     "dates",
-    "mustard-oil",
-    "ghee",
-    "nuts-2",
     "spices",
+    "nuts-seeds",
+    "beverage",
+    "rice",
+    "flours-lentils",
+    "pickle",
+    "organic-5",
+    "functional-food",
+    "cooking-essentials",
+    "sundarban-honey",
+    "black-seed-honey",
+    "lichu-flower-honey",
+    "organic-honey-2",
+    "sidr-honey",
+    "honeycomb",
+    "sachet-box",
+    "safawikalmi",
+    "medjool",
+    "sukkari",
+    "ajwa",
+    "mabroom",
+    "whole-spices",
+    "basic-spices",
+    "mixed-spices",
+    "nuts-2",
+    "seeds",
     "tea-2",
+    "coffee",
     "flours-2",
-    "combo"
+    "lentils"
 ];
 const STATIC_CMS_SLUGS = [
     "about-us",
@@ -969,12 +1049,6 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$fallback$2d$s
 ;
 ;
 const API_ORIGIN = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2d$url$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["getServerApiBaseUrl"])();
-function sanitizeProductBrand(product) {
-    return {
-        ...product,
-        brand: product.brand ? (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$brand$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["normalizeBrandRecord"])(product.brand) : product.brand
-    };
-}
 const $$RSC_SERVER_CACHE_0_INNER = async function getBootstrapData() {
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$cache$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["cacheLife"])("storefront");
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$cache$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["cacheTag"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$cache$2d$tags$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["CACHE_TAGS"].bootstrap, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$cache$2d$tags$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["CACHE_TAGS"].settings, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$cache$2d$tags$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["CACHE_TAGS"].categories, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$cache$2d$tags$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["CACHE_TAGS"].brands, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$cache$2d$tags$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["CACHE_TAGS"].banners, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$cache$2d$tags$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["CACHE_TAGS"].cms);
@@ -1026,20 +1100,26 @@ const $$RSC_SERVER_CACHE_1_INNER = async function getHomeData() {
     return {
         offline: false,
         sections: {
-            topSelling: (s.topSelling || []).map(sanitizeProductBrand),
-            allNaturalHoney: (s.allNaturalHoney || []).map(sanitizeProductBrand),
-            premiumDates: (s.premiumDates || []).map(sanitizeProductBrand),
-            cookingEssentials: (s.cookingEssentials || []).map(sanitizeProductBrand),
-            organicCertified: (s.organicCertified || []).map(sanitizeProductBrand),
-            comboDeals: (s.comboDeals || []).map(sanitizeProductBrand),
-            justForYou: (s.justForYou || []).map(sanitizeProductBrand),
-            allProducts: (s.allProducts || s.justForYou || []).map(sanitizeProductBrand),
+            topSelling: (s.topSelling || []).map(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$brand$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["sanitizeProduct"]),
+            allNaturalHoney: (s.allNaturalHoney || []).map(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$brand$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["sanitizeProduct"]),
+            premiumDates: (s.premiumDates || []).map(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$brand$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["sanitizeProduct"]),
+            cookingEssentials: (s.cookingEssentials || []).map(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$brand$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["sanitizeProduct"]),
+            organicCertified: (s.organicCertified || []).map(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$brand$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["sanitizeProduct"]),
+            comboDeals: (s.comboDeals || []).map(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$brand$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["sanitizeProduct"]),
+            justForYou: (s.justForYou || []).map(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$brand$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["sanitizeProduct"]),
+            allProducts: (s.allProducts || s.justForYou || []).map(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$brand$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["sanitizeProduct"]),
             totalProductsCount: s.totalProductsCount || 0
         },
-        testimonials: homeRes.testimonials || [],
-        recentPurchases: homeRes.recentPurchases || [],
+        testimonials: (homeRes.testimonials || []).map(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$brand$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["sanitizeTestimonial"]),
+        recentPurchases: (homeRes.recentPurchases || []).map((rp)=>({
+                ...rp,
+                productName: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$brand$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["replaceLegacyBrandText"])(rp.productName)
+            })),
         designFrames,
-        designProducts
+        designProducts: designProducts.map((dp)=>({
+                ...dp,
+                name: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$brand$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["replaceLegacyBrandText"])(dp.name)
+            }))
     };
 };
 var $$RSC_SERVER_CACHE_1 = /*#__PURE__*/ Object["defineProperty"](/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$build$2f$webpack$2f$loaders$2f$next$2d$flight$2d$loader$2f$server$2d$reference$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["registerServerReference"])(/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["cache"])(function getHomeData() {
@@ -1054,7 +1134,7 @@ const $$RSC_SERVER_CACHE_2_INNER = async function getProductsCatalog(query = {})
     if (query.category) (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$cache$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["cacheTag"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$cache$2d$tags$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["CACHE_TAGS"].category(query.category));
     if (query.brand) (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$cache$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["cacheTag"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$cache$2d$tags$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["CACHE_TAGS"].brand(query.brand));
     const qs = new URLSearchParams();
-    if (query.category) qs.set("category", query.category);
+    if (query.category && query.category !== "all") qs.set("category", query.category);
     if (query.brand) qs.set("brand", query.brand);
     if (query.keyword) qs.set("keyword", query.keyword);
     if (query.flag) qs.set("flag", query.flag);
@@ -1064,7 +1144,7 @@ const $$RSC_SERVER_CACHE_2_INNER = async function getProductsCatalog(query = {})
     qs.set("skip", String(query.skip ?? 0));
     qs.set("take", String(query.take ?? 20));
     const res = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$cache$2d$tags$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["safeFetchJson"])(`${API_ORIGIN}/api/products?${qs.toString()}`);
-    const products = (res?.products || []).map(sanitizeProductBrand);
+    const products = (res?.products || []).map(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$brand$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["sanitizeProduct"]);
     return {
         products,
         total: res?.total ?? products.length
@@ -1113,8 +1193,8 @@ const $$RSC_SERVER_CACHE_4_INNER = async function getProductBySlug(slug) {
         };
     }
     return {
-        product: sanitizeProductBrand(res.product),
-        related: (res.related || []).map(sanitizeProductBrand)
+        product: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$brand$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["sanitizeProduct"])(res.product),
+        related: (res.related || []).map(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$brand$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["sanitizeProduct"])
     };
 };
 var $$RSC_SERVER_CACHE_4 = /*#__PURE__*/ Object["defineProperty"](/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$build$2f$webpack$2f$loaders$2f$next$2d$flight$2d$loader$2f$server$2d$reference$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["registerServerReference"])(/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["cache"])(function getProductBySlug() {
@@ -1160,7 +1240,7 @@ var getAllCollectionSlugs = $$RSC_SERVER_CACHE_6;
 const $$RSC_SERVER_CACHE_7_INNER = async function getCategoryBySlug(slug) {
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$cache$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["cacheLife"])("catalog");
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$cache$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["cacheTag"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$cache$2d$tags$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["CACHE_TAGS"].categories, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$cache$2d$tags$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["CACHE_TAGS"].category(slug));
-    if (slug === "offer-zone" || slug === "organic-certified") {
+    if (slug === "all" || slug === "offer-zone" || slug === "organic-certified") {
         return null;
     }
     const res = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$cache$2d$tags$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["safeFetchJson"])(`${API_ORIGIN}/api/categories/${encodeURIComponent(slug)}`);
@@ -1279,9 +1359,24 @@ const $$RSC_SERVER_CACHE_14_INNER = async function getCampaignBySlug(slug) {
         page: {
             ...res.page,
             title: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$brand$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["replaceLegacyBrandText"])(res.page.title),
-            subtitle: res.page.subtitle ? (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$brand$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["replaceLegacyBrandText"])(res.page.subtitle) : res.page.subtitle
+            subtitle: res.page.subtitle ? (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$brand$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["replaceLegacyBrandText"])(res.page.subtitle) : res.page.subtitle,
+            blocks: (res.page.blocks || []).map((blk)=>({
+                    ...blk,
+                    heading: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$brand$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["replaceLegacyBrandText"])(blk.heading),
+                    items: Array.isArray(blk.items) ? blk.items.map((item)=>{
+                        if (typeof item === "string") return (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$brand$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["replaceLegacyBrandText"])(item);
+                        if (item && typeof item === "object") {
+                            const obj = item;
+                            return Object.fromEntries(Object.entries(obj).map(([k, v])=>[
+                                    k,
+                                    typeof v === "string" ? (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$brand$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["replaceLegacyBrandText"])(v) : v
+                                ]));
+                        }
+                        return item;
+                    }) : []
+                }))
         },
-        product: res.product ? sanitizeProductBrand(res.product) : null
+        product: res.product ? (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$brand$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["sanitizeProduct"])(res.product) : null
     };
 };
 var $$RSC_SERVER_CACHE_14 = /*#__PURE__*/ Object["defineProperty"](/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$build$2f$webpack$2f$loaders$2f$next$2d$flight$2d$loader$2f$server$2d$reference$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["registerServerReference"])(/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["cache"])(function getCampaignBySlug() {

@@ -1173,6 +1173,8 @@ export default function StorefrontPageRenderer({
       }
 
       case "BRANDS": {
+        // Adi Swad is a single heritage brand (zero sub-brands) — skip legacy multi-brand grids on live storefront
+        if (!editable) return null;
         const displayBrands =
           sec.brandIds && sec.brandIds.length > 0
             ? sec.brandIds

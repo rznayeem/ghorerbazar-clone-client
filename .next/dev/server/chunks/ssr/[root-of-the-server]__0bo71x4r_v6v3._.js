@@ -112,12 +112,12 @@ function StoreProvider({ children, initialBootstrap = null }) {
     // Hydrate browser-only cart, wishlist & auth session (no redundant bootstrap fetch when SSR provided it!)
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
         try {
-            const savedCart = localStorage.getItem("adiswad_cart_v1") || localStorage.getItem("gb_cart_v1");
+            const savedCart = localStorage.getItem("adiswad_cart_v1");
             if (savedCart) setCart(JSON.parse(savedCart));
-            const savedWish = localStorage.getItem("adiswad_wishlist_local") || localStorage.getItem("gb_wishlist_local");
+            const savedWish = localStorage.getItem("adiswad_wishlist_local");
             if (savedWish) setWishlistIds(JSON.parse(savedWish));
-            const savedToken = localStorage.getItem("adiswad_auth_token") || localStorage.getItem("gb_auth_token");
-            const savedUser = localStorage.getItem("adiswad_auth_user") || localStorage.getItem("gb_auth_user");
+            const savedToken = localStorage.getItem("adiswad_auth_token");
+            const savedUser = localStorage.getItem("adiswad_auth_user");
             if (savedToken && savedUser) {
                 setToken(savedToken);
                 setUser(JSON.parse(savedUser));
@@ -337,8 +337,6 @@ function StoreProvider({ children, initialBootstrap = null }) {
         setUser(null);
         localStorage.removeItem("adiswad_auth_token");
         localStorage.removeItem("adiswad_auth_user");
-        localStorage.removeItem("gb_auth_token");
-        localStorage.removeItem("gb_auth_user");
         showToast("Signed out", "info");
     }, [
         showToast
@@ -424,7 +422,7 @@ function StoreProvider({ children, initialBootstrap = null }) {
         children: children
     }, void 0, false, {
         fileName: "[project]/src/context/StoreContext.tsx",
-        lineNumber: 425,
+        lineNumber: 423,
         columnNumber: 5
     }, this);
 }
@@ -905,7 +903,13 @@ __turbopack_context__.s([
     "normalizeBrandSettings",
     ()=>normalizeBrandSettings,
     "replaceLegacyBrandText",
-    ()=>replaceLegacyBrandText
+    ()=>replaceLegacyBrandText,
+    "sanitizeLegacyUrl",
+    ()=>sanitizeLegacyUrl,
+    "sanitizeProduct",
+    ()=>sanitizeProduct,
+    "sanitizeTestimonial",
+    ()=>sanitizeTestimonial
 ]);
 const BRAND = {
     name: "Adi Swad",
@@ -980,12 +984,24 @@ const ADI_SWAD_PURITY_SECTION = {
         }
     ]
 };
+// Runtime safeguard regexes (scrubs any un-migrated third-party/legacy DB rows before rendering)
 const LEGACY_BRAND_RE = /ghorer\s*bazar/gi;
+const LEGACY_BENGALI_POSSESSIVE_RE = /ঘরের\s*বাজারের/g;
 const LEGACY_BENGALI_RE = /ঘরের\s*বাজার/g;
-const LEGACY_SUBBRAND_SLUG_RE = /honeyraj|shosti|khejuri|glarvest/i;
+const LEGACY_SUBBRAND_SLUG_RE = /honey\s*raj|shosti|sosti|khejuri|glarvest/i;
 function replaceLegacyBrandText(text) {
     if (!text) return "";
-    return text.replace(LEGACY_BRAND_RE, BRAND.name).replace(LEGACY_BENGALI_RE, BRAND.bengaliName).replace(/shosti\s*food/gi, BRAND.name).replace(/স্বস্তি\s*ফুড/g, BRAND.bengaliName).replace(/honey\s*raj/gi, BRAND.name).replace(/হানিরাজ/g, BRAND.bengaliName).replace(/\bkhejuri\b/gi, BRAND.name).replace(/\bglarvest\b/gi, BRAND.name);
+    return text.replace(/contact@ghorerbazar\.com/gi, BRAND.email).replace(LEGACY_BRAND_RE, BRAND.name).replace(LEGACY_BENGALI_POSSESSIVE_RE, `${BRAND.bengaliName}ের`).replace(LEGACY_BENGALI_RE, BRAND.bengaliName).replace(/shosti\s*food/gi, BRAND.name).replace(/\bshosti\b|\bsosti\b/gi, BRAND.name).replace(/স্বস্তি\s*ফুড|স্বস্তি/g, BRAND.bengaliName).replace(/honey\s*raj/gi, BRAND.name).replace(/হানিরাজ/g, BRAND.bengaliName).replace(/\bkhejuri\b/gi, BRAND.name).replace(/\bglarvest\b/gi, BRAND.name).replace(/\bGB-(\d{4}-\d+)/g, "AS-$1");
+}
+function sanitizeLegacyUrl(url) {
+    if (!url) return "/collections/all";
+    const lower = url.trim().toLowerCase();
+    if (lower.includes("/brand/honeyraj")) return "/collections/honey-2";
+    if (lower.includes("/brand/shosti")) return "/collections/cooking-essentials";
+    if (lower.includes("/brand/khejuri")) return "/collections/dates";
+    if (lower.includes("/brand/glarvest")) return "/collections/organic-certified";
+    if (lower.includes("/brand/ghorer")) return "/collections/all";
+    return url;
 }
 function isLegacySubBrand(b) {
     const s = (b.slug || "").toLowerCase();
@@ -998,11 +1014,44 @@ function normalizeBrandRecord(b) {
         return {
             ...b,
             name: BRAND.name,
+            slug: "adi-swad",
             logo: BRAND.logos.main,
             description: replaceLegacyBrandText(b.description) || "Pure, authentic traditional food crafted directly under the Adi Swad (আদি স্বাদ) brand."
         };
     }
     return b;
+}
+function sanitizeProduct(product) {
+    return {
+        ...product,
+        name: replaceLegacyBrandText(product.name),
+        shortDesc: product.shortDesc ? replaceLegacyBrandText(product.shortDesc) : product.shortDesc,
+        description: product.description ? replaceLegacyBrandText(product.description) : product.description,
+        brand: product.brand ? normalizeBrandRecord(product.brand) : product.brand,
+        specs: Array.isArray(product.specs) ? product.specs.map((row)=>({
+                label: replaceLegacyBrandText(row.label),
+                value: row.label.toLowerCase() === "brand" ? BRAND.name : replaceLegacyBrandText(row.value)
+            })) : product.specs,
+        reviews: Array.isArray(product.reviews) ? product.reviews.map((rev)=>({
+                ...rev,
+                comment: replaceLegacyBrandText(rev.comment)
+            })) : product.reviews,
+        comboComponents: Array.isArray(product.comboComponents) ? product.comboComponents.map((cc)=>({
+                ...cc,
+                componentProduct: {
+                    ...cc.componentProduct,
+                    name: replaceLegacyBrandText(cc.componentProduct.name)
+                }
+            })) : product.comboComponents
+    };
+}
+function sanitizeTestimonial(t) {
+    return {
+        ...t,
+        quote: replaceLegacyBrandText(t.quote),
+        authorName: replaceLegacyBrandText(t.authorName),
+        designation: replaceLegacyBrandText(t.designation)
+    };
 }
 function isDefaultBrandLogo(logoUrl) {
     if (!logoUrl) return true;
@@ -1020,14 +1069,16 @@ function normalizeBrandSettings(incoming) {
         const val = (a || "").trim().toLowerCase();
         return candidates.some((c)=>c.toLowerCase() === val);
     };
-    // Replace any legacy GhorerBazar multi-sub-brand BRANDS strip with Adi Swad's Purity Promise
+    // Replace any legacy multi-sub-brand BRANDS strip with Adi Swad's Purity Promise
     const normalizedSections = Array.isArray(incoming.homepageSections) ? incoming.homepageSections.map((sec)=>{
-        if (sec.type === "BRANDS" && (sec.id === "brands" || /our\s*brands/i.test(sec.title || ""))) {
+        if (sec.type === "BRANDS") {
             return ADI_SWAD_PURITY_SECTION;
         }
         return {
             ...sec,
-            title: replaceLegacyBrandText(sec.title)
+            title: replaceLegacyBrandText(sec.title),
+            subtitle: sec.subtitle ? replaceLegacyBrandText(sec.subtitle) : sec.subtitle,
+            viewAllHref: sec.viewAllHref ? sanitizeLegacyUrl(sec.viewAllHref) : sec.viewAllHref
         };
     }) : incoming.homepageSections;
     return {
@@ -1068,28 +1119,31 @@ function normalizeBrandSettings(incoming) {
     };
 }
 function normalizeBootstrapBrandData(data) {
-    // Adi Swad is a single heritage brand — filter out legacy GhorerBazar sub-brands (Honeyraj, Shosti, Khejuri, Glarvest)
+    // Adi Swad is a single heritage brand — filter out any legacy sub-brands completely
     const cleanedBrands = (data.brands || []).filter((b)=>!isLegacySubBrand(b)).map((b)=>normalizeBrandRecord(b));
+    const scrubBanner = (bn)=>({
+            ...bn,
+            title: replaceLegacyBrandText(bn.title),
+            altText: bn.altText ? replaceLegacyBrandText(bn.altText) : bn.altText,
+            linkUrl: bn.linkUrl ? sanitizeLegacyUrl(bn.linkUrl) : bn.linkUrl
+        });
     return {
         ...data,
         settings: normalizeBrandSettings(data.settings),
         brands: cleanedBrands,
+        cmsPages: (data.cmsPages || []).map((p)=>({
+                ...p,
+                title: replaceLegacyBrandText(p.title)
+            })),
+        popups: (data.popups || []).map((p)=>({
+                ...p,
+                name: replaceLegacyBrandText(p.name),
+                link: p.link ? sanitizeLegacyUrl(p.link) : p.link
+            })),
         banners: data.banners ? {
-            heroMain: (data.banners.heroMain || []).map((bn)=>({
-                    ...bn,
-                    title: replaceLegacyBrandText(bn.title),
-                    altText: replaceLegacyBrandText(bn.altText)
-                })),
-            heroSide: (data.banners.heroSide || []).map((bn)=>({
-                    ...bn,
-                    title: replaceLegacyBrandText(bn.title),
-                    altText: replaceLegacyBrandText(bn.altText)
-                })),
-            midFull: (data.banners.midFull || []).map((bn)=>({
-                    ...bn,
-                    title: replaceLegacyBrandText(bn.title),
-                    altText: replaceLegacyBrandText(bn.altText)
-                }))
+            heroMain: (data.banners.heroMain || []).map(scrubBanner),
+            heroSide: (data.banners.heroSide || []).map(scrubBanner),
+            midFull: (data.banners.midFull || []).map(scrubBanner)
         } : data.banners
     };
 }

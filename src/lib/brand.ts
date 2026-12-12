@@ -1,4 +1,10 @@
-import type { BootstrapData, HomepageSectionConfig, StoreSettings } from "@/types/store";
+import type {
+  BootstrapData,
+  HomepageSectionConfig,
+  Product,
+  StoreSettings,
+  Testimonial,
+} from "@/types/store";
 
 export const BRAND = {
   name: "Adi Swad",
@@ -76,21 +82,38 @@ export const ADI_SWAD_PURITY_SECTION: HomepageSectionConfig = {
   ],
 };
 
+// Runtime safeguard regexes (scrubs any un-migrated third-party/legacy DB rows before rendering)
 const LEGACY_BRAND_RE = /ghorer\s*bazar/gi;
+const LEGACY_BENGALI_POSSESSIVE_RE = /ঘরের\s*বাজারের/g;
 const LEGACY_BENGALI_RE = /ঘরের\s*বাজার/g;
-const LEGACY_SUBBRAND_SLUG_RE = /honeyraj|shosti|khejuri|glarvest/i;
+const LEGACY_SUBBRAND_SLUG_RE = /honey\s*raj|shosti|sosti|khejuri|glarvest/i;
 
 export function replaceLegacyBrandText(text?: string | null): string {
   if (!text) return "";
   return text
+    .replace(/contact@ghorerbazar\.com/gi, BRAND.email)
     .replace(LEGACY_BRAND_RE, BRAND.name)
+    .replace(LEGACY_BENGALI_POSSESSIVE_RE, `${BRAND.bengaliName}ের`)
     .replace(LEGACY_BENGALI_RE, BRAND.bengaliName)
     .replace(/shosti\s*food/gi, BRAND.name)
-    .replace(/স্বস্তি\s*ফুড/g, BRAND.bengaliName)
+    .replace(/\bshosti\b|\bsosti\b/gi, BRAND.name)
+    .replace(/স্বস্তি\s*ফুড|স্বস্তি/g, BRAND.bengaliName)
     .replace(/honey\s*raj/gi, BRAND.name)
     .replace(/হানিরাজ/g, BRAND.bengaliName)
     .replace(/\bkhejuri\b/gi, BRAND.name)
-    .replace(/\bglarvest\b/gi, BRAND.name);
+    .replace(/\bglarvest\b/gi, BRAND.name)
+    .replace(/\bGB-(\d{4}-\d+)/g, "AS-$1");
+}
+
+export function sanitizeLegacyUrl(url?: string | null): string {
+  if (!url) return "/collections/all";
+  const lower = url.trim().toLowerCase();
+  if (lower.includes("/brand/honeyraj")) return "/collections/honey-2";
+  if (lower.includes("/brand/shosti")) return "/collections/cooking-essentials";
+  if (lower.includes("/brand/khejuri")) return "/collections/dates";
+  if (lower.includes("/brand/glarvest")) return "/collections/organic-certified";
+  if (lower.includes("/brand/ghorer")) return "/collections/all";
+  return url;
 }
 
 export function isLegacySubBrand(b: { name?: string | null; slug?: string | null }): boolean {
@@ -99,12 +122,20 @@ export function isLegacySubBrand(b: { name?: string | null; slug?: string | null
   return LEGACY_SUBBRAND_SLUG_RE.test(s) || LEGACY_SUBBRAND_SLUG_RE.test(n);
 }
 
-export function normalizeBrandRecord<T extends { name: string; slug: string; logo?: string | null; description?: string | null }>(b: T): T {
+export function normalizeBrandRecord<
+  T extends { name: string; slug: string; logo?: string | null; description?: string | null }
+>(b: T): T {
   const s = (b.slug || "").toLowerCase();
-  if (LEGACY_BRAND_RE.test(b.name) || s === "ghorerbazar" || s === "ghorer-bazar" || isLegacySubBrand(b)) {
+  if (
+    LEGACY_BRAND_RE.test(b.name) ||
+    s === "ghorerbazar" ||
+    s === "ghorer-bazar" ||
+    isLegacySubBrand(b)
+  ) {
     return {
       ...b,
       name: BRAND.name,
+      slug: "adi-swad",
       logo: BRAND.logos.main,
       description:
         replaceLegacyBrandText(b.description) ||
@@ -112,6 +143,55 @@ export function normalizeBrandRecord<T extends { name: string; slug: string; log
     };
   }
   return b;
+}
+
+/**
+ * Deeply sanitizes any Product returned by the API so legacy names, descriptions,
+ * sub-brand specs, reviews, or combo components never leak into the storefront UI.
+ */
+export function sanitizeProduct(product: Product): Product {
+  return {
+    ...product,
+    name: replaceLegacyBrandText(product.name),
+    shortDesc: product.shortDesc ? replaceLegacyBrandText(product.shortDesc) : product.shortDesc,
+    description: product.description
+      ? replaceLegacyBrandText(product.description)
+      : product.description,
+    brand: product.brand ? normalizeBrandRecord(product.brand) : product.brand,
+    specs: Array.isArray(product.specs)
+      ? product.specs.map((row) => ({
+          label: replaceLegacyBrandText(row.label),
+          value:
+            row.label.toLowerCase() === "brand"
+              ? BRAND.name
+              : replaceLegacyBrandText(row.value),
+        }))
+      : product.specs,
+    reviews: Array.isArray(product.reviews)
+      ? product.reviews.map((rev) => ({
+          ...rev,
+          comment: replaceLegacyBrandText(rev.comment),
+        }))
+      : product.reviews,
+    comboComponents: Array.isArray(product.comboComponents)
+      ? product.comboComponents.map((cc) => ({
+          ...cc,
+          componentProduct: {
+            ...cc.componentProduct,
+            name: replaceLegacyBrandText(cc.componentProduct.name),
+          },
+        }))
+      : product.comboComponents,
+  };
+}
+
+export function sanitizeTestimonial(t: Testimonial): Testimonial {
+  return {
+    ...t,
+    quote: replaceLegacyBrandText(t.quote),
+    authorName: replaceLegacyBrandText(t.authorName),
+    designation: replaceLegacyBrandText(t.designation),
+  };
 }
 
 export function isDefaultBrandLogo(logoUrl?: string | null): boolean {
@@ -141,15 +221,17 @@ export function normalizeBrandSettings(incoming: StoreSettings): StoreSettings {
     return candidates.some((c) => c.toLowerCase() === val);
   };
 
-  // Replace any legacy GhorerBazar multi-sub-brand BRANDS strip with Adi Swad's Purity Promise
+  // Replace any legacy multi-sub-brand BRANDS strip with Adi Swad's Purity Promise
   const normalizedSections = Array.isArray(incoming.homepageSections)
     ? incoming.homepageSections.map((sec) => {
-        if (sec.type === "BRANDS" && (sec.id === "brands" || /our\s*brands/i.test(sec.title || ""))) {
+        if (sec.type === "BRANDS") {
           return ADI_SWAD_PURITY_SECTION;
         }
         return {
           ...sec,
           title: replaceLegacyBrandText(sec.title),
+          subtitle: sec.subtitle ? replaceLegacyBrandText(sec.subtitle) : sec.subtitle,
+          viewAllHref: sec.viewAllHref ? sanitizeLegacyUrl(sec.viewAllHref) : sec.viewAllHref,
         };
       })
     : incoming.homepageSections;
@@ -161,7 +243,9 @@ export function normalizeBrandSettings(incoming: StoreSettings): StoreSettings {
       : incoming.storeName || BRAND.name,
     tagline: incoming.tagline ? replaceLegacyBrandText(incoming.tagline) : BRAND.tagline,
     aboutText: incoming.aboutText ? replaceLegacyBrandText(incoming.aboutText) : BRAND.aboutText,
-    email: /ghorerbazar\.com/i.test(incoming.email || "") ? BRAND.email : incoming.email || BRAND.email,
+    email: /ghorerbazar\.com/i.test(incoming.email || "")
+      ? BRAND.email
+      : incoming.email || BRAND.email,
     copyright: LEGACY_BRAND_RE.test(incoming.copyright || "")
       ? BRAND.copyright
       : incoming.copyright || BRAND.copyright,
@@ -183,7 +267,10 @@ export function normalizeBrandSettings(incoming: StoreSettings): StoreSettings {
     logoUrl: isDefaultBrandLogo(incoming.logoUrl)
       ? BRAND.logos.main
       : incoming.logoUrl || BRAND.logos.main,
-    faviconUrl: eqAny(incoming.faviconUrl, ["/media/logos/MjzG16661781331601.png", "/media/logos/adi-swad-favicon.png"])
+    faviconUrl: eqAny(incoming.faviconUrl, [
+      "/media/logos/MjzG16661781331601.png",
+      "/media/logos/adi-swad-favicon.png",
+    ])
       ? BRAND.logos.favicon
       : incoming.faviconUrl || BRAND.logos.favicon,
     primaryColor: eqAny(incoming.primaryColor, ["#f48721", "#fc7108"])
@@ -198,38 +285,47 @@ export function normalizeBrandSettings(incoming: StoreSettings): StoreSettings {
     titleColor: eqAny(incoming.titleColor, ["#222831", "#141210"])
       ? BRAND.colors.title
       : incoming.titleColor || BRAND.colors.title,
-    footerStyle: !incoming.footerStyle || incoming.footerStyle === "style-3" ? "style-1" : incoming.footerStyle,
+    footerStyle:
+      !incoming.footerStyle || incoming.footerStyle === "style-3"
+        ? "style-1"
+        : incoming.footerStyle,
     homepageSections: normalizedSections,
   };
 }
 
 export function normalizeBootstrapBrandData<T extends BootstrapData>(data: T): T {
-  // Adi Swad is a single heritage brand — filter out legacy GhorerBazar sub-brands (Honeyraj, Shosti, Khejuri, Glarvest)
+  // Adi Swad is a single heritage brand — filter out any legacy sub-brands completely
   const cleanedBrands = (data.brands || [])
     .filter((b) => !isLegacySubBrand(b))
     .map((b) => normalizeBrandRecord(b));
+
+  const scrubBanner = <B extends { title: string; altText?: string | null; linkUrl?: string | null }>(
+    bn: B
+  ): B => ({
+    ...bn,
+    title: replaceLegacyBrandText(bn.title),
+    altText: bn.altText ? replaceLegacyBrandText(bn.altText) : bn.altText,
+    linkUrl: bn.linkUrl ? sanitizeLegacyUrl(bn.linkUrl) : bn.linkUrl,
+  });
 
   return {
     ...data,
     settings: normalizeBrandSettings(data.settings),
     brands: cleanedBrands,
+    cmsPages: (data.cmsPages || []).map((p) => ({
+      ...p,
+      title: replaceLegacyBrandText(p.title),
+    })),
+    popups: (data.popups || []).map((p) => ({
+      ...p,
+      name: replaceLegacyBrandText(p.name),
+      link: p.link ? sanitizeLegacyUrl(p.link) : p.link,
+    })),
     banners: data.banners
       ? {
-          heroMain: (data.banners.heroMain || []).map((bn) => ({
-            ...bn,
-            title: replaceLegacyBrandText(bn.title),
-            altText: replaceLegacyBrandText(bn.altText),
-          })),
-          heroSide: (data.banners.heroSide || []).map((bn) => ({
-            ...bn,
-            title: replaceLegacyBrandText(bn.title),
-            altText: replaceLegacyBrandText(bn.altText),
-          })),
-          midFull: (data.banners.midFull || []).map((bn) => ({
-            ...bn,
-            title: replaceLegacyBrandText(bn.title),
-            altText: replaceLegacyBrandText(bn.altText),
-          })),
+          heroMain: (data.banners.heroMain || []).map(scrubBanner),
+          heroSide: (data.banners.heroSide || []).map(scrubBanner),
+          midFull: (data.banners.midFull || []).map(scrubBanner),
         }
       : data.banners,
   };

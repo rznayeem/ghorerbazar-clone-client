@@ -1,6 +1,4 @@
 {
-  "/(storefront)/collections/[slug]/page": "app/(storefront)/collections/[slug]/page.js",
-  "/(storefront)/my/wishlists/page": "app/(storefront)/my/wishlists/page.js",
   "/(storefront)/page": "app/(storefront)/page.js",
   "/(storefront)/products/[slug]/page": "app/(storefront)/products/[slug]/page.js"
 }

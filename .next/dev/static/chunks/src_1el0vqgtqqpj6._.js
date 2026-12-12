@@ -4090,11 +4090,11 @@ const RICH_TAG_RE = /<(b|strong|i|em|u|s|strike|span|font|a|mark|br)\b/i;
  * - Renders formatted HTML identically on the live customer storefront!
  */ function InlineText(t0) {
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(24);
-    if ($[0] !== "0908c48f265bae524cedbf2ebfee95de49b565c18465dba8cc93445d112d9e85") {
+    if ($[0] !== "cbb62fc508b88b5cfe32a8884b616f2f4cc705bf8c7c090c5e6e6d5e49740442") {
         for(let $i = 0; $i < 24; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "0908c48f265bae524cedbf2ebfee95de49b565c18465dba8cc93445d112d9e85";
+        $[0] = "cbb62fc508b88b5cfe32a8884b616f2f4cc705bf8c7c090c5e6e6d5e49740442";
     }
     const { value, editable, onChange, as: t1, className: t2, style, placeholder: t3 } = t0;
     const Tag = t1 === undefined ? "span" : t1;
@@ -4217,11 +4217,11 @@ _c = InlineText;
 }
 function SmartLink(t0) {
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(13);
-    if ($[0] !== "0908c48f265bae524cedbf2ebfee95de49b565c18465dba8cc93445d112d9e85") {
+    if ($[0] !== "cbb62fc508b88b5cfe32a8884b616f2f4cc705bf8c7c090c5e6e6d5e49740442") {
         for(let $i = 0; $i < 13; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "0908c48f265bae524cedbf2ebfee95de49b565c18465dba8cc93445d112d9e85";
+        $[0] = "cbb62fc508b88b5cfe32a8884b616f2f4cc705bf8c7c090c5e6e6d5e49740442";
     }
     const { href, editable, className: t1, style, children } = t0;
     const className = t1 === undefined ? "" : t1;
@@ -4333,11 +4333,11 @@ _c2 = ImageUploadOverlay;
 /** Live Countdown Pill for PROMO_BANNER */ function CountdownBadge(t0) {
     _s1();
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(7);
-    if ($[0] !== "0908c48f265bae524cedbf2ebfee95de49b565c18465dba8cc93445d112d9e85") {
+    if ($[0] !== "cbb62fc508b88b5cfe32a8884b616f2f4cc705bf8c7c090c5e6e6d5e49740442") {
         for(let $i = 0; $i < 7; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "0908c48f265bae524cedbf2ebfee95de49b565c18465dba8cc93445d112d9e85";
+        $[0] = "cbb62fc508b88b5cfe32a8884b616f2f4cc705bf8c7c090c5e6e6d5e49740442";
     }
     const { endsAt } = t0;
     const [left, setLeft] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("");
@@ -4420,11 +4420,11 @@ _c3 = CountdownBadge;
 /** Horizontal Product Carousel shared by Storefront & Visual Editor */ function ProductCarouselBlock(t0) {
     _s2();
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(45);
-    if ($[0] !== "0908c48f265bae524cedbf2ebfee95de49b565c18465dba8cc93445d112d9e85") {
+    if ($[0] !== "cbb62fc508b88b5cfe32a8884b616f2f4cc705bf8c7c090c5e6e6d5e49740442") {
         for(let $i = 0; $i < 45; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "0908c48f265bae524cedbf2ebfee95de49b565c18465dba8cc93445d112d9e85";
+        $[0] = "cbb62fc508b88b5cfe32a8884b616f2f4cc705bf8c7c090c5e6e6d5e49740442";
     }
     const { sec, products, editable, selectedProductId, onSelectProduct, onSelectSection, onUpdate } = t0;
     const scrollerRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
@@ -4753,11 +4753,11 @@ _c4 = ProductCarouselBlock;
 function StorefrontPageRenderer(t0) {
     _s3();
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(52);
-    if ($[0] !== "0908c48f265bae524cedbf2ebfee95de49b565c18465dba8cc93445d112d9e85") {
+    if ($[0] !== "cbb62fc508b88b5cfe32a8884b616f2f4cc705bf8c7c090c5e6e6d5e49740442") {
         for(let $i = 0; $i < 52; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "0908c48f265bae524cedbf2ebfee95de49b565c18465dba8cc93445d112d9e85";
+        $[0] = "cbb62fc508b88b5cfe32a8884b616f2f4cc705bf8c7c090c5e6e6d5e49740442";
     }
     const { sections, catalog, settingsOverride, editable: t1, previewOnly: t2, viewportMode: t3, selectedSectionId: t4, selectedElementId: t5, selectedProductId: t6, selectedCategoryId: t7, selectedBrandId: t8, selectedTestimonialId: t9, selectedWidgetRef: t10, onSelectSection, onSelectElement, onSelectProduct, onSelectCategory, onSelectBrand, onSelectTestimonial, onSelectWidget, onQuickUpdateCategory, onQuickUpdateBrand, onQuickUpdateTestimonial, onQuickUpdateProduct, onUpdateSection, onMoveSection, onDuplicateSection, onDeleteSection, onOpenAddModal, hasMoreJustForYou: t11, loadingMoreJustForYou: t12, onLoadMoreJustForYou } = t0;
     const editable = t1 === undefined ? false : t1;
@@ -6003,6 +6003,9 @@ function StorefrontPageRenderer(t0) {
                             }
                         case "BRANDS":
                             {
+                                if (!editable) {
+                                    return null;
+                                }
                                 const displayBrands = sec_0.brandIds && sec_0.brandIds.length > 0 ? sec_0.brandIds.map({
                                     "StorefrontPageRenderer[renderSectionContent > sec_0.brandIds.map()]": (id_0)=>catalog.brands.find({
                                             "StorefrontPageRenderer[renderSectionContent > sec_0.brandIds.map() > catalog.brands.find()]": (b)=>b.id === id_0
@@ -6031,7 +6034,7 @@ function StorefrontPageRenderer(t0) {
                                                     className: "gb-section-head text-[18px] sm:text-[20px] font-bold text-[var(--title-color)]"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1074,
+                                                    lineNumber: 1077,
                                                     columnNumber: 92
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SmartLink, {
@@ -6048,18 +6051,18 @@ function StorefrontPageRenderer(t0) {
                                                         }["StorefrontPageRenderer[renderSectionContent > <InlineText>.onChange]"]
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1078,
+                                                        lineNumber: 1081,
                                                         columnNumber: 382
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1078,
+                                                    lineNumber: 1081,
                                                     columnNumber: 204
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1074,
+                                            lineNumber: 1077,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6090,12 +6093,12 @@ function StorefrontPageRenderer(t0) {
                                                                     className: "h-[64px] w-auto max-w-[124px] object-contain transition-transform group-hover:scale-105"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                    lineNumber: 1094,
+                                                                    lineNumber: 1097,
                                                                     columnNumber: 538
                                                                 }, this)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 1094,
+                                                                lineNumber: 1097,
                                                                 columnNumber: 421
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -6109,7 +6112,7 @@ function StorefrontPageRenderer(t0) {
                                                                 className: "text-xs font-semibold text-gray-700 group-hover:text-[var(--primary-color)]"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 1094,
+                                                                lineNumber: 1097,
                                                                 columnNumber: 708
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ImageUploadOverlay, {
@@ -6124,26 +6127,26 @@ function StorefrontPageRenderer(t0) {
                                                                 }["StorefrontPageRenderer[renderSectionContent > displayBrands.map() > <ImageUploadOverlay>.onUploaded]"]
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 1098,
+                                                                lineNumber: 1101,
                                                                 columnNumber: 214
                                                             }, this)
                                                         ]
                                                     }, brand.id, true, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1085,
+                                                        lineNumber: 1088,
                                                         columnNumber: 32
                                                     }, this);
                                                 }
                                             }["StorefrontPageRenderer[renderSectionContent > displayBrands.map()]"])
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1082,
+                                            lineNumber: 1085,
                                             columnNumber: 118
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1074,
+                                    lineNumber: 1077,
                                     columnNumber: 24
                                 }, this);
                             }
@@ -6161,7 +6164,7 @@ function StorefrontPageRenderer(t0) {
                                     onUpdate: patchSection
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1108,
+                                    lineNumber: 1111,
                                     columnNumber: 24
                                 }, this);
                             }
@@ -6190,7 +6193,7 @@ function StorefrontPageRenderer(t0) {
                                                             className: "gb-section-head text-[18px] sm:text-[22px] font-bold text-[var(--title-color)]"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                            lineNumber: 1117,
+                                                            lineNumber: 1120,
                                                             columnNumber: 103
                                                         }, this),
                                                         sec_0.subtitle ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -6206,13 +6209,13 @@ function StorefrontPageRenderer(t0) {
                                                             className: "text-xs text-gray-500 mt-1 pb-2"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                            lineNumber: 1121,
+                                                            lineNumber: 1124,
                                                             columnNumber: 224
                                                         }, this) : null
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1117,
+                                                    lineNumber: 1120,
                                                     columnNumber: 98
                                                 }, this),
                                                 sec_0.viewAllHref || isEditorInteractive ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SmartLink, {
@@ -6229,18 +6232,18 @@ function StorefrontPageRenderer(t0) {
                                                         }["StorefrontPageRenderer[renderSectionContent > <InlineText>.onChange]"]
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1125,
+                                                        lineNumber: 1128,
                                                         columnNumber: 391
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1125,
+                                                    lineNumber: 1128,
                                                     columnNumber: 219
                                                 }, this) : null
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1117,
+                                            lineNumber: 1120,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6259,19 +6262,19 @@ function StorefrontPageRenderer(t0) {
                                                         }["StorefrontPageRenderer[renderSectionContent > items.map() > <ProductCard>.onEditorSelect]"]
                                                     }, p_11.id, false, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1130,
+                                                        lineNumber: 1133,
                                                         columnNumber: 93
                                                     }, this)
                                             }["StorefrontPageRenderer[renderSectionContent > items.map()]"])
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1129,
+                                            lineNumber: 1132,
                                             columnNumber: 126
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1117,
+                                    lineNumber: 1120,
                                     columnNumber: 24
                                 }, this);
                             }
@@ -6299,12 +6302,12 @@ function StorefrontPageRenderer(t0) {
                                                 className: "w-full h-auto max-h-[420px] object-cover"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 1145,
+                                                lineNumber: 1148,
                                                 columnNumber: 141
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1145,
+                                            lineNumber: 1148,
                                             columnNumber: 20
                                         }, this),
                                         (sec_0.subtitle || sec_0.ctaText) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6322,7 +6325,7 @@ function StorefrontPageRenderer(t0) {
                                                     className: "text-xl sm:text-3xl font-extrabold"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1147,
+                                                    lineNumber: 1150,
                                                     columnNumber: 243
                                                 }, this),
                                                 sec_0.subtitle && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -6337,7 +6340,7 @@ function StorefrontPageRenderer(t0) {
                                                     className: "text-xs sm:text-sm opacity-90 mt-1"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1151,
+                                                    lineNumber: 1154,
                                                     columnNumber: 164
                                                 }, this),
                                                 sec_0.ctaText && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SmartLink, {
@@ -6357,18 +6360,18 @@ function StorefrontPageRenderer(t0) {
                                                         }["StorefrontPageRenderer[renderSectionContent > <InlineText>.onChange]"]
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1157,
+                                                        lineNumber: 1160,
                                                         columnNumber: 24
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1155,
+                                                    lineNumber: 1158,
                                                     columnNumber: 164
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1147,
+                                            lineNumber: 1150,
                                             columnNumber: 141
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ImageUploadOverlay, {
@@ -6381,13 +6384,13 @@ function StorefrontPageRenderer(t0) {
                                             }["StorefrontPageRenderer[renderSectionContent > <ImageUploadOverlay>.onUploaded]"]
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1161,
+                                            lineNumber: 1164,
                                             columnNumber: 120
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1142,
+                                    lineNumber: 1145,
                                     columnNumber: 24
                                 }, this);
                             }
@@ -6412,7 +6415,7 @@ function StorefrontPageRenderer(t0) {
                                             className: "text-lg sm:text-xl font-extrabold text-[var(--title-color)]"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1172,
+                                            lineNumber: 1175,
                                             columnNumber: 66
                                         }, this) : null,
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6431,14 +6434,14 @@ function StorefrontPageRenderer(t0) {
                                                                 className: "absolute inset-0 w-full h-full object-cover opacity-85 group-hover/img:scale-[1.02] transition-transform duration-300"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 1180,
+                                                                lineNumber: 1183,
                                                                 columnNumber: 166
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                                 className: "absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent pointer-events-none"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 1180,
+                                                                lineNumber: 1183,
                                                                 columnNumber: 358
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ImageUploadOverlay, {
@@ -6460,7 +6463,7 @@ function StorefrontPageRenderer(t0) {
                                                                 }["StorefrontPageRenderer[renderSectionContent > cards_0.map() > <ImageUploadOverlay>.onUploaded]"]
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 1180,
+                                                                lineNumber: 1183,
                                                                 columnNumber: 473
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6487,7 +6490,7 @@ function StorefrontPageRenderer(t0) {
                                                                         className: "text-lg font-extrabold"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                        lineNumber: 1191,
+                                                                        lineNumber: 1194,
                                                                         columnNumber: 191
                                                                     }, this),
                                                                     (it_1.subtitle || isEditorInteractive) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -6512,7 +6515,7 @@ function StorefrontPageRenderer(t0) {
                                                                         className: "text-xs text-gray-200"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                        lineNumber: 1202,
+                                                                        lineNumber: 1205,
                                                                         columnNumber: 198
                                                                     }, this),
                                                                     it_1.ctaText ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SmartLink, {
@@ -6538,36 +6541,36 @@ function StorefrontPageRenderer(t0) {
                                                                             }["StorefrontPageRenderer[renderSectionContent > cards_0.map() > <InlineText>.onChange]"]
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                            lineNumber: 1213,
+                                                                            lineNumber: 1216,
                                                                             columnNumber: 351
                                                                         }, this)
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                        lineNumber: 1213,
+                                                                        lineNumber: 1216,
                                                                         columnNumber: 200
                                                                     }, this) : null
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 1191,
+                                                                lineNumber: 1194,
                                                                 columnNumber: 128
                                                             }, this)
                                                         ]
                                                     }, it_1.id || idx_2, true, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1177,
+                                                        lineNumber: 1180,
                                                         columnNumber: 104
                                                     }, this)
                                             }["StorefrontPageRenderer[renderSectionContent > cards_0.map()]"])
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1176,
+                                            lineNumber: 1179,
                                             columnNumber: 191
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1172,
+                                    lineNumber: 1175,
                                     columnNumber: 24
                                 }, this);
                             }
@@ -6602,20 +6605,20 @@ function StorefrontPageRenderer(t0) {
                                                             }
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                            lineNumber: 1234,
+                                                            lineNumber: 1237,
                                                             columnNumber: 247
                                                         }, this) : null,
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(CountdownBadge, {
                                                             endsAt: sec_0.countdownEndsAt
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                            lineNumber: 1240,
+                                                            lineNumber: 1243,
                                                             columnNumber: 36
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1234,
+                                                    lineNumber: 1237,
                                                     columnNumber: 177
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -6631,7 +6634,7 @@ function StorefrontPageRenderer(t0) {
                                                     className: "text-xl sm:text-3xl font-extrabold leading-tight"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1240,
+                                                    lineNumber: 1243,
                                                     columnNumber: 91
                                                 }, this),
                                                 (sec_0.subtitle || isEditorInteractive) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -6647,7 +6650,7 @@ function StorefrontPageRenderer(t0) {
                                                     className: "text-xs sm:text-sm opacity-90 max-w-2xl"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1244,
+                                                    lineNumber: 1247,
                                                     columnNumber: 218
                                                 }, this),
                                                 sec_0.ctaText ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SmartLink, {
@@ -6668,20 +6671,20 @@ function StorefrontPageRenderer(t0) {
                                                             }["StorefrontPageRenderer[renderSectionContent > <InlineText>.onChange]"]
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                            lineNumber: 1250,
+                                                            lineNumber: 1253,
                                                             columnNumber: 24
                                                         }, this),
                                                         " →"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1248,
+                                                    lineNumber: 1251,
                                                     columnNumber: 185
                                                 }, this) : null
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1234,
+                                            lineNumber: 1237,
                                             columnNumber: 136
                                         }, this),
                                         sec_0.imageUrl ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6693,7 +6696,7 @@ function StorefrontPageRenderer(t0) {
                                                     className: "w-full h-48 object-cover"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1254,
+                                                    lineNumber: 1257,
                                                     columnNumber: 233
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ImageUploadOverlay, {
@@ -6706,19 +6709,19 @@ function StorefrontPageRenderer(t0) {
                                                     }["StorefrontPageRenderer[renderSectionContent > <ImageUploadOverlay>.onUploaded]"]
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1254,
+                                                    lineNumber: 1257,
                                                     columnNumber: 322
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1254,
+                                            lineNumber: 1257,
                                             columnNumber: 146
                                         }, this) : null
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1229,
+                                    lineNumber: 1232,
                                     columnNumber: 24
                                 }, this);
                             }
@@ -6743,7 +6746,7 @@ function StorefrontPageRenderer(t0) {
                                                     className: "w-full h-64 object-cover"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1268,
+                                                    lineNumber: 1271,
                                                     columnNumber: 270
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ImageUploadOverlay, {
@@ -6756,13 +6759,13 @@ function StorefrontPageRenderer(t0) {
                                                     }["StorefrontPageRenderer[renderSectionContent > <ImageUploadOverlay>.onUploaded]"]
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1268,
+                                                    lineNumber: 1271,
                                                     columnNumber: 359
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1268,
+                                            lineNumber: 1271,
                                             columnNumber: 149
                                         }, this) : null,
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6783,7 +6786,7 @@ function StorefrontPageRenderer(t0) {
                                                     }
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1272,
+                                                    lineNumber: 1275,
                                                     columnNumber: 216
                                                 }, this) : null,
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -6799,7 +6802,7 @@ function StorefrontPageRenderer(t0) {
                                                     className: "text-xl sm:text-2xl font-extrabold leading-snug"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1278,
+                                                    lineNumber: 1281,
                                                     columnNumber: 34
                                                 }, this),
                                                 (sec_0.subtitle || isEditorInteractive) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -6815,7 +6818,7 @@ function StorefrontPageRenderer(t0) {
                                                     className: "text-xs sm:text-sm opacity-85 leading-relaxed"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1282,
+                                                    lineNumber: 1285,
                                                     columnNumber: 217
                                                 }, this),
                                                 sec_0.ctaText ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SmartLink, {
@@ -6836,26 +6839,26 @@ function StorefrontPageRenderer(t0) {
                                                             }["StorefrontPageRenderer[renderSectionContent > <InlineText>.onChange]"]
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                            lineNumber: 1288,
+                                                            lineNumber: 1291,
                                                             columnNumber: 24
                                                         }, this),
                                                         " →"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1286,
+                                                    lineNumber: 1289,
                                                     columnNumber: 191
                                                 }, this) : null
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1272,
+                                            lineNumber: 1275,
                                             columnNumber: 122
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1263,
+                                    lineNumber: 1266,
                                     columnNumber: 24
                                 }, this);
                             }
@@ -6889,7 +6892,7 @@ function StorefrontPageRenderer(t0) {
                                                     className: "text-xl sm:text-2xl font-extrabold"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1304,
+                                                    lineNumber: 1307,
                                                     columnNumber: 187
                                                 }, this),
                                                 sec_0.subtitle ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -6905,13 +6908,13 @@ function StorefrontPageRenderer(t0) {
                                                     className: "text-xs sm:text-sm text-gray-500 mt-1 max-w-2xl"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1308,
+                                                    lineNumber: 1311,
                                                     columnNumber: 178
                                                 }, this) : null
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1304,
+                                            lineNumber: 1307,
                                             columnNumber: 135
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6929,7 +6932,7 @@ function StorefrontPageRenderer(t0) {
                                                                         className: "w-full h-full object-cover"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                        lineNumber: 1313,
+                                                                        lineNumber: 1316,
                                                                         columnNumber: 365
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ImageUploadOverlay, {
@@ -6951,13 +6954,13 @@ function StorefrontPageRenderer(t0) {
                                                                         }["StorefrontPageRenderer[renderSectionContent > cards.map() > <ImageUploadOverlay>.onUploaded]"]
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                        lineNumber: 1313,
+                                                                        lineNumber: 1316,
                                                                         columnNumber: 454
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 1313,
+                                                                lineNumber: 1316,
                                                                 columnNumber: 296
                                                             }, this) : null,
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6986,7 +6989,7 @@ function StorefrontPageRenderer(t0) {
                                                                                 className: "inline-block px-2.5 py-0.5 rounded-full bg-[#FFF4EB] text-[#ff9149] text-[10px] font-extrabold uppercase"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                                lineNumber: 1324,
+                                                                                lineNumber: 1327,
                                                                                 columnNumber: 253
                                                                             }, this) : null,
                                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -7010,7 +7013,7 @@ function StorefrontPageRenderer(t0) {
                                                                                 className: "text-base font-extrabold text-[#1e1e1e]"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                                lineNumber: 1335,
+                                                                                lineNumber: 1338,
                                                                                 columnNumber: 245
                                                                             }, this),
                                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -7034,13 +7037,13 @@ function StorefrontPageRenderer(t0) {
                                                                                 className: "text-xs text-gray-600 leading-relaxed"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                                lineNumber: 1346,
+                                                                                lineNumber: 1349,
                                                                                 columnNumber: 172
                                                                             }, this)
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                        lineNumber: 1324,
+                                                                        lineNumber: 1327,
                                                                         columnNumber: 210
                                                                     }, this),
                                                                     it_0.ctaText ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SmartLink, {
@@ -7067,7 +7070,7 @@ function StorefrontPageRenderer(t0) {
                                                                                 }["StorefrontPageRenderer[renderSectionContent > cards.map() > <InlineText>.onChange]"]
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                                lineNumber: 1357,
+                                                                                lineNumber: 1360,
                                                                                 columnNumber: 349
                                                                             }, this),
                                                                             " ",
@@ -7075,31 +7078,31 @@ function StorefrontPageRenderer(t0) {
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                        lineNumber: 1357,
+                                                                        lineNumber: 1360,
                                                                         columnNumber: 192
                                                                     }, this) : null
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 1324,
+                                                                lineNumber: 1327,
                                                                 columnNumber: 142
                                                             }, this)
                                                         ]
                                                     }, it_0.id || idx_1, true, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1313,
+                                                        lineNumber: 1316,
                                                         columnNumber: 102
                                                     }, this)
                                             }["StorefrontPageRenderer[renderSectionContent > cards.map()]"])
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1312,
+                                            lineNumber: 1315,
                                             columnNumber: 189
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1299,
+                                    lineNumber: 1302,
                                     columnNumber: 24
                                 }, this);
                             }
@@ -7121,7 +7124,7 @@ function StorefrontPageRenderer(t0) {
                                     onUpdateSection: patchSection
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1373,
+                                    lineNumber: 1376,
                                     columnNumber: 24
                                 }, this);
                             }
@@ -7149,7 +7152,7 @@ function StorefrontPageRenderer(t0) {
                                             className: "gb-section-head text-xl sm:text-2xl font-extrabold mb-4"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1387,
+                                            lineNumber: 1390,
                                             columnNumber: 107
                                         }, this) : null,
                                         isEditorInteractive ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -7167,7 +7170,7 @@ function StorefrontPageRenderer(t0) {
                                             className: "gb-rich-html text-sm leading-relaxed outline-none rounded-lg p-2 -m-2 focus:ring-2 focus:ring-[#ff9149]"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1391,
+                                            lineNumber: 1394,
                                             columnNumber: 210
                                         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             className: "gb-rich-html text-sm leading-relaxed",
@@ -7176,13 +7179,13 @@ function StorefrontPageRenderer(t0) {
                                             }
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1397,
+                                            lineNumber: 1400,
                                             columnNumber: 143
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1382,
+                                    lineNumber: 1385,
                                     columnNumber: 24
                                 }, this);
                             }
@@ -7210,7 +7213,7 @@ function StorefrontPageRenderer(t0) {
                                                     className: "text-xl sm:text-2xl font-extrabold text-[#1e1e1e]"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1406,
+                                                    lineNumber: 1409,
                                                     columnNumber: 106
                                                 }, this),
                                                 sec_0.subtitle ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -7226,13 +7229,13 @@ function StorefrontPageRenderer(t0) {
                                                     className: "text-xs text-gray-500 mt-1"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1410,
+                                                    lineNumber: 1413,
                                                     columnNumber: 193
                                                 }, this) : null
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1406,
+                                            lineNumber: 1409,
                                             columnNumber: 101
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -7275,20 +7278,20 @@ function StorefrontPageRenderer(t0) {
                                                                         className: "text-sm font-extrabold text-[#1e1e1e]"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                        lineNumber: 1423,
+                                                                        lineNumber: 1426,
                                                                         columnNumber: 182
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$511$2e$0_react$40$19$2e$3$2e$1$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$down$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronDown$3e$__["ChevronDown"], {
                                                                         className: `w-4 h-4 text-[#ff9149] shrink-0 transition-transform ${open ? "rotate-180" : ""}`
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                        lineNumber: 1434,
+                                                                        lineNumber: 1437,
                                                                         columnNumber: 172
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 1418,
+                                                                lineNumber: 1421,
                                                                 columnNumber: 73
                                                             }, this),
                                                             open && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -7312,26 +7315,26 @@ function StorefrontPageRenderer(t0) {
                                                                 className: "text-xs text-gray-600 leading-relaxed mt-2"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 1434,
+                                                                lineNumber: 1437,
                                                                 columnNumber: 300
                                                             }, this)
                                                         ]
                                                     }, q.id || idx_0, true, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1418,
+                                                        lineNumber: 1421,
                                                         columnNumber: 32
                                                     }, this);
                                                 }
                                             }["StorefrontPageRenderer[renderSectionContent > (anonymous)()]"])
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1414,
+                                            lineNumber: 1417,
                                             columnNumber: 168
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1403,
+                                    lineNumber: 1406,
                                     columnNumber: 24
                                 }, this);
                             }
@@ -7354,12 +7357,12 @@ function StorefrontPageRenderer(t0) {
                                                 allowFullScreen: true
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 1454,
+                                                lineNumber: 1457,
                                                 columnNumber: 219
                                             }, this) : null
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1454,
+                                            lineNumber: 1457,
                                             columnNumber: 121
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -7378,7 +7381,7 @@ function StorefrontPageRenderer(t0) {
                                                     className: "text-xl font-extrabold text-[var(--title-color)]"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1454,
+                                                    lineNumber: 1457,
                                                     columnNumber: 471
                                                 }, this),
                                                 (sec_0.subtitle || isEditorInteractive) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -7394,7 +7397,7 @@ function StorefrontPageRenderer(t0) {
                                                     className: "text-sm text-gray-600 leading-relaxed"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1458,
+                                                    lineNumber: 1461,
                                                     columnNumber: 218
                                                 }, this),
                                                 sec_0.ctaText ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SmartLink, {
@@ -7415,26 +7418,26 @@ function StorefrontPageRenderer(t0) {
                                                             }["StorefrontPageRenderer[renderSectionContent > <InlineText>.onChange]"]
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                            lineNumber: 1464,
+                                                            lineNumber: 1467,
                                                             columnNumber: 24
                                                         }, this),
                                                         " →"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1462,
+                                                    lineNumber: 1465,
                                                     columnNumber: 183
                                                 }, this) : null
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1454,
+                                            lineNumber: 1457,
                                             columnNumber: 430
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1451,
+                                    lineNumber: 1454,
                                     columnNumber: 24
                                 }, this);
                             }
@@ -7465,7 +7468,7 @@ function StorefrontPageRenderer(t0) {
                                                     className: "gb-section-head text-[18px] sm:text-[20px] font-bold text-[var(--title-color)]"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1479,
+                                                    lineNumber: 1482,
                                                     columnNumber: 92
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SmartLink, {
@@ -7482,18 +7485,18 @@ function StorefrontPageRenderer(t0) {
                                                         }["StorefrontPageRenderer[renderSectionContent > <InlineText>.onChange]"]
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1483,
+                                                        lineNumber: 1486,
                                                         columnNumber: 387
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1483,
+                                                    lineNumber: 1486,
                                                     columnNumber: 204
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1479,
+                                            lineNumber: 1482,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -7522,14 +7525,14 @@ function StorefrontPageRenderer(t0) {
                                                                         className: "w-2.5 h-2.5"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                        lineNumber: 1500,
+                                                                        lineNumber: 1503,
                                                                         columnNumber: 677
                                                                     }, this),
                                                                     " Edit Combo"
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 1500,
+                                                                lineNumber: 1503,
                                                                 columnNumber: 419
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -7548,12 +7551,12 @@ function StorefrontPageRenderer(t0) {
                                                                                     className: "w-full h-full object-cover"
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                                    lineNumber: 1500,
+                                                                                    lineNumber: 1503,
                                                                                     columnNumber: 971
                                                                                 }, this)
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                                lineNumber: 1500,
+                                                                                lineNumber: 1503,
                                                                                 columnNumber: 864
                                                                             }, this),
                                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ImageUploadOverlay, {
@@ -7568,13 +7571,13 @@ function StorefrontPageRenderer(t0) {
                                                                                 }["StorefrontPageRenderer[renderSectionContent > combos.map() > <ImageUploadOverlay>.onUploaded]"]
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                                lineNumber: 1500,
+                                                                                lineNumber: 1503,
                                                                                 columnNumber: 1074
                                                                             }, this)
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                        lineNumber: 1500,
+                                                                        lineNumber: 1503,
                                                                         columnNumber: 775
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -7587,14 +7590,14 @@ function StorefrontPageRenderer(t0) {
                                                                                         className: "w-3 h-3"
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                                        lineNumber: 1504,
+                                                                                        lineNumber: 1507,
                                                                                         columnNumber: 306
                                                                                     }, this),
                                                                                     " Bundle Pack"
                                                                                 ]
                                                                             }, void 0, true, {
                                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                                lineNumber: 1504,
+                                                                                lineNumber: 1507,
                                                                                 columnNumber: 171
                                                                             }, this),
                                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -7609,7 +7612,7 @@ function StorefrontPageRenderer(t0) {
                                                                                 className: "font-bold text-sm text-[var(--title-color)] line-clamp-2"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                                lineNumber: 1504,
+                                                                                lineNumber: 1507,
                                                                                 columnNumber: 356
                                                                             }, this),
                                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -7620,7 +7623,7 @@ function StorefrontPageRenderer(t0) {
                                                                                         children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$formatters$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatTaka"])(combo.price)
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                                        lineNumber: 1508,
+                                                                                        lineNumber: 1511,
                                                                                         columnNumber: 248
                                                                                     }, this),
                                                                                     save > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -7631,25 +7634,25 @@ function StorefrontPageRenderer(t0) {
                                                                                         ]
                                                                                     }, void 0, true, {
                                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                                        lineNumber: 1508,
+                                                                                        lineNumber: 1511,
                                                                                         columnNumber: 362
                                                                                     }, this)
                                                                                 ]
                                                                             }, void 0, true, {
                                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                                lineNumber: 1508,
+                                                                                lineNumber: 1511,
                                                                                 columnNumber: 192
                                                                             }, this)
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                        lineNumber: 1504,
+                                                                        lineNumber: 1507,
                                                                         columnNumber: 139
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 1500,
+                                                                lineNumber: 1503,
                                                                 columnNumber: 730
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -7679,36 +7682,36 @@ function StorefrontPageRenderer(t0) {
                                                                         }["StorefrontPageRenderer[renderSectionContent > combos.map() > <InlineText>.onChange]"]
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                        lineNumber: 1518,
+                                                                        lineNumber: 1521,
                                                                         columnNumber: 32
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                    lineNumber: 1508,
+                                                                    lineNumber: 1511,
                                                                     columnNumber: 541
                                                                 }, this)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 1508,
+                                                                lineNumber: 1511,
                                                                 columnNumber: 500
                                                             }, this)
                                                         ]
                                                     }, combo.id, true, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1491,
+                                                        lineNumber: 1494,
                                                         columnNumber: 32
                                                     }, this);
                                                 }
                                             }["StorefrontPageRenderer[renderSectionContent > combos.map()]"])
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1487,
+                                            lineNumber: 1490,
                                             columnNumber: 118
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1479,
+                                    lineNumber: 1482,
                                     columnNumber: 24
                                 }, this);
                             }
@@ -7736,7 +7739,7 @@ function StorefrontPageRenderer(t0) {
                                                     className: "gb-section-head text-[18px] sm:text-[20px] font-bold text-[var(--title-color)]"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1532,
+                                                    lineNumber: 1535,
                                                     columnNumber: 92
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SmartLink, {
@@ -7753,18 +7756,18 @@ function StorefrontPageRenderer(t0) {
                                                         }["StorefrontPageRenderer[renderSectionContent > <InlineText>.onChange]"]
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1536,
+                                                        lineNumber: 1539,
                                                         columnNumber: 376
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1536,
+                                                    lineNumber: 1539,
                                                     columnNumber: 204
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1532,
+                                            lineNumber: 1535,
                                             columnNumber: 29
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -7783,13 +7786,13 @@ function StorefrontPageRenderer(t0) {
                                                         }["StorefrontPageRenderer[renderSectionContent > jfyItems.map() > <ProductCard>.onEditorSelect]"]
                                                     }, p_10.id, false, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1541,
+                                                        lineNumber: 1544,
                                                         columnNumber: 96
                                                     }, this)
                                             }["StorefrontPageRenderer[renderSectionContent > jfyItems.map()]"])
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1540,
+                                            lineNumber: 1543,
                                             columnNumber: 118
                                         }, this),
                                         hasMoreJustForYou && onLoadMoreJustForYou && !editable && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -7805,18 +7808,18 @@ function StorefrontPageRenderer(t0) {
                                                 children: loadingMoreJustForYou ? "Loading..." : "Load More"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 1547,
+                                                lineNumber: 1550,
                                                 columnNumber: 188
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1547,
+                                            lineNumber: 1550,
                                             columnNumber: 154
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1532,
+                                    lineNumber: 1535,
                                     columnNumber: 24
                                 }, this);
                             }
@@ -7843,12 +7846,12 @@ function StorefrontPageRenderer(t0) {
                                                 className: "gb-section-head text-[18px] sm:text-[20px] font-bold text-[var(--title-color)]"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 1557,
+                                                lineNumber: 1560,
                                                 columnNumber: 92
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1557,
+                                            lineNumber: 1560,
                                             columnNumber: 29
                                         }, this),
                                         useCustomItems ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -7893,18 +7896,18 @@ function StorefrontPageRenderer(t0) {
                                                                                         className: `w-4 h-4 ${star <= (it.rating || 5) ? "fill-current" : "text-gray-300"}`
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                                        lineNumber: 1578,
+                                                                                        lineNumber: 1581,
                                                                                         columnNumber: 223
                                                                                     }, this)
                                                                                 }, star, false, {
                                                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                                    lineNumber: 1563,
+                                                                                    lineNumber: 1566,
                                                                                     columnNumber: 123
                                                                                 }, this)
                                                                         }["StorefrontPageRenderer[renderSectionContent > sec_0.items.map() > (anonymous)()]"])
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                        lineNumber: 1562,
+                                                                        lineNumber: 1565,
                                                                         columnNumber: 241
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -7928,13 +7931,13 @@ function StorefrontPageRenderer(t0) {
                                                                         className: "text-[14px] text-[#2a2725] leading-relaxed"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                        lineNumber: 1579,
+                                                                        lineNumber: 1582,
                                                                         columnNumber: 122
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 1562,
+                                                                lineNumber: 1565,
                                                                 columnNumber: 236
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -7949,7 +7952,7 @@ function StorefrontPageRenderer(t0) {
                                                                                 className: "w-full h-full object-cover"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                                lineNumber: 1590,
+                                                                                lineNumber: 1593,
                                                                                 columnNumber: 352
                                                                             }, this),
                                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ImageUploadOverlay, {
@@ -7973,13 +7976,13 @@ function StorefrontPageRenderer(t0) {
                                                                                 }["StorefrontPageRenderer[renderSectionContent > sec_0.items.map() > <ImageUploadOverlay>.onUploaded]"]
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                                lineNumber: 1590,
+                                                                                lineNumber: 1593,
                                                                                 columnNumber: 437
                                                                             }, this)
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                        lineNumber: 1590,
+                                                                        lineNumber: 1593,
                                                                         columnNumber: 261
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -8005,7 +8008,7 @@ function StorefrontPageRenderer(t0) {
                                                                                 className: "font-bold text-sm text-[#1e1e1e]"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                                lineNumber: 1601,
+                                                                                lineNumber: 1604,
                                                                                 columnNumber: 147
                                                                             }, this),
                                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -8029,31 +8032,31 @@ function StorefrontPageRenderer(t0) {
                                                                                 className: "text-xs text-gray-500"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                                lineNumber: 1612,
+                                                                                lineNumber: 1615,
                                                                                 columnNumber: 171
                                                                             }, this)
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                        lineNumber: 1601,
+                                                                        lineNumber: 1604,
                                                                         columnNumber: 142
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 1590,
+                                                                lineNumber: 1593,
                                                                 columnNumber: 185
                                                             }, this)
                                                         ]
                                                     }, it.id || idx, true, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1562,
+                                                        lineNumber: 1565,
                                                         columnNumber: 104
                                                     }, this)
                                             }["StorefrontPageRenderer[renderSectionContent > sec_0.items.map()]"])
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1561,
+                                            lineNumber: 1564,
                                             columnNumber: 228
                                         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             className: "grid grid-cols-1 md:grid-cols-3 gap-5",
@@ -8102,18 +8105,18 @@ function StorefrontPageRenderer(t0) {
                                                                                         className: `w-4 h-4 ${star_0 <= (t.rating || 5) ? "fill-current" : "text-gray-300"}`
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                                        lineNumber: 1647,
+                                                                                        lineNumber: 1650,
                                                                                         columnNumber: 221
                                                                                     }, this)
                                                                                 }, star_0, false, {
                                                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                                    lineNumber: 1637,
+                                                                                    lineNumber: 1640,
                                                                                     columnNumber: 123
                                                                                 }, this)
                                                                         }["StorefrontPageRenderer[renderSectionContent > (anonymous)() > (anonymous)()]"])
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                        lineNumber: 1636,
+                                                                        lineNumber: 1639,
                                                                         columnNumber: 339
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -8128,13 +8131,13 @@ function StorefrontPageRenderer(t0) {
                                                                         className: "text-[14px] text-[#2a2725] leading-relaxed"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                        lineNumber: 1648,
+                                                                        lineNumber: 1651,
                                                                         columnNumber: 120
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 1636,
+                                                                lineNumber: 1639,
                                                                 columnNumber: 334
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -8149,7 +8152,7 @@ function StorefrontPageRenderer(t0) {
                                                                                 className: "w-12 h-12 object-cover"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                                lineNumber: 1652,
+                                                                                lineNumber: 1655,
                                                                                 columnNumber: 350
                                                                             }, this),
                                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ImageUploadOverlay, {
@@ -8164,13 +8167,13 @@ function StorefrontPageRenderer(t0) {
                                                                                 }["StorefrontPageRenderer[renderSectionContent > (anonymous)() > <ImageUploadOverlay>.onUploaded]"]
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                                lineNumber: 1652,
+                                                                                lineNumber: 1655,
                                                                                 columnNumber: 432
                                                                             }, this)
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                        lineNumber: 1652,
+                                                                        lineNumber: 1655,
                                                                         columnNumber: 259
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -8187,7 +8190,7 @@ function StorefrontPageRenderer(t0) {
                                                                                 className: "font-bold text-sm text-[#1e1e1e]"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                                lineNumber: 1656,
+                                                                                lineNumber: 1659,
                                                                                 columnNumber: 145
                                                                             }, this),
                                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -8202,38 +8205,38 @@ function StorefrontPageRenderer(t0) {
                                                                                 className: "text-xs text-gray-500"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                                lineNumber: 1660,
+                                                                                lineNumber: 1663,
                                                                                 columnNumber: 169
                                                                             }, this)
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                        lineNumber: 1656,
+                                                                        lineNumber: 1659,
                                                                         columnNumber: 140
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                lineNumber: 1652,
+                                                                lineNumber: 1655,
                                                                 columnNumber: 183
                                                             }, this)
                                                         ]
                                                     }, t.id, true, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1627,
+                                                        lineNumber: 1630,
                                                         columnNumber: 32
                                                     }, this);
                                                 }
                                             }["StorefrontPageRenderer[renderSectionContent > (anonymous)()]"])
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1624,
+                                            lineNumber: 1627,
                                             columnNumber: 101
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1557,
+                                    lineNumber: 1560,
                                     columnNumber: 24
                                 }, this);
                             }
@@ -8265,7 +8268,7 @@ function StorefrontPageRenderer(t0) {
                                                     }
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1675,
+                                                    lineNumber: 1678,
                                                     columnNumber: 184
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -8281,7 +8284,7 @@ function StorefrontPageRenderer(t0) {
                                                     className: "text-xl sm:text-3xl font-extrabold"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1681,
+                                                    lineNumber: 1684,
                                                     columnNumber: 27
                                                 }, this),
                                                 sec_0.subtitle && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -8297,7 +8300,7 @@ function StorefrontPageRenderer(t0) {
                                                     className: "text-xs sm:text-sm opacity-85"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1685,
+                                                    lineNumber: 1688,
                                                     columnNumber: 179
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -8310,7 +8313,7 @@ function StorefrontPageRenderer(t0) {
                                                                     className: "w-4 h-4 text-[#ff9149]"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                    lineNumber: 1689,
+                                                                    lineNumber: 1692,
                                                                     columnNumber: 271
                                                                 }, this),
                                                                 " ",
@@ -8318,7 +8321,7 @@ function StorefrontPageRenderer(t0) {
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                            lineNumber: 1689,
+                                                            lineNumber: 1692,
                                                             columnNumber: 220
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -8328,7 +8331,7 @@ function StorefrontPageRenderer(t0) {
                                                                     className: "w-4 h-4 text-[#ff9149]"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                                    lineNumber: 1689,
+                                                                    lineNumber: 1692,
                                                                     columnNumber: 393
                                                                 }, this),
                                                                 " ",
@@ -8336,19 +8339,19 @@ function StorefrontPageRenderer(t0) {
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                            lineNumber: 1689,
+                                                            lineNumber: 1692,
                                                             columnNumber: 342
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1689,
+                                                    lineNumber: 1692,
                                                     columnNumber: 158
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1675,
+                                            lineNumber: 1678,
                                             columnNumber: 121
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -8365,7 +8368,7 @@ function StorefrontPageRenderer(t0) {
                                                             className: "w-4 h-4 text-[#ff9149]"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                            lineNumber: 1691,
+                                                            lineNumber: 1694,
                                                             columnNumber: 204
                                                         }, this),
                                                         " Call ",
@@ -8373,7 +8376,7 @@ function StorefrontPageRenderer(t0) {
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1689,
+                                                    lineNumber: 1692,
                                                     columnNumber: 542
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -8389,7 +8392,7 @@ function StorefrontPageRenderer(t0) {
                                                             className: "w-4 h-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                            lineNumber: 1693,
+                                                            lineNumber: 1696,
                                                             columnNumber: 204
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -8402,25 +8405,25 @@ function StorefrontPageRenderer(t0) {
                                                             }["StorefrontPageRenderer[renderSectionContent > <InlineText>.onChange]"]
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                            lineNumber: 1693,
+                                                            lineNumber: 1696,
                                                             columnNumber: 241
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1691,
+                                                    lineNumber: 1694,
                                                     columnNumber: 276
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1689,
+                                            lineNumber: 1692,
                                             columnNumber: 475
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1670,
+                                    lineNumber: 1673,
                                     columnNumber: 24
                                 }, this);
                             }
@@ -8452,7 +8455,7 @@ function StorefrontPageRenderer(t0) {
                                                     }
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1706,
+                                                    lineNumber: 1709,
                                                     columnNumber: 194
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -8468,7 +8471,7 @@ function StorefrontPageRenderer(t0) {
                                                     className: "text-xl sm:text-2xl font-extrabold"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1712,
+                                                    lineNumber: 1715,
                                                     columnNumber: 27
                                                 }, this),
                                                 (sec_0.subtitle || isEditorInteractive) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -8484,13 +8487,13 @@ function StorefrontPageRenderer(t0) {
                                                     className: "text-xs sm:text-sm opacity-80"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1716,
+                                                    lineNumber: 1719,
                                                     columnNumber: 204
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1706,
+                                            lineNumber: 1709,
                                             columnNumber: 133
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
@@ -8518,7 +8521,7 @@ function StorefrontPageRenderer(t0) {
                                                     className: "flex-1 px-4 py-3 rounded-xl bg-white border border-gray-300 text-xs focus:outline-none focus:border-[#ff9149]"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1731,
+                                                    lineNumber: 1734,
                                                     columnNumber: 125
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -8532,7 +8535,7 @@ function StorefrontPageRenderer(t0) {
                                                             className: "w-3.5 h-3.5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                            lineNumber: 1735,
+                                                            lineNumber: 1738,
                                                             columnNumber: 131
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(InlineText, {
@@ -8545,25 +8548,25 @@ function StorefrontPageRenderer(t0) {
                                                             }["StorefrontPageRenderer[renderSectionContent > <InlineText>.onChange]"]
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                            lineNumber: 1735,
+                                                            lineNumber: 1738,
                                                             columnNumber: 163
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1733,
+                                                    lineNumber: 1736,
                                                     columnNumber: 261
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                            lineNumber: 1720,
+                                            lineNumber: 1723,
                                             columnNumber: 164
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1701,
+                                    lineNumber: 1704,
                                     columnNumber: 24
                                 }, this);
                             }
@@ -8582,12 +8585,12 @@ function StorefrontPageRenderer(t0) {
                                         className: "w-full"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 1745,
+                                        lineNumber: 1748,
                                         columnNumber: 83
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1743,
+                                    lineNumber: 1746,
                                     columnNumber: 24
                                 }, this);
                             }
@@ -8603,7 +8606,7 @@ function StorefrontPageRenderer(t0) {
                                     onUpdateSection: patchSection
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1752,
+                                    lineNumber: 1755,
                                     columnNumber: 24
                                 }, this);
                             }
@@ -8619,7 +8622,7 @@ function StorefrontPageRenderer(t0) {
                                         children: "Select a saved Design Artboard in the right sidebar."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 1761,
+                                        lineNumber: 1764,
                                         columnNumber: 37
                                     }, this) : null;
                                 }
@@ -8633,12 +8636,12 @@ function StorefrontPageRenderer(t0) {
                                         products: catalog.designProducts || catalog.allProducts
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 1765,
+                                        lineNumber: 1768,
                                         columnNumber: 58
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1763,
+                                    lineNumber: 1766,
                                     columnNumber: 24
                                 }, this);
                             }
@@ -8658,7 +8661,7 @@ function StorefrontPageRenderer(t0) {
                         children: "This Page Has No Sections Yet"
                     }, void 0, false, {
                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                        lineNumber: 1778,
+                        lineNumber: 1781,
                         columnNumber: 17
                     }, this);
                     t17 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -8666,7 +8669,7 @@ function StorefrontPageRenderer(t0) {
                         children: "Click below to add a Hero Banner, Custom Columns Row, Product Grid, Story Section, FAQ, or Freeform Figma Canvas!"
                     }, void 0, false, {
                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                        lineNumber: 1779,
+                        lineNumber: 1782,
                         columnNumber: 17
                     }, this);
                     $[43] = t16;
@@ -8691,7 +8694,7 @@ function StorefrontPageRenderer(t0) {
                         className: "w-4 h-4"
                     }, void 0, false, {
                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                        lineNumber: 1798,
+                        lineNumber: 1801,
                         columnNumber: 17
                     }, this);
                     $[47] = t19;
@@ -8717,18 +8720,18 @@ function StorefrontPageRenderer(t0) {
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                    lineNumber: 1805,
+                                    lineNumber: 1808,
                                     columnNumber: 171
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                            lineNumber: 1805,
+                            lineNumber: 1808,
                             columnNumber: 53
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                        lineNumber: 1805,
+                        lineNumber: 1808,
                         columnNumber: 17
                     }, this);
                     $[48] = t18;
@@ -8745,7 +8748,7 @@ function StorefrontPageRenderer(t0) {
                     active: isEditorInteractive
                 }, void 0, false, {
                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                    lineNumber: 1816,
+                    lineNumber: 1819,
                     columnNumber: 15
                 }, this);
                 $[50] = isEditorInteractive;
@@ -8801,7 +8804,7 @@ function StorefrontPageRenderer(t0) {
                                                 className: `pointer-events-none absolute inset-x-2 inset-y-1 rounded-2xl border-2 transition z-20 ${isSelected ? "border-[#0d99ff] ring-2 ring-[#0d99ff]/20" : "border-transparent group-hover/sec:border-[#ff9149]/75"}`
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 1855,
+                                                lineNumber: 1858,
                                                 columnNumber: 312
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -8813,7 +8816,7 @@ function StorefrontPageRenderer(t0) {
                                                         children: sec_1.title || sec_1.type
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1855,
+                                                        lineNumber: 1858,
                                                         columnNumber: 827
                                                     }, this),
                                                     !sec_1.enabled && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -8821,7 +8824,7 @@ function StorefrontPageRenderer(t0) {
                                                         children: "HIDDEN"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1855,
+                                                        lineNumber: 1858,
                                                         columnNumber: 933
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -8835,12 +8838,12 @@ function StorefrontPageRenderer(t0) {
                                                             className: "w-3.5 h-3.5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                            lineNumber: 1857,
+                                                            lineNumber: 1860,
                                                             columnNumber: 125
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1855,
+                                                        lineNumber: 1858,
                                                         columnNumber: 1027
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -8854,12 +8857,12 @@ function StorefrontPageRenderer(t0) {
                                                             className: "w-3.5 h-3.5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                            lineNumber: 1859,
+                                                            lineNumber: 1862,
                                                             columnNumber: 125
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1857,
+                                                        lineNumber: 1860,
                                                         columnNumber: 169
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -8873,12 +8876,12 @@ function StorefrontPageRenderer(t0) {
                                                             className: "w-3.5 h-3.5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                            lineNumber: 1861,
+                                                            lineNumber: 1864,
                                                             columnNumber: 125
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1859,
+                                                        lineNumber: 1862,
                                                         columnNumber: 171
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -8894,18 +8897,18 @@ function StorefrontPageRenderer(t0) {
                                                             className: "w-3.5 h-3.5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                            lineNumber: 1865,
+                                                            lineNumber: 1868,
                                                             columnNumber: 142
                                                         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$0$2e$511$2e$0_react$40$19$2e$3$2e$1$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$eye$2d$off$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__EyeOff$3e$__["EyeOff"], {
                                                             className: "w-3.5 h-3.5 text-amber-300"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                            lineNumber: 1865,
+                                                            lineNumber: 1868,
                                                             columnNumber: 176
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1861,
+                                                        lineNumber: 1864,
                                                         columnNumber: 166
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -8919,18 +8922,18 @@ function StorefrontPageRenderer(t0) {
                                                             className: "w-3.5 h-3.5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                            lineNumber: 1867,
+                                                            lineNumber: 1870,
                                                             columnNumber: 142
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                        lineNumber: 1865,
+                                                        lineNumber: 1868,
                                                         columnNumber: 235
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 1855,
+                                                lineNumber: 1858,
                                                 columnNumber: 538
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -8947,25 +8950,25 @@ function StorefrontPageRenderer(t0) {
                                                             className: "w-3.5 h-3.5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                            lineNumber: 1869,
+                                                            lineNumber: 1872,
                                                             columnNumber: 229
                                                         }, this),
                                                         " Add Section Here"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                    lineNumber: 1867,
+                                                    lineNumber: 1870,
                                                     columnNumber: 399
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                                lineNumber: 1867,
+                                                lineNumber: 1870,
                                                 columnNumber: 191
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 1855,
+                                        lineNumber: 1858,
                                         columnNumber: 310
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$1_$40$types$2b$node$40$22$2e$_e65421afdea17881d84d3e4f0b8db435$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -8973,13 +8976,13 @@ function StorefrontPageRenderer(t0) {
                                         children: body
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                        lineNumber: 1869,
+                                        lineNumber: 1872,
                                         columnNumber: 297
                                     }, this)
                                 ]
                             }, sec_1.id, true, {
                                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                                lineNumber: 1836,
+                                lineNumber: 1839,
                                 columnNumber: 20
                             }, this);
                         }
@@ -8987,7 +8990,7 @@ function StorefrontPageRenderer(t0) {
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/page-builder/StorefrontPageRenderer.tsx",
-                lineNumber: 1822,
+                lineNumber: 1825,
                 columnNumber: 13
             }, this);
         }

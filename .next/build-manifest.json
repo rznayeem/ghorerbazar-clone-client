@@ -7,9 +7,9 @@
     "static/chunks/0cz1d0mv5g_q7.js"
   ],
   "lowPriorityFiles": [
-    "static/hwWt3InfjJmIP0Gzn7rhX/_buildManifest.js",
-    "static/hwWt3InfjJmIP0Gzn7rhX/_ssgManifest.js",
-    "static/hwWt3InfjJmIP0Gzn7rhX/_clientMiddlewareManifest.js"
+    "static/83J6tHZVxBAKUP_aGbwlA/_buildManifest.js",
+    "static/83J6tHZVxBAKUP_aGbwlA/_ssgManifest.js",
+    "static/83J6tHZVxBAKUP_aGbwlA/_clientMiddlewareManifest.js"
   ],
   "rootMainFiles": [
     "static/chunks/3019qee4l3hh1.js",
@@ -106,6 +106,18 @@
       ]
     },
     "/(storefront)/checkout/page": {
+      "otherChunks": [
+        "static/chunks/3019qee4l3hh1.js",
+        "static/chunks/3c8lcx2ts8npt.js",
+        "static/chunks/2fj_5q4o93m3_.js",
+        "static/chunks/17-2i5jdn1irk.js",
+        "static/chunks/27j6kfrx7zsep.js"
+      ],
+      "runtimeModuleIds": [
+        61573
+      ]
+    },
+    "/(storefront)/collections/page": {
       "otherChunks": [
         "static/chunks/3019qee4l3hh1.js",
         "static/chunks/3c8lcx2ts8npt.js",

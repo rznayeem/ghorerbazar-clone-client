@@ -1,45 +1,6 @@
 {
   "version": 4,
   "routes": {
-    "/collections/[slug]": {},
-    "/collections/offer-zone": {},
-    "/collections/organic-certified": {},
-    "/collections/honey-2": {},
-    "/collections/cooking-essentials": {},
-    "/collections/dates": {},
-    "/collections/mustard-oil": {},
-    "/collections/ghee": {},
-    "/collections/nuts-2": {},
-    "/collections/spices": {},
-    "/collections/tea-2": {},
-    "/collections/flours-2": {},
-    "/collections/combo": {},
-    "/collections/safawikalmi": {},
-    "/collections/sundarban-honey": {},
-    "/collections/whole-spices": {},
-    "/collections/medjool": {},
-    "/collections/black-seed-honey": {},
-    "/collections/lichu-flower-honey": {},
-    "/collections/organic-honey-2": {},
-    "/collections/sidr-honey": {},
-    "/collections/honeycomb": {},
-    "/collections/sachet-box": {},
-    "/collections/basic-spices": {},
-    "/collections/seeds": {},
-    "/collections/coffee": {},
-    "/collections/lentils": {},
-    "/collections/oil-ghee": {},
-    "/collections/mixed-spices": {},
-    "/collections/sukkari": {},
-    "/collections/ajwa": {},
-    "/collections/mabroom": {},
-    "/collections/nuts-seeds": {},
-    "/collections/beverage": {},
-    "/collections/rice": {},
-    "/collections/flours-lentils": {},
-    "/collections/pickle": {},
-    "/collections/organic-5": {},
-    "/collections/functional-food": {},
     "/products/[slug]": {},
     "/products/local-maghi-sarisha-oil-5-ltr": {},
     "/products/gawa-ghee-1kg": {},
@@ -88,22 +49,6 @@
     "/products/glarvest-organic-extra-virgin-olive-oil-500-ml": {}
   },
   "dynamicRoutes": {
-    "/collections/[slug]": {
-      "dataRoute": null,
-      "dataRouteRegex": null,
-      "fallback": "/(storefront)/collections/[slug]/page",
-      "fallbackRevalidate": false,
-      "fallbackRootParams": [],
-      "fallbackRouteParams": [
-        {
-          "paramName": "slug",
-          "paramType": "dynamic"
-        }
-      ],
-      "fallbackSourceRoute": "/collections/[slug]",
-      "routeRegex": "^\\/collections\\/([^/]+?)(?:\\/)?$",
-      "allowHeader": []
-    },
     "/products/[slug]": {
       "dataRoute": null,
       "dataRouteRegex": null,

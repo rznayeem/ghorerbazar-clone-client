@@ -1,0 +1,47 @@
+{
+  "status": 200,
+  "headers": {
+    "link": "</_next/static/media/386dfd80ff50a4e5-s.p.0mbba7e7fye4a.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/9d036f80216c14ee-s.p.3u4lli0-axodc.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/abedba5dcd3c56a0-s.p.43mqagctl8tum.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/b9f0db18c040974c-s.p.2ih2w5qn4g81_.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/c642d68c8502602c-s.p.3qwca9tgzuj27.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/e131d9ecb0f018bc-s.p.0nu0d1-zq0f7n.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/e2eb92961356f776-s.p.2115tu4m4whjv.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/ebb9bd01525f6aff-s.p.2grpegx_myr9g.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/fe077642404ed562-s.p.3eswb6t44uyhi.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </media/logos/adi-swad-logo.png>; rel=preload; as=\"image\", </media/icons/6jGR91756875288.svg>; rel=preload; as=\"image\", </media/icons/1q1j81756875332.svg>; rel=preload; as=\"image\", </media/ui/whatsapp.svg>; rel=preload; as=\"image\", </media/logos/adi-swad-logo-dark.png>; rel=preload; as=\"image\", </media/ui/google-play.svg>; rel=preload; as=\"image\", </media/ui/app-store.svg>; rel=preload; as=\"image\", </media/logos/faysy1756641916.png>; rel=preload; as=\"image\"",
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(storefront)/layout,_N_T_/(storefront)/collections/layout,_N_T_/(storefront)/collections/[slug]/layout,_N_T_/(storefront)/collections/[slug]/page,_N_T_/collections/mabroom,storefront-bootstrap,store-settings,categories,brands,banners,cms-pages,category-mabroom,products"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/!KHN0b3JlZnJvbnQp/collections/$d$slug/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 114688,
+    "slots": {
+      "children": {
+        "hints": 114752,
+        "slots": {
+          "children": {
+            "hints": 114784,
+            "slots": {
+              "children": {
+                "hints": 114784,
+                "slots": {
+                  "children": {
+                    "hints": 114848,
+                    "slots": null
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/deb27b0ae35162e42813a75296daf514d9cbd20b8cf56ebe1b8dded637d308da/$/collections/mabroom",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(storefront)/collections/[slug]/page"
+    },
+    "isFallback": false
+  }
+}
