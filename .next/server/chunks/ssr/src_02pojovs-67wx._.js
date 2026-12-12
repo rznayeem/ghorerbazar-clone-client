@@ -1,0 +1,3 @@
+module.exports=[(()=>{"use strict";return[52092,a=>{var b=a.i(63334),c=a.i(71642);a.s(["default",0,function({children:a}){return(0,b.jsx)(c.default,{children:a})}])},94167,a=>{let b=(0,a.i(41694).registerClientReference)(function(){throw Error("Attempted to call the default export of [project]/src/components/storefront/StorefrontShell.tsx from the server, but it's on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.")},"[project]/src/components/storefront/StorefrontShell.tsx","default");a.s(["default",0,b])},71642,a=>{var b=a.i(94167);a.n(b)}]})(),67822,function(a){a.n(a.i(52092))}];
+
+//# sourceMappingURL=src_02pojovs-67wx._.js.map

@@ -1,0 +1,9 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../src/app/%28storefront%29/collections/%5Bslug%5D/loading.tsx"],"sourcesContent":["import { CatalogPageSkeleton } from \"@/components/storefront/StorefrontSkeletons\";\n\nexport default function CollectionLoading() {\n  return <CatalogPageSkeleton />;\n}\n"],"names":["CollectionLoading"],"mappings":"iBAAA,EAAA,EAAA,CAAA,CAAA,wBAEe,SAASA,EACtB,MAAO,CAAA,EAAA,EAAA,GAAA,EAAC,EAAA,CAAmB,CAAA,CAAA,EAC7B"}},
+    {"offset": {"line": 0, "column": 124}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 131}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 159}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

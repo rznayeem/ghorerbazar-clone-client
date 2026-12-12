@@ -1,137 +1,79 @@
-"use client";
-
-import React, { useEffect, useMemo, useState } from "react";
+import React, { Suspense } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
-import { apiRequest } from "@/lib/api";
-import { useStore } from "@/context/StoreContext";
-import type { HomepageSectionConfig, Product, Testimonial } from "@/types/store";
-import StorefrontPageRenderer, {
-  FALLBACK_HERO_MAIN,
-  FALLBACK_HERO_SIDE,
-  FALLBACK_MID_BANNER,
-  type StorefrontCatalogSnapshot,
-} from "@/components/page-builder/StorefrontPageRenderer";
+import type { Metadata } from "next";
+import { cacheLife, cacheTag } from "next/cache";
+import {
+  getAllCmsSlugs,
+  getBootstrapData,
+  getCmsPageBySlug,
+  getHomeData,
+} from "@/lib/data/storefront";
+import { CACHE_TAGS } from "@/lib/cache-tags";
+import { BRAND } from "@/lib/brand";
+import { slugToTitle } from "@/lib/formatters";
+import CmsPageClient from "@/components/cms/CmsPageClient";
+import { CmsPageSkeleton } from "@/components/storefront/StorefrontSkeletons";
+import { Button } from "@/components/ui/button";
 
-interface CmsPageData {
-  id: number;
-  title: string;
-  slug: string;
-  groupName: string;
-  content: string;
-  sections?: HomepageSectionConfig[] | null;
-  metaDesc?: string | null;
-  updatedAt: string;
+type PageProps = {
+  params: Promise<{ slug: string }>;
+};
+
+export async function generateStaticParams() {
+  const slugs = await getAllCmsSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
-interface HomeMiniResponse {
-  sections: {
-    topSelling: Product[];
-    allNaturalHoney: Product[];
-    premiumDates: Product[];
-    cookingEssentials: Product[];
-    organicCertified: Product[];
-    comboDeals: Product[];
-    justForYou: Product[];
-    allProducts?: Product[];
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug: rawSlug } = await params;
+  const slug = decodeURIComponent(rawSlug || "");
+  const page = await getCmsPageBySlug(slug);
+
+  return {
+    title: page?.title || slugToTitle(slug),
+    description: page?.metaDesc || BRAND.aboutText,
+    alternates: { canonical: `/page/${slug}` },
   };
-  testimonials: Testimonial[];
 }
 
-export default function DynamicCmsPage() {
-  const params = useParams<{ slug: string }>();
-  const slug = decodeURIComponent(params?.slug || "");
-  const { bootstrap } = useStore();
+async function CachedCmsPage({ slug }: { slug: string }) {
+  "use cache";
+  cacheLife("staticContent");
+  cacheTag(CACHE_TAGS.cms, CACHE_TAGS.cmsPage(slug), CACHE_TAGS.bootstrap);
 
-  const [page, setPage] = useState<CmsPageData | null>(null);
-  const [home, setHome] = useState<HomeMiniResponse | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    if (!slug) return;
-    setLoading(true);
-    Promise.all([
-      apiRequest<{ success: boolean; page: CmsPageData }>(`/api/cms/pages/${encodeURIComponent(slug)}`),
-      apiRequest<HomeMiniResponse>("/api/storefront/home").catch(() => null),
-    ])
-      .then(([res, h]) => {
-        setPage(res.page);
-        if (h) setHome(h);
-      })
-      .catch(() => setPage(null))
-      .finally(() => setLoading(false));
-  }, [slug]);
-
-  const hasVisualSections = Array.isArray(page?.sections) && page!.sections!.length > 0;
-
-  const catalogSnapshot: StorefrontCatalogSnapshot = useMemo(
-    () => ({
-      topSelling: home?.sections.topSelling || [],
-      allNaturalHoney: home?.sections.allNaturalHoney || [],
-      premiumDates: home?.sections.premiumDates || [],
-      cookingEssentials: home?.sections.cookingEssentials || [],
-      organicCertified: home?.sections.organicCertified || [],
-      comboDeals: home?.sections.comboDeals || [],
-      justForYou: home?.sections.justForYou || [],
-      allProducts: home?.sections.allProducts || home?.sections.justForYou || [],
-      testimonials: home?.testimonials || [],
-      featuredCategories: bootstrap?.featuredCategories || [],
-      brands: bootstrap?.brands || [],
-      heroMain: bootstrap?.banners.heroMain?.length ? bootstrap.banners.heroMain : FALLBACK_HERO_MAIN,
-      heroSide: bootstrap?.banners.heroSide?.[0] || FALLBACK_HERO_SIDE,
-      midBanner: bootstrap?.banners.midFull?.[0] || FALLBACK_MID_BANNER,
-    }),
-    [bootstrap, home]
-  );
-
-  if (loading) {
-    return <div className="gb-container py-12 text-center text-sm text-gray-500">Loading page...</div>;
-  }
+  const [page, bootstrap, home] = await Promise.all([
+    getCmsPageBySlug(slug),
+    getBootstrapData(),
+    getHomeData(),
+  ]);
 
   if (!page) {
     return (
-      <div className="gb-container py-16 text-center space-y-3">
-        <h1 className="text-2xl font-extrabold text-[#1e1e1e]">Page Not Found</h1>
-        <Link
-          href="/"
-          className="inline-block px-5 py-2.5 rounded-lg text-white text-sm font-bold"
-          style={{ backgroundColor: "var(--primary-color)" }}
-        >
-          Back to Home
-        </Link>
+      <div className="gb-container py-16 text-center space-y-4">
+        <h1 className="font-display text-2xl font-bold text-[#1e1e1e]">Page Not Found</h1>
+        <p className="text-sm text-[#5a5550]">
+          The requested page could not be found on {BRAND.name}.
+        </p>
+        <Button asChild variant="primary">
+          <Link href="/">Back to Home</Link>
+        </Button>
       </div>
     );
   }
 
-  // If this page was created or customized in the Visual Page Builder, render its 1:1 visual sections!
-  if (hasVisualSections) {
-    return (
-      <div className="pb-10">
-        <StorefrontPageRenderer sections={page.sections!} catalog={catalogSnapshot} />
-      </div>
-    );
-  }
+  return <CmsPageClient page={page} initialHome={home} initialBootstrap={bootstrap} />;
+}
 
-  // Standard CMS policy document fallback
+async function CmsContent({ params }: PageProps) {
+  const { slug: rawSlug } = await params;
+  const slug = decodeURIComponent(rawSlug || "");
+  return <CachedCmsPage slug={slug} />;
+}
+
+export default function DynamicCmsPage({ params }: PageProps) {
   return (
-    <div className="gb-container py-8 max-w-4xl">
-      <div className="text-xs text-gray-500 flex items-center gap-1.5 mb-4">
-        <Link href="/" className="hover:text-[var(--primary-color)]">
-          Home
-        </Link>
-        <span>/</span>
-        <span>{page.groupName}</span>
-        <span>/</span>
-        <span className="font-semibold text-[#1e1e1e]">{page.title}</span>
-      </div>
-
-      <article className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-10 shadow-xs">
-        <h1 className="gb-section-head text-2xl sm:text-3xl font-extrabold text-[#1e1e1e] mb-6">{page.title}</h1>
-        <div
-          className="gb-rich-html text-sm text-gray-700 leading-relaxed"
-          dangerouslySetInnerHTML={{ __html: page.content }}
-        />
-      </article>
-    </div>
+    <Suspense fallback={<CmsPageSkeleton />}>
+      <CmsContent params={params} />
+    </Suspense>
   );
 }

@@ -1,26 +1,31 @@
-"use client";
-
 import React, { Suspense } from "react";
-import { useSearchParams } from "next/navigation";
-import CatalogView from "@/components/storefront/CatalogView";
+import type { Metadata } from "next";
+import { cacheLife, cacheTag } from "next/cache";
+import { getBrands, getCategories } from "@/lib/data/storefront";
+import { CACHE_TAGS } from "@/lib/cache-tags";
+import SearchPageClient from "@/components/catalog/SearchPageClient";
+import { CatalogPageSkeleton } from "@/components/storefront/StorefrontSkeletons";
 
-function SearchResultsContent() {
-  const sp = useSearchParams();
-  // ?keyword= query param (with ?q= fallback)
-  const q = sp.get("keyword") || sp.get("q") || "";
+export const metadata: Metadata = {
+  title: "Search Products",
+  description: "Search pure honey, mustard oil, desi ghee, dates & spices across Adi Swad.",
+  robots: { index: false, follow: true },
+};
+
+async function CachedSearchShell() {
+  "use cache";
+  cacheLife("catalog");
+  cacheTag(CACHE_TAGS.categories, CACHE_TAGS.brands);
+
+  const [categories, brands] = await Promise.all([getCategories(), getBrands()]);
+
   return (
-    <CatalogView
-      title={q ? `Search Results: "${q}"` : "Search Products"}
-      subtitle={q ? `Showing matching products across Adi Swad for "${q}"` : "Type a keyword to search our catalog."}
-      initialSearch={q}
-    />
+    <Suspense fallback={<CatalogPageSkeleton />}>
+      <SearchPageClient initialCategories={categories} initialBrands={brands} />
+    </Suspense>
   );
 }
 
 export default function SearchProductPage() {
-  return (
-    <Suspense fallback={<div className="gb-container py-12 text-center text-sm text-gray-500">Searching...</div>}>
-      <SearchResultsContent />
-    </Suspense>
-  );
+  return <CachedSearchShell />;
 }

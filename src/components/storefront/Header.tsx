@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   Camera,
   ChevronDown,
@@ -18,19 +17,10 @@ import {
   AlignRight,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
-import { apiRequest, formatTaka, resolveImageUrl, uploadAdminImage } from "@/lib/api";
+import { resolveImageUrl, uploadAdminImage } from "@/lib/api";
+import { buildWhatsAppUrl, formatTaka } from "@/lib/formatters";
 import type { Category, StoreSettings } from "@/types/store";
-import SafeImage from "./SafeImage";
-
-interface SearchHit {
-  id: number;
-  name: string;
-  slug: string;
-  price: number;
-  regularPrice?: number | null;
-  thumbnail: string;
-  category?: { name: string };
-}
+import LiveSearchBox from "./LiveSearchBox";
 
 export default function Header({
   settingsOverride,
@@ -47,7 +37,6 @@ export default function Header({
   onSelect?: () => void;
   onUpdateSettings?: (patch: Partial<StoreSettings>) => void;
 } = {}) {
-  const router = useRouter();
   const {
     bootstrap,
     settings: ctxSettings,
@@ -61,66 +50,6 @@ export default function Header({
     user,
   } = useStore();
   const settings = settingsOverride || ctxSettings;
-
-  const [query, setQuery] = useState("");
-  const [results, setResults] = useState<SearchHit[]>([]);
-  const [searching, setSearching] = useState(false);
-  const [showDropdown, setShowDropdown] = useState(false);
-  const searchBoxRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (searchBoxRef.current && !searchBoxRef.current.contains(e.target as Node)) {
-        setShowDropdown(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  // Debounced Live Search (300ms) + Search Analytics Log (2s)
-  useEffect(() => {
-    const trimmed = query.trim();
-    if (trimmed.length < 2) {
-      setResults([]);
-      return;
-    }
-    const timer = setTimeout(async () => {
-      setSearching(true);
-      try {
-        const res = await apiRequest<{ success: boolean; results: SearchHit[]; count: number }>(
-          `/api/products/live-search?keyword=${encodeURIComponent(trimmed)}`
-        );
-        setResults(res.results || []);
-        setShowDropdown(true);
-      } catch {
-        setResults([]);
-      } finally {
-        setSearching(false);
-      }
-    }, 300);
-
-    const logTimer = setTimeout(() => {
-      if (trimmed.length < 3) return;
-      apiRequest("/api/track/search", {
-        method: "POST",
-        body: JSON.stringify({ keyword: trimmed, resultCount: results.length }),
-      }).catch(() => {});
-    }, 2000);
-
-    return () => {
-      clearTimeout(timer);
-      clearTimeout(logTimer);
-    };
-  }, [query]);
-
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!query.trim()) return;
-    setShowDropdown(false);
-    // Search URL parameter: ?keyword=
-    router.push(`/search/product?keyword=${encodeURIComponent(query.trim())}`);
-  };
 
   const navCategories = navCategoriesOverride || bootstrap?.navCategories || [];
   const customNavLinks = settings.customNavLinks || [];
@@ -237,88 +166,13 @@ export default function Header({
           </div>
 
           {/* Center: Pill-Shaped Artisanal Search Bar */}
-          <div ref={searchBoxRef} className="hidden md:block flex-1 max-w-[500px] mx-auto relative">
-            <form onSubmit={(e) => (editable ? e.preventDefault() : handleSearchSubmit(e))} className="relative">
-              <input
-                type="text"
-                value={editable ? settings.searchPlaceholder || "Search honey, mustard oil, desi ghee, spices..." : query}
-                onFocus={() => !editable && results.length > 0 && setShowDropdown(true)}
-                onChange={(e) => {
-                  if (editable && onUpdateSettings) {
-                    onUpdateSettings({ searchPlaceholder: e.target.value });
-                  } else {
-                    setQuery(e.target.value);
-                  }
-                }}
-                onClick={(e) => editable && e.stopPropagation()}
-                placeholder={settings.searchPlaceholder || "Search honey, mustard oil, desi ghee, spices..."}
-                className="w-full h-[44px] pl-5 pr-12 rounded-full bg-[#FDF6EE] border border-[#e8ddd2] text-[13.5px] text-[var(--title-color)] placeholder:text-[#8c8279] focus:outline-none focus:border-[var(--primary-color)] focus:bg-white focus:ring-2 focus:ring-[#ff9149]/20 transition-all"
-              />
-              <button
-                type="submit"
-                aria-label="Search"
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[var(--primary-color)] hover:bg-[#e6762e] text-white flex items-center justify-center transition-colors shadow-xs"
-              >
-                <Search className="w-4 h-4" />
-              </button>
-            </form>
-
-            {showDropdown && query.trim().length >= 2 ? (
-              <div className="absolute left-0 right-0 top-[50px] bg-white border border-[#e8ddd2] rounded-2xl shadow-2xl z-50 overflow-hidden max-h-[420px] overflow-y-auto">
-                {searching ? (
-                  <div className="p-4 text-center text-xs text-gray-500">Searching...</div>
-                ) : results.length === 0 ? (
-                  <div className="p-4 text-center text-xs text-gray-500">
-                    No products found for &ldquo;{query}&rdquo;
-                  </div>
-                ) : (
-                  <>
-                    <div className="divide-y divide-[#f3ece4]">
-                      {results.map((hit) => (
-                        <Link
-                          key={hit.id}
-                          href={`/products/${hit.slug}`}
-                          onClick={() => setShowDropdown(false)}
-                          className="flex items-center gap-3 p-3 hover:bg-[#FFF4EB] transition-colors"
-                        >
-                          <SafeImage
-                            src={hit.thumbnail}
-                            alt={hit.name}
-                            className="w-[50px] h-[50px] rounded-xl object-cover border border-[#ede2d6] shrink-0"
-                          />
-                          <div className="flex-1 min-w-0">
-                            <div className="text-[13px] font-semibold text-[var(--title-color)] line-clamp-2">
-                              {hit.name}
-                            </div>
-                            {hit.category?.name ? (
-                              <div className="text-[11px] text-[#8c8279]">{hit.category.name}</div>
-                            ) : null}
-                          </div>
-                          <div className="text-right shrink-0">
-                            <div className="text-sm font-bold text-[#b84e0a]">
-                              {formatTaka(hit.price)}
-                            </div>
-                            {hit.regularPrice && hit.regularPrice > hit.price ? (
-                              <div className="text-[11px] text-gray-400 line-through">
-                                {formatTaka(hit.regularPrice)}
-                              </div>
-                            ) : null}
-                          </div>
-                        </Link>
-                      ))}
-                    </div>
-                    <Link
-                      href={`/search/product?keyword=${encodeURIComponent(query.trim())}`}
-                      onClick={() => setShowDropdown(false)}
-                      className="block text-center py-2.5 text-xs font-bold bg-[#FDF6EE] text-[#b84e0a] hover:underline border-t border-[#e8ddd2]"
-                    >
-                      View all results for &ldquo;{query}&rdquo;
-                    </Link>
-                  </>
-                )}
-              </div>
-            ) : null}
-          </div>
+          <LiveSearchBox
+            placeholder={settings.searchPlaceholder || "Search honey, mustard oil, desi ghee, spices..."}
+            editable={editable}
+            onUpdatePlaceholder={
+              onUpdateSettings ? (val) => onUpdateSettings({ searchPlaceholder: val }) : undefined
+            }
+          />
 
           {/* Right Action Pills & Signature Obsidian Cart Button */}
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
@@ -407,7 +261,7 @@ export default function Header({
                   </li>
                   <li>
                     <a
-                      href={`https://wa.me/${settings.whatsapp.replace(/\D/g, "")}`}
+                      href={buildWhatsAppUrl(settings.whatsapp)}
                       target="_blank"
                       rel="noreferrer"
                       className="flex items-center gap-3 px-4 py-2.5 text-[#1e1e1e] hover:bg-[#FFF4EB] hover:text-[#b84e0a] font-medium"

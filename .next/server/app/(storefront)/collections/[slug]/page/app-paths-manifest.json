@@ -1,0 +1,3 @@
+{
+  "/(storefront)/collections/[slug]/page": "app/(storefront)/collections/[slug]/page.js"
+}

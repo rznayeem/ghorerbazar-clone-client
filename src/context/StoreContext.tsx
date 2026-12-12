@@ -1,9 +1,11 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
+import { toast } from "sonner";
 import type { BootstrapData, CartItem, Product, StoreSettings, UserProfile } from "@/types/store";
 import { apiRequest } from "@/lib/api";
-import { ADI_SWAD_PURITY_SECTION, BRAND, normalizeBootstrapBrandData } from "@/lib/brand";
+import { BRAND, normalizeBootstrapBrandData } from "@/lib/brand";
+import { FALLBACK_SETTINGS } from "@/data/fallback-storefront";
 import { attachGlobalTrackingManager, trackEcommerceEvent } from "@/lib/tracking";
 
 export interface ToastItem {
@@ -11,76 +13,6 @@ export interface ToastItem {
   type: "success" | "error" | "warning" | "info";
   message: string;
 }
-
-const FALLBACK_SETTINGS: StoreSettings = {
-  storeName: BRAND.name,
-  tagline: BRAND.tagline,
-  aboutText: BRAND.aboutText,
-  address: "Rampura, Dhaka, Bangladesh",
-  hotline: "+8809642922922",
-  whatsapp: "8801321208940",
-  email: BRAND.email,
-  copyright: BRAND.copyright,
-  logoUrl: BRAND.logos.enLight,
-  faviconUrl: BRAND.logos.favicon,
-  paymentBannerUrl: "/media/logos/faysy1756641916.png",
-  facebookUrl: "https://www.facebook.com/adiswadbd",
-  instagramUrl: "https://www.instagram.com/adiswad.bd",
-  twitterUrl: "https://x.com",
-  playStoreUrl: "https://play.google.com/store/apps/details?id=com.adiswad.official",
-  appStoreUrl: "https://apps.apple.com/app/adi-swad",
-  primaryColor: BRAND.colors.primary,
-  secondaryColor: BRAND.colors.secondary,
-  canvasColor: BRAND.colors.canvas,
-  titleColor: BRAND.colors.title,
-  successColor: BRAND.colors.success,
-  alertColor: BRAND.colors.alert,
-  warningColor: BRAND.colors.warning,
-  headerStyle: "style-7",
-  cardStyle: "style-6",
-  footerStyle: "style-1",
-  homepageSections: [
-    { id: "hero", type: "HERO", title: "Hero Banner Slider", enabled: true },
-    { id: "categories", type: "CATEGORIES", title: "Shop by Category", enabled: true },
-    { id: "top-selling", type: "TOP_SELLING", title: "Signature Bestsellers", enabled: true, viewAllHref: "/shop?flag=best-selling", limit: 4 },
-    ADI_SWAD_PURITY_SECTION,
-    { id: "all-natural-honey", type: "PRODUCT_SLIDER", title: "Pure Natural Honey", enabled: true, sectionKey: "all-natural-honey", viewAllHref: "/collections/honey-2", limit: 10 },
-    { id: "premium-dates", type: "PRODUCT_SLIDER", title: "Premium Dates", enabled: true, sectionKey: "premium-dates", viewAllHref: "/collections/dates", limit: 10 },
-    { id: "mid-banner", type: "MID_BANNER", title: "Adi Swad Heritage Manifesto", enabled: true },
-    { id: "cooking-essentials", type: "PRODUCT_SLIDER", title: "Pure Oils, Ghee & Spices", enabled: true, sectionKey: "cooking-essentials", viewAllHref: "/collections/cooking-essentials", limit: 10 },
-    { id: "organic-certified", type: "PRODUCT_SLIDER", title: "Organic Pantry", enabled: true, sectionKey: "organic-certified", viewAllHref: "/collections/organic-certified", limit: 10 },
-    { id: "combo-deals", type: "COMBO_DEALS", title: "Family Kitchen Bundles", enabled: true, viewAllHref: "/shop?flag=combo", limit: 6 },
-    { id: "just-for-you", type: "JUST_FOR_YOU", title: "Handpicked For Your Kitchen", enabled: true, viewAllHref: "/shop", limit: 10 },
-    { id: "testimonials", type: "TESTIMONIALS", title: "Loved by Bangladeshi Families", enabled: true },
-  ],
-  insideDhakaShipping: 60,
-  outsideDhakaShipping: 120,
-  freeDeliveryThreshold: 2000,
-  promoAlertEnabled: true,
-  promoAlertTitle: "Free Delivery Offer!",
-  promoAlertText: "Order ৳2,000 or more to unlock FREE delivery nationwide.",
-  sideCartAutoOpen: true,
-  showFlashSaleBtn: true,
-  showRecentPurchaseToast: true,
-  ageVerificationEnabled: false,
-  ageVerificationTitle: "Age Confirmation Required",
-  ageVerificationText: "Please confirm you are 18 years or older to continue browsing this storefront.",
-  signupPopupEnabled: false,
-  signupPopupTitle: "Welcome Gift: 10% OFF!",
-  signupPopupText: "Enjoy 10% off your first order at Adi Swad.",
-  signupCouponCode: "WELCOME10",
-  codEnabled: true,
-  bkashEnabled: true,
-  nagadEnabled: true,
-  sslcommerzEnabled: true,
-  gtmId: "GTM-MZ35XKQV",
-  ga4Id: "G-G0RFFMB1LS",
-  metaPixelId: "2813877952276876",
-  capiEnabled: true,
-  reveChatAccountId: "10157502",
-  reveChatEnabled: false,
-  customCss: "",
-};
 
 interface StoreContextValue {
   bootstrap: BootstrapData | null;
@@ -117,8 +49,16 @@ interface StoreContextValue {
 
 const StoreContext = createContext<StoreContextValue | null>(null);
 
-export function StoreProvider({ children }: { children: React.ReactNode }) {
-  const [bootstrap, setBootstrap] = useState<BootstrapData | null>(null);
+export function StoreProvider({
+  children,
+  initialBootstrap = null,
+}: {
+  children: React.ReactNode;
+  initialBootstrap?: BootstrapData | null;
+}) {
+  const [bootstrap, setBootstrap] = useState<BootstrapData | null>(() =>
+    initialBootstrap ? normalizeBootstrapBrandData(initialBootstrap) : null
+  );
   const [cart, setCart] = useState<CartItem[]>([]);
   const [cartBounce, setCartBounce] = useState(false);
   const [cartOpen, setCartOpenState] = useState(false);
@@ -128,17 +68,31 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<UserProfile | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const [wishlistIds, setWishlistIds] = useState<number[]>([]);
-  const [toasts, setToasts] = useState<ToastItem[]>([]);
   const [hydrated, setHydrated] = useState(false);
+
+  // Sync SSR-refreshed bootstrap when Next.js router refreshes after cache invalidation
+  useEffect(() => {
+    if (initialBootstrap) {
+      setBootstrap(normalizeBootstrapBrandData(initialBootstrap));
+    }
+  }, [initialBootstrap]);
 
   const settings = bootstrap?.settings ?? FALLBACK_SETTINGS;
 
   const showToast = useCallback((message: string, type: ToastItem["type"] = "success") => {
-    const id = `${Date.now()}-${Math.random()}`;
-    setToasts((prev) => [...prev.slice(-3), { id, type, message }]);
-    setTimeout(() => {
-      setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 2600);
+    switch (type) {
+      case "error":
+        toast.error(message);
+        break;
+      case "warning":
+        toast.warning(message);
+        break;
+      case "info":
+        toast.info(message);
+        break;
+      default:
+        toast.success(message);
+    }
   }, []);
 
   const refreshBootstrap = useCallback(async () => {
@@ -146,7 +100,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       const data = await apiRequest<{ success: boolean } & BootstrapData>("/api/storefront/bootstrap");
       setBootstrap(normalizeBootstrapBrandData(data));
     } catch {
-      // keep fallback theme if offline
+      // keep SSR/fallback theme if offline
     }
   }, []);
 
@@ -162,7 +116,6 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     root.style.setProperty("--warning-color", settings.warningColor || BRAND.colors.warning);
     attachGlobalTrackingManager(settings.capiEnabled !== false);
 
-    // Live-inject custom CSS from Visual Studio / Settings
     let styleEl = document.getElementById("adiswad-custom-css") as HTMLStyleElement | null;
     if (settings.customCss?.trim()) {
       if (!styleEl) {
@@ -191,6 +144,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     document.head.appendChild(rc);
   }, [settings.reveChatEnabled, settings.reveChatAccountId]);
 
+  // Hydrate browser-only cart, wishlist & auth session (no redundant bootstrap fetch when SSR provided it!)
   useEffect(() => {
     try {
       const savedCart = localStorage.getItem("adiswad_cart_v1") || localStorage.getItem("gb_cart_v1");
@@ -204,17 +158,21 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         setUser(JSON.parse(savedUser));
       }
     } catch {
-      // ignore
+      // ignore malformed storage
     }
     setHydrated(true);
-    refreshBootstrap();
-  }, [refreshBootstrap]);
+    if (!initialBootstrap) {
+      void refreshBootstrap();
+    }
+  }, [initialBootstrap, refreshBootstrap]);
 
   useEffect(() => {
     if (!hydrated) return;
     try {
       localStorage.setItem("adiswad_cart_v1", JSON.stringify(cart));
-    } catch {}
+    } catch {
+      // ignore storage quota errors
+    }
   }, [cart, hydrated]);
 
   useEffect(() => {
@@ -239,7 +197,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           {
             event: "view_cart",
             value: cart.reduce((s, i) => s + i.price * i.quantity, 0),
-            items: cart.map((i) => ({ item_id: i.productId, item_name: i.name, price: i.price, quantity: i.quantity })),
+            items: cart.map((i) => ({
+              item_id: i.productId,
+              item_name: i.name,
+              price: i.price,
+              quantity: i.quantity,
+            })),
           },
           settings.capiEnabled !== false
         );
@@ -248,10 +211,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     [cart, settings.capiEnabled]
   );
 
-  const triggerBounce = () => {
+  const triggerBounce = useCallback(() => {
     setCartBounce(true);
     setTimeout(() => setCartBounce(false), 500);
-  };
+  }, []);
 
   const addToCart = useCallback(
     (product: Product, qty = 1, variantKey = "0-0", variantLabel: string | null = null): boolean => {
@@ -320,7 +283,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       }
       return allowed;
     },
-    [settings.sideCartAutoOpen, settings.capiEnabled, showToast]
+    [settings.sideCartAutoOpen, settings.capiEnabled, showToast, triggerBounce]
   );
 
   const updateCartQty = useCallback(
@@ -334,7 +297,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
             {
               event: "remove_from_cart",
               value: removed.price * removed.quantity,
-              items: [{ item_id: removed.productId, item_name: removed.name, price: removed.price, quantity: removed.quantity }],
+              items: [
+                {
+                  item_id: removed.productId,
+                  item_name: removed.name,
+                  price: removed.price,
+                  quantity: removed.quantity,
+                },
+              ],
             },
             settings.capiEnabled !== false
           );
@@ -353,7 +323,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       );
       triggerBounce();
     },
-    [cart, settings.capiEnabled, showToast]
+    [cart, settings.capiEnabled, showToast, triggerBounce]
   );
 
   const removeFromCart = useCallback(
@@ -366,7 +336,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           {
             event: "remove_from_cart",
             value: removed.price * removed.quantity,
-            items: [{ item_id: removed.productId, item_name: removed.name, price: removed.price, quantity: removed.quantity }],
+            items: [
+              {
+                item_id: removed.productId,
+                item_name: removed.name,
+                price: removed.price,
+                quantity: removed.quantity,
+              },
+            ],
           },
           settings.capiEnabled !== false
         );
@@ -393,7 +370,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const logout = useCallback(() => {
-    apiRequest("/api/auth/logout", { method: "POST" }).catch(() => {});
+    apiRequest("/api/auth/logout", { method: "POST", skipRevalidate: true }).catch(() => {});
     setToken(null);
     setUser(null);
     localStorage.removeItem("adiswad_auth_token");
@@ -419,13 +396,16 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           const res = await apiRequest<{ success: boolean; saved: boolean }>("/api/wishlist/toggle", {
             method: "POST",
             body: JSON.stringify({ productId }),
+            skipRevalidate: true,
           });
           setWishlistIds((prev) =>
             res.saved ? [...new Set([...prev, productId])] : prev.filter((id) => id !== productId)
           );
           showToast(res.saved ? "Saved to Wishlist" : "Removed from Wishlist", "info");
           return;
-        } catch {}
+        } catch {
+          // fall back to local wishlist
+        }
       }
       setWishlistIds((prev) => {
         const exists = prev.includes(productId);
@@ -472,12 +452,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         logout,
         wishlistIds,
         toggleWishlist,
-        toasts,
+        toasts: [],
         showToast,
       }}
     >
       {children}
-      {settings.customCss ? <style dangerouslySetInnerHTML={{ __html: settings.customCss }} /> : null}
     </StoreContext.Provider>
   );
 }

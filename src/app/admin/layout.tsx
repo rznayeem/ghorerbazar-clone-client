@@ -87,7 +87,7 @@ const NAV_GROUPS = [
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, token, hasPermission, setAuthSession, logout, toasts, showToast } = useStore();
+  const { user, token, hasPermission, setAuthSession, logout, showToast } = useStore();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const [identifier, setIdentifier] = useState("admin@adiswad.com");
@@ -240,19 +240,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <Link href="/" className="block text-center text-xs font-bold text-[#1e1e1e] hover:text-[#ff9149] hover:underline">
             ← Back to Adi Swad Storefront
           </Link>
-        </div>
-
-        <div className="fixed top-4 right-4 z-[60] space-y-2">
-          {toasts.map((t) => (
-            <div
-              key={t.id}
-              className={`px-4 py-2.5 rounded-lg shadow-lg text-white text-xs font-bold ${
-                t.type === "error" ? "bg-red-600" : "bg-emerald-600"
-              }`}
-            >
-              {t.message}
-            </div>
-          ))}
         </div>
       </div>
     );
@@ -561,25 +548,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </div>
         </div>
       )}
-
-      <div className="fixed top-16 right-4 z-[60] space-y-2 pointer-events-none no-print">
-        {toasts.map((t) => (
-          <div
-            key={t.id}
-            className={`pointer-events-auto px-4 py-2.5 rounded-lg shadow-lg text-white text-xs font-bold ${
-              t.type === "error"
-                ? "bg-red-600"
-                : t.type === "warning"
-                  ? "bg-amber-600"
-                  : t.type === "info"
-                    ? "bg-[#1e1e1e]"
-                    : "bg-emerald-600"
-            }`}
-          >
-            {t.message}
-          </div>
-        ))}
-      </div>
     </div>
   );
 }

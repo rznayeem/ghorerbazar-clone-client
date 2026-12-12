@@ -1,12 +1,16 @@
 "use client";
 
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Filter, SlidersHorizontal, X } from "lucide-react";
+import { Filter, SlidersHorizontal } from "lucide-react";
 import type { Brand, Category, Product } from "@/types/store";
-import { apiRequest, formatTaka } from "@/lib/api";
+import { apiRequest } from "@/lib/api";
 import ProductCard from "./ProductCard";
 import CountdownTimer from "./CountdownTimer";
+import CatalogFilters from "@/components/catalog/CatalogFilters";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 
 interface CatalogViewProps {
   title: string;
@@ -16,6 +20,10 @@ interface CatalogViewProps {
   initialSearch?: string;
   initialFlag?: string;
   showFlashBanner?: boolean;
+  initialProducts?: Product[];
+  initialTotal?: number;
+  initialCategories?: Category[];
+  initialBrands?: Brand[];
 }
 
 export default function CatalogView({
@@ -26,12 +34,19 @@ export default function CatalogView({
   initialSearch = "",
   initialFlag = "",
   showFlashBanner = false,
+  initialProducts,
+  initialTotal,
+  initialCategories,
+  initialBrands,
 }: CatalogViewProps) {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(true);
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [brands, setBrands] = useState<Brand[]>([]);
+  const hasServerProducts = initialProducts !== undefined;
+  const hasServerMeta = initialCategories !== undefined;
+
+  const [products, setProducts] = useState<Product[]>(initialProducts ?? []);
+  const [total, setTotal] = useState<number>(initialTotal ?? initialProducts?.length ?? 0);
+  const [loading, setLoading] = useState(!hasServerProducts);
+  const [categories, setCategories] = useState<Category[]>(initialCategories ?? []);
+  const [brands, setBrands] = useState<Brand[]>(initialBrands ?? []);
 
   const [category, setCategory] = useState(initialCategory);
   const [brand, setBrand] = useState(initialBrand);
@@ -44,6 +59,8 @@ export default function CatalogView({
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
   const pageSize = 20;
+  // Skip the first client fetch when Server Component already supplied hydrated products
+  const skipNextFetchRef = useRef<boolean>(hasServerProducts);
 
   useEffect(() => {
     setCategory(initialCategory);
@@ -54,6 +71,7 @@ export default function CatalogView({
   }, [initialCategory, initialBrand, initialSearch, initialFlag]);
 
   useEffect(() => {
+    if (hasServerMeta) return;
     Promise.all([
       apiRequest<{ success: boolean; categories: Category[] }>("/api/categories"),
       apiRequest<{ success: boolean; brands: Brand[] }>("/api/brands"),
@@ -63,40 +81,48 @@ export default function CatalogView({
         setBrands(bRes.brands || []);
       })
       .catch(() => {});
-  }, []);
-
-  const fetchCatalog = useCallback(async () => {
-    setLoading(true);
-    try {
-      const qs = new URLSearchParams();
-      if (category) qs.set("category", category);
-      if (brand) qs.set("brand", brand);
-      if (search) qs.set("keyword", search);
-      if (flag) qs.set("flag", flag);
-      if (minPrice > 0) qs.set("minPrice", String(minPrice));
-      if (maxPrice < 5000) qs.set("maxPrice", String(maxPrice));
-      qs.set("sort", sort);
-      qs.set("skip", String(page * pageSize));
-      qs.set("take", String(pageSize));
-
-      const res = await apiRequest<{ success: boolean; products: Product[]; total: number }>(
-        `/api/products?${qs.toString()}`
-      );
-      setProducts(res.products || []);
-      setTotal(res.total || 0);
-    } catch {
-      setProducts([]);
-      setTotal(0);
-    } finally {
-      setLoading(false);
-    }
-  }, [category, brand, search, flag, minPrice, maxPrice, sort, page]);
+  }, [hasServerMeta]);
 
   useEffect(() => {
-    fetchCatalog();
-  }, [fetchCatalog]);
+    if (skipNextFetchRef.current) {
+      skipNextFetchRef.current = false;
+      return;
+    }
 
-  const topCategories = categories.filter((c) => !c.parentId);
+    const controller = new AbortController();
+    setLoading(true);
+
+    const qs = new URLSearchParams();
+    if (category) qs.set("category", category);
+    if (brand) qs.set("brand", brand);
+    if (search) qs.set("keyword", search);
+    if (flag) qs.set("flag", flag);
+    if (minPrice > 0) qs.set("minPrice", String(minPrice));
+    if (maxPrice < 5000) qs.set("maxPrice", String(maxPrice));
+    qs.set("sort", sort);
+    qs.set("skip", String(page * pageSize));
+    qs.set("take", String(pageSize));
+
+    apiRequest<{ success: boolean; products: Product[]; total: number }>(
+      `/api/products?${qs.toString()}`,
+      { signal: controller.signal }
+    )
+      .then((res) => {
+        setProducts(res.products || []);
+        setTotal(res.total || 0);
+      })
+      .catch((err) => {
+        if ((err as Error)?.name === "AbortError") return;
+        setProducts([]);
+        setTotal(0);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+
+    return () => controller.abort();
+  }, [category, brand, search, flag, minPrice, maxPrice, sort, page]);
+
   const totalPages = Math.ceil(total / pageSize);
 
   const clearFilters = () => {
@@ -109,173 +135,58 @@ export default function CatalogView({
     setPage(0);
   };
 
-  const FilterPanel = (
-    <div className="space-y-6">
-      <div>
-        <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 mb-3">Quick Collections</h3>
-        <div className="flex flex-wrap gap-1.5">
-          {[
-            { key: "", label: "All" },
-            { key: "best-selling", label: "Best Selling" },
-            { key: "offered", label: "Offers" },
-            { key: "flash-sale", label: "Flash Sale" },
-            { key: "organic", label: "Organic" },
-            { key: "new-arrival", label: "New Arrivals" },
-            { key: "combo", label: "Combo" },
-          ].map((f) => (
-            <button
-              key={f.key}
-              type="button"
-              onClick={() => {
-                setFlag(f.key);
-                setPage(0);
-              }}
-              className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors ${
-                flag === f.key
-                  ? "text-white border-transparent"
-                  : "bg-white text-gray-700 border-gray-200 hover:border-[var(--primary-color)]"
-              }`}
-              style={flag === f.key ? { backgroundColor: "var(--primary-color)" } : undefined}
-            >
-              {f.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Price Range Slider (mirrors noUiSlider priceSlider in main.js) */}
-      <div>
-        <div className="flex items-center justify-between mb-2">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500">Price Range</h3>
-          <span className="text-xs font-bold text-[var(--primary-color)]">
-            {formatTaka(minPrice)} – {maxPrice >= 5000 ? "৳5,000+" : formatTaka(maxPrice)}
-          </span>
-        </div>
-        <div className="space-y-2">
-          <input
-            type="range"
-            min={0}
-            max={4500}
-            step={100}
-            value={minPrice}
-            onChange={(e) => {
-              const v = Number(e.target.value);
-              setMinPrice(Math.min(v, maxPrice - 100));
-              setPage(0);
-            }}
-            className="w-full accent-[#ff9149]"
-          />
-          <input
-            type="range"
-            min={200}
-            max={5000}
-            step={100}
-            value={maxPrice}
-            onChange={(e) => {
-              const v = Number(e.target.value);
-              setMaxPrice(Math.max(v, minPrice + 100));
-              setPage(0);
-            }}
-            className="w-full accent-[#1e1e1e]"
-          />
-        </div>
-      </div>
-
-      <div>
-        <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2.5">Categories</h3>
-        <div className="space-y-1 max-h-64 overflow-y-auto pr-1">
-          <button
-            type="button"
-            onClick={() => {
-              setCategory("");
-              setPage(0);
-            }}
-            className={`w-full text-left px-2.5 py-1.5 rounded text-xs font-semibold ${
-              !category ? "bg-[#FFF4EB] text-[var(--primary-color)]" : "text-gray-700 hover:bg-gray-100"
-            }`}
-          >
-            All Categories
-          </button>
-          {topCategories.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              onClick={() => {
-                setCategory(c.slug);
-                setPage(0);
-              }}
-              className={`w-full text-left px-2.5 py-1.5 rounded text-xs font-semibold flex justify-between ${
-                category === c.slug ? "bg-[#FFF4EB] text-[var(--primary-color)]" : "text-gray-700 hover:bg-gray-100"
-              }`}
-            >
-              <span className="truncate">{c.name}</span>
-              {c._count?.products ? <span className="text-gray-400">({c._count.products})</span> : null}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div>
-        <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2.5">Brands</h3>
-        <div className="space-y-1">
-          <button
-            type="button"
-            onClick={() => {
-              setBrand("");
-              setPage(0);
-            }}
-            className={`w-full text-left px-2.5 py-1.5 rounded text-xs font-semibold ${
-              !brand ? "bg-[#FFF4EB] text-[var(--primary-color)]" : "text-gray-700 hover:bg-gray-100"
-            }`}
-          >
-            All Brands
-          </button>
-          {brands.map((b) => (
-            <button
-              key={b.id}
-              type="button"
-              onClick={() => {
-                setBrand(b.slug);
-                setPage(0);
-              }}
-              className={`w-full text-left px-2.5 py-1.5 rounded text-xs font-semibold flex justify-between ${
-                brand === b.slug ? "bg-[#FFF4EB] text-[var(--primary-color)]" : "text-gray-700 hover:bg-gray-100"
-              }`}
-            >
-              <span>{b.name}</span>
-              {b._count?.products ? <span className="text-gray-400">({b._count.products})</span> : null}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <button
-        type="button"
-        onClick={clearFilters}
-        className="w-full py-2 text-xs font-bold border border-gray-300 rounded-lg hover:bg-gray-100"
-      >
-        Reset Filters
-      </button>
-    </div>
+  const filterPanel = (
+    <CatalogFilters
+      categories={categories}
+      brands={brands}
+      category={category}
+      brand={brand}
+      flag={flag}
+      minPrice={minPrice}
+      maxPrice={maxPrice}
+      onCategoryChange={(slug) => {
+        setCategory(slug);
+        setPage(0);
+      }}
+      onBrandChange={(slug) => {
+        setBrand(slug);
+        setPage(0);
+      }}
+      onFlagChange={(nextFlag) => {
+        setFlag(nextFlag);
+        setPage(0);
+      }}
+      onMinPriceChange={(v) => {
+        setMinPrice(v);
+        setPage(0);
+      }}
+      onMaxPriceChange={(v) => {
+        setMaxPrice(v);
+        setPage(0);
+      }}
+      onReset={clearFilters}
+    />
   );
 
   return (
     <div className="gb-container py-6">
-      <div className="text-xs text-gray-500 flex items-center gap-1.5 mb-4">
-        <Link href="/" className="hover:text-[var(--primary-color)]">Home</Link>
+      <nav aria-label="Breadcrumb" className="text-xs text-[#78716c] flex items-center gap-1.5 mb-4">
+        <Link href="/" className="hover:text-[var(--primary-color)]">
+          Home
+        </Link>
         <span>/</span>
         <span className="font-semibold text-[#1e1e1e]">{title}</span>
-      </div>
+      </nav>
 
       {showFlashBanner ? (
-        <div className="mb-6 rounded-2xl bg-gradient-to-r from-[#1e1e1e] via-[#0c3937] to-[#ff9149] text-white p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-md">
+        <div className="mb-6 rounded-2xl bg-gradient-to-r from-[#1e1e1e] via-[#2d2621] to-[#b84e0a] text-white p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-md">
           <div>
-            <span className="inline-block bg-[#ff3f33] text-white text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full mb-2">
+            <span className="inline-block bg-[#ff9149] text-[#1e1e1e] text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full mb-2">
               Limited Time Offers
             </span>
-            <h1 className="text-2xl sm:text-3xl font-extrabold">{title}</h1>
-            <p className="text-xs sm:text-sm text-gray-200 mt-1">
-              {subtitle || "Save big on authentic mustard oil, Sundarban honey, dates & daily groceries."}
+            <h1 className="font-display text-2xl sm:text-3xl font-bold">{title}</h1>
+            <p className="text-xs sm:text-sm text-[#e7e1da] mt-1">
+              {subtitle || "Save big on authentic mustard oil, Sundarban honey, dates & organic staples."}
             </p>
           </div>
           <CountdownTimer />
@@ -283,46 +194,51 @@ export default function CatalogView({
       ) : (
         <div className="gb-section-bar flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <h1 className="gb-section-head text-2xl font-extrabold text-[#1e1e1e]">{title}</h1>
-            {subtitle ? <p className="text-xs text-gray-500 mt-2 mb-2">{subtitle}</p> : null}
+            <h1 className="gb-section-head text-2xl font-bold text-[#1e1e1e]">{title}</h1>
+            {subtitle ? <p className="text-xs text-[#5a5550] mt-2 mb-2">{subtitle}</p> : null}
           </div>
-          <div className="text-xs text-gray-500 font-semibold pb-2">
+          <div className="text-xs text-[#78716c] font-semibold pb-2">
             Showing {products.length} of {total} products
           </div>
         </div>
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-6">
-        <aside className="hidden lg:block bg-white border border-gray-200 rounded-xl p-5 h-fit sticky top-32">
-          <div className="flex items-center gap-2 font-bold text-sm text-[#1e1e1e] pb-3 mb-4 border-b">
+        <aside className="hidden lg:block bg-white border border-[#ede2d6] rounded-2xl p-5 h-fit sticky top-32 shadow-xs">
+          <div className="flex items-center gap-2 font-bold text-sm text-[#1e1e1e] pb-3 mb-4 border-b border-[#f3ece4]">
             <Filter className="w-4 h-4 text-[var(--primary-color)]" />
             <span>Filter Products</span>
           </div>
-          {FilterPanel}
+          {filterPanel}
         </aside>
 
         <div>
-          <div className="bg-white border border-gray-200 rounded-xl p-3 mb-5 flex items-center justify-between gap-3 flex-wrap">
-            <button
+          <div className="bg-white border border-[#ede2d6] rounded-2xl p-3 mb-5 flex items-center justify-between gap-3 flex-wrap shadow-xs">
+            <Button
               type="button"
+              variant="outline"
+              size="sm"
               onClick={() => setMobileFilterOpen(true)}
-              className="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-bold"
+              className="lg:hidden"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               Filters
-            </button>
-            <span className="hidden lg:inline text-xs font-semibold text-gray-600">
+            </Button>
+            <span className="hidden lg:inline text-xs font-semibold text-[#5a5550]">
               {total} {total === 1 ? "Product" : "Products"} Found
             </span>
             <div className="flex items-center gap-2 ml-auto">
-              <label className="text-xs text-gray-500 font-semibold">Sort by:</label>
+              <label htmlFor="catalog-sort" className="text-xs text-[#78716c] font-semibold">
+                Sort by:
+              </label>
               <select
+                id="catalog-sort"
                 value={sort}
                 onChange={(e) => {
                   setSort(e.target.value);
                   setPage(0);
                 }}
-                className="border border-gray-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold bg-white"
+                className="border border-[#e8ddd2] rounded-xl px-2.5 py-1.5 text-xs font-semibold bg-white text-[#1e1e1e] focus:outline-none focus:border-[var(--primary-color)]"
               >
                 <option value="featured">Featured</option>
                 <option value="newest">Newest First</option>
@@ -336,20 +252,17 @@ export default function CatalogView({
           {loading ? (
             <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
               {Array.from({ length: 8 }).map((_, i) => (
-                <div key={i} className="bg-white border rounded-lg p-3 h-72 animate-pulse" />
+                <Skeleton key={i} className="h-72 rounded-2xl" />
               ))}
             </div>
           ) : products.length === 0 ? (
-            <div className="bg-white border border-gray-200 rounded-xl p-12 text-center">
-              <p className="font-bold text-gray-800 text-base">No products matched your selection</p>
-              <button
-                type="button"
-                onClick={clearFilters}
-                className="mt-4 px-5 py-2 rounded-lg text-white text-xs font-bold"
-                style={{ backgroundColor: "var(--primary-color)" }}
-              >
+            <div className="bg-white border border-[#ede2d6] rounded-2xl p-12 text-center space-y-3">
+              <p className="font-bold text-[#1e1e1e] text-base">
+                No products matched your selection
+              </p>
+              <Button type="button" variant="primary" size="sm" onClick={clearFilters}>
                 Clear All Filters
-              </button>
+              </Button>
             </div>
           ) : (
             <>
@@ -360,25 +273,27 @@ export default function CatalogView({
               </div>
               {totalPages > 1 ? (
                 <div className="mt-8 flex items-center justify-center gap-2">
-                  <button
+                  <Button
                     type="button"
+                    variant="outline"
+                    size="sm"
                     disabled={page === 0}
                     onClick={() => setPage((p) => Math.max(0, p - 1))}
-                    className="px-3.5 py-2 rounded-lg border bg-white text-xs font-bold disabled:opacity-40"
                   >
                     Previous
-                  </button>
-                  <span className="text-xs font-semibold text-gray-600 px-2">
+                  </Button>
+                  <span className="text-xs font-semibold text-[#5a5550] px-2">
                     Page {page + 1} of {totalPages}
                   </span>
-                  <button
+                  <Button
                     type="button"
+                    variant="outline"
+                    size="sm"
                     disabled={page + 1 >= totalPages}
                     onClick={() => setPage((p) => p + 1)}
-                    className="px-3.5 py-2 rounded-lg border bg-white text-xs font-bold disabled:opacity-40"
                   >
                     Next
-                  </button>
+                  </Button>
                 </div>
               ) : null}
             </>
@@ -386,20 +301,17 @@ export default function CatalogView({
         </div>
       </div>
 
-      {mobileFilterOpen ? (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div className="fixed inset-0 bg-black/50" onClick={() => setMobileFilterOpen(false)} />
-          <div className="relative bg-white w-[300px] max-w-[85vw] h-full p-5 overflow-y-auto z-10">
-            <div className="flex items-center justify-between pb-3 mb-4 border-b">
-              <span className="font-bold text-sm">Filter Products</span>
-              <button type="button" onClick={() => setMobileFilterOpen(false)}>
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            {FilterPanel}
+      {/* Accessible Mobile Filter Sheet */}
+      <Sheet open={mobileFilterOpen} onOpenChange={setMobileFilterOpen}>
+        <SheetContent side="left" className="p-0 lg:hidden">
+          <div className="px-5 py-4 bg-[#1e1e1e] text-white flex items-center justify-between">
+            <SheetTitle className="text-sm font-bold text-white flex items-center gap-2">
+              <Filter className="w-4 h-4 text-[#ff9149]" /> Filter Products
+            </SheetTitle>
           </div>
-        </div>
-      ) : null}
+          <div className="flex-1 overflow-y-auto p-5">{filterPanel}</div>
+        </SheetContent>
+      </Sheet>
     </div>
   );
 }

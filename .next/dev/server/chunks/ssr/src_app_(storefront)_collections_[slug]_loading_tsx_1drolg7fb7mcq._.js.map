@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///D:/All%20Projects/ecommerce/ghorerbazar-clone-client/src/app/(storefront)/collections/[slug]/loading.tsx"],"sourcesContent":["import { CatalogPageSkeleton } from \"@/components/storefront/StorefrontSkeletons\";\n\nexport default function CollectionLoading() {\n  return <CatalogPageSkeleton />;\n}\n"],"names":["CollectionLoading"],"mappings":";;;;;AAAA;;;AAEe,SAASA;IACtB,qBAAO,6VAAC,8KAAmB;;;;;AAC7B"}}]
+}

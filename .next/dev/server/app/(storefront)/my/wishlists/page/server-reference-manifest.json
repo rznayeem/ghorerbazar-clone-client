@@ -1,0 +1,165 @@
+{
+  "node": {
+    "8024100b1eccfb4dc907a87b7326db7f83e6912493": {
+      "workers": {
+        "app/(storefront)/my/wishlists/page": {
+          "moduleId": "[project]/.next-internal/server/app/(storefront)/my/wishlists/page/actions.mjs { ACTIONS_MODULE0 => \"[project]/src/lib/data/storefront.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/src/actions/revalidateActions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_8",
+      "filename": "src/lib/data/storefront.ts"
+    },
+    "80242bf335c1eb83adb08a4741124030906db7a739": {
+      "workers": {
+        "app/(storefront)/my/wishlists/page": {
+          "moduleId": "[project]/.next-internal/server/app/(storefront)/my/wishlists/page/actions.mjs { ACTIONS_MODULE0 => \"[project]/src/lib/data/storefront.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/src/actions/revalidateActions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_11",
+      "filename": "src/lib/data/storefront.ts"
+    },
+    "804fc5b5330954a74ad3973e5012085cacb90df273": {
+      "workers": {
+        "app/(storefront)/my/wishlists/page": {
+          "moduleId": "[project]/.next-internal/server/app/(storefront)/my/wishlists/page/actions.mjs { ACTIONS_MODULE0 => \"[project]/src/lib/data/storefront.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/src/actions/revalidateActions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_3",
+      "filename": "src/lib/data/storefront.ts"
+    },
+    "8054f816df05491bf3085b3c0cbac1b21f66d0d64a": {
+      "workers": {
+        "app/(storefront)/my/wishlists/page": {
+          "moduleId": "[project]/.next-internal/server/app/(storefront)/my/wishlists/page/actions.mjs { ACTIONS_MODULE0 => \"[project]/src/lib/data/storefront.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/src/actions/revalidateActions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_5",
+      "filename": "src/lib/data/storefront.ts"
+    },
+    "805540162ed527051ab9f02bb2a8758b51a7d4e50e": {
+      "workers": {
+        "app/(storefront)/my/wishlists/page": {
+          "moduleId": "[project]/.next-internal/server/app/(storefront)/my/wishlists/page/actions.mjs { ACTIONS_MODULE0 => \"[project]/src/lib/data/storefront.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/src/actions/revalidateActions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/lib/data/storefront.ts"
+    },
+    "807a76dc75e0c819c5a0d6fe9c907824ad77222201": {
+      "workers": {
+        "app/(storefront)/my/wishlists/page": {
+          "moduleId": "[project]/.next-internal/server/app/(storefront)/my/wishlists/page/actions.mjs { ACTIONS_MODULE0 => \"[project]/src/lib/data/storefront.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/src/actions/revalidateActions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_13",
+      "filename": "src/lib/data/storefront.ts"
+    },
+    "807cf1edd0659ddfab720e6ded54b332df251f7c41": {
+      "workers": {
+        "app/(storefront)/my/wishlists/page": {
+          "moduleId": "[project]/.next-internal/server/app/(storefront)/my/wishlists/page/actions.mjs { ACTIONS_MODULE0 => \"[project]/src/lib/data/storefront.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/src/actions/revalidateActions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_6",
+      "filename": "src/lib/data/storefront.ts"
+    },
+    "809a9e206c67b8e5d9b041c3ace9aaef5bcfa55085": {
+      "workers": {
+        "app/(storefront)/my/wishlists/page": {
+          "moduleId": "[project]/.next-internal/server/app/(storefront)/my/wishlists/page/actions.mjs { ACTIONS_MODULE0 => \"[project]/src/lib/data/storefront.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/src/actions/revalidateActions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_10",
+      "filename": "src/lib/data/storefront.ts"
+    },
+    "80f2dad260417ada130606be66ebe984a8634577ca": {
+      "workers": {
+        "app/(storefront)/my/wishlists/page": {
+          "moduleId": "[project]/.next-internal/server/app/(storefront)/my/wishlists/page/actions.mjs { ACTIONS_MODULE0 => \"[project]/src/lib/data/storefront.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/src/actions/revalidateActions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_1",
+      "filename": "src/lib/data/storefront.ts"
+    },
+    "c00e6815ca6aa0fed1cf9afcc6f406ca245fa68351": {
+      "workers": {
+        "app/(storefront)/my/wishlists/page": {
+          "moduleId": "[project]/.next-internal/server/app/(storefront)/my/wishlists/page/actions.mjs { ACTIONS_MODULE0 => \"[project]/src/lib/data/storefront.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/src/actions/revalidateActions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_14",
+      "filename": "src/lib/data/storefront.ts"
+    },
+    "c01b29c6d3dab0a88324013c8dd4d34a0fc004309f": {
+      "workers": {
+        "app/(storefront)/my/wishlists/page": {
+          "moduleId": "[project]/.next-internal/server/app/(storefront)/my/wishlists/page/actions.mjs { ACTIONS_MODULE0 => \"[project]/src/lib/data/storefront.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/src/actions/revalidateActions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_7",
+      "filename": "src/lib/data/storefront.ts"
+    },
+    "c04b8abbe02f40afa4ffae323315785f25f0fb9faa": {
+      "workers": {
+        "app/(storefront)/my/wishlists/page": {
+          "moduleId": "[project]/.next-internal/server/app/(storefront)/my/wishlists/page/actions.mjs { ACTIONS_MODULE0 => \"[project]/src/lib/data/storefront.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/src/actions/revalidateActions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_4",
+      "filename": "src/lib/data/storefront.ts"
+    },
+    "c066adc4024fbd89e66c91055d84a077e6f9f141f0": {
+      "workers": {
+        "app/(storefront)/my/wishlists/page": {
+          "moduleId": "[project]/.next-internal/server/app/(storefront)/my/wishlists/page/actions.mjs { ACTIONS_MODULE0 => \"[project]/src/lib/data/storefront.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/src/actions/revalidateActions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_2",
+      "filename": "src/lib/data/storefront.ts"
+    },
+    "c08a3682d1c8f8ab1f05e6e983703d3d2b84c7e803": {
+      "workers": {
+        "app/(storefront)/my/wishlists/page": {
+          "moduleId": "[project]/.next-internal/server/app/(storefront)/my/wishlists/page/actions.mjs { ACTIONS_MODULE0 => \"[project]/src/lib/data/storefront.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/src/actions/revalidateActions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_12",
+      "filename": "src/lib/data/storefront.ts"
+    },
+    "c0e0e5913488f364e637587f6d8e61c4458316d37d": {
+      "workers": {
+        "app/(storefront)/my/wishlists/page": {
+          "moduleId": "[project]/.next-internal/server/app/(storefront)/my/wishlists/page/actions.mjs { ACTIONS_MODULE0 => \"[project]/src/lib/data/storefront.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/src/actions/revalidateActions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_9",
+      "filename": "src/lib/data/storefront.ts"
+    },
+    "60f100e2261b7636ee0e1a44b566e29e8106874c26": {
+      "workers": {
+        "app/(storefront)/my/wishlists/page": {
+          "moduleId": "[project]/.next-internal/server/app/(storefront)/my/wishlists/page/actions.mjs { ACTIONS_MODULE0 => \"[project]/src/lib/data/storefront.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/src/actions/revalidateActions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false
+        }
+      },
+      "exportedName": "revalidateByApiPathAction",
+      "filename": "src/actions/revalidateActions.ts"
+    }
+  },
+  "edge": {}
+}

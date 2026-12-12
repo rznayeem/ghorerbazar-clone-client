@@ -1,0 +1,9 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 38}, "map": {"version":3,"sources":["../../../../src/app/%28storefront%29/loading.tsx"],"sourcesContent":["import { HomePageSkeleton } from \"@/components/storefront/StorefrontSkeletons\";\n\nexport default function StorefrontLoading() {\n  return <HomePageSkeleton />;\n}\n"],"names":["StorefrontLoading"],"mappings":"iBAAA,EAAA,EAAA,CAAA,CAAA,wBAEe,SAASA,EACtB,MAAO,CAAA,EAAA,EAAA,GAAA,EAAC,EAAA,CAAgB,CAAA,CAAA,EAC1B"}},
+    {"offset": {"line": 0, "column": 123}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 130}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 157}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

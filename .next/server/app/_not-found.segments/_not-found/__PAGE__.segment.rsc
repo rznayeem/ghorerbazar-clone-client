@@ -1,0 +1,35 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/1ghxa0o6cv98a.js"
+4:"/_next/static/chunks/39htqtqxkakub.js"
+5:I[16268,["$3","$4"],"default"]
+6:I[8427,["$3","$4"],"default"]
+b:"/_next/static/chunks/189rcx-dp-lgk.js"
+c:I[97594,["$3","$4","$b"],""]
+d:I[74164,["$3","$4"],"OutletBoundary"]
+e:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[74164,["$3","$4"],"$12"]
+14:"MetadataBoundary"
+15:I[74164,["$3","$4"],"$14"]
+16:I[33012,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+9:300
+9:300
+9:C
+11:X
+11:C
+a:[["children",{"s":"__PAGE__","h":114850,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"className":"min-h-[60vh] flex flex-col items-center justify-center text-center px-4 py-16","children":[["$","div",null,{"className":"text-6xl font-extrabold text-[#ff9149]","children":"404"}],["$","h1",null,{"className":"text-2xl font-extrabold text-[#1e1e1e] mt-3","children":"Page Not Found"}],["$","p",null,{"className":"text-sm text-[#5a5550] max-w-md mt-2","children":"The product, collection, or page you are looking for could not be found on Adi Swad."}],["$","div",null,{"className":"flex items-center gap-3 mt-6","children":[["$","$Lc",null,{"href":"/","className":"px-6 py-2.5 rounded-lg bg-[#ff9149] text-white text-sm font-extrabold hover:bg-[#e6762e] transition-colors","children":"Back to Home"}],["$","$Lc",null,{"href":"/shop","className":"px-6 py-2.5 rounded-lg border border-[#e8ddd2] bg-white text-[#1e1e1e] text-sm font-bold hover:border-[#ff9149] transition-colors","children":"Browse Shop"}]]}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/189rcx-dp-lgk.js","async":true}]],["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":"$11","s":"$9"}}]]
+1:[["children",{"s":"/_not-found","h":114754,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+18:X
+18:C
+1b:X
+1b:C
+0:{"t":{"t":{"s":"","h":114706,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Adi Swad (আদি স্বাদ) — Pure Traditional Taste & Organic Food"}],["$","meta","1",{"name":"description","content":"Adi Swad (আদি স্বাদ) delivers 100% pure, lab-tested traditional organic food — raw Sundarban & Kalojira honey, wood-pressed mustard oil, pure desi cow ghee, dates & spices across Bangladesh."}],["$","meta","2",{"name":"keywords","content":"Adi Swad,আদি স্বাদ,Pure Honey Bangladesh,Sundarban Honey BD,Wood Pressed Mustard Oil,Pure Desi Cow Ghee Bangladesh,Organic Food Online BD"}],["$","meta","3",{"property":"og:title","content":"Adi Swad (আদি স্বাদ) — Pure Traditional Taste & Organic Food"}],["$","meta","4",{"property":"og:description","content":"Adi Swad (আদি স্বাদ) brings pure, village-sourced, lab-tested traditional food — raw honey, wood-pressed mustard oil, hand-churned ghee, dates, and authentic spices — directly from rural Bangladesh to your home kitchen."}],["$","meta","5",{"property":"og:site_name","content":"Adi Swad (আদি স্বাদ)"}],["$","meta","6",{"property":"og:locale","content":"bn_BD"}],["$","meta","7",{"property":"og:image","content":"http://localhost:3000/media/banners/adi-swad-hero-main-1000x400.jpg"}],["$","meta","8",{"property":"og:type","content":"website"}],["$","meta","9",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","10",{"name":"twitter:title","content":"Adi Swad (আদি স্বাদ) — Pure Traditional Taste & Organic Food"}],["$","meta","11",{"name":"twitter:description","content":"Adi Swad (আদি স্বাদ) brings pure, village-sourced, lab-tested traditional food — raw honey, wood-pressed mustard oil, hand-churned ghee, dates, and authentic spices — directly from rural Bangladesh to your home kitchen."}],["$","meta","12",{"name":"twitter:image","content":"http://localhost:3000/media/banners/adi-swad-hero-main-1000x400.jpg"}],["$","link","13",{"rel":"icon","href":"/media/logos/adi-swad-favicon.png"}],["$","$L16","14",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@17","v":"$18","s":"$9"}},"u":"$@19","a":"$@1a","b":"hwWt3InfjJmIP0Gzn7rhX","r":"$1b"}
+f:null
+19:false
+1a:[]
+7:"$undefined"
+17:"$undefined"
+10:"$undefined"
